@@ -7,7 +7,7 @@ import EditProduct from './EditProduct';
 const SellerProductCard = ({ product }) => {
   const {
     productName,
-    productImage,
+    productImages,
     price,
     category,
     quantity,
@@ -25,7 +25,7 @@ const SellerProductCard = ({ product }) => {
           {/* Left: Image + Info */}
             <div className="flex items-center gap-4 flex-grow">
               <Image
-                src={productImage}
+                src={productImages[0]}
                 alt={productName}
                 width={120}
                 height={120}
