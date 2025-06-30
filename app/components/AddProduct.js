@@ -1,226 +1,297 @@
-import React from 'react'
-import axios from "axios";
-import { useState } from "react";
+'use client';
+
+import React, { useState, useRef } from 'react';
+import axios from 'axios';
+import { Camera, } from 'lucide-react';
+import Image from 'next/image';
 
 const AddProduct = () => {
-    const [productName, setProductName] = useState("");
-    const [productImage, setProductImage] = useState(null);
-    const [category, setCategory] = useState("");
-    const [description, setDescription] = useState("");
-    const [quantity, setQuantity] = useState("");
-    const [price, setPrice] = useState("");
-    const [weight, setWeight] = useState("");    
-    const [selfLife, setSelfLife] = useState("");
-    const [discountPercent, setDiscountPercent] = useState("");
-    const [isNew, setIsNew] = useState(false);
+  const [productImages, setProductImages] = useState([null, null, null, null]);
+  const fileInputs = useRef([null, null, null, null]);
 
-    const [error, setError] = useState("");
+  const [productName, setProductName] = useState('');
+  const [category, setCategory] = useState('');
+  const [description, setDescription] = useState('');
+  const [quantity, setQuantity] = useState('');
+  const [price, setPrice] = useState('');
+  const [weight, setWeight] = useState('');
+  const [selfLife, setSelfLife] = useState('');
+  const [discountPercent, setDiscountPercent] = useState('');
+  const [isNew, setIsNew] = useState(false);
+  const [error, setError] = useState('');
 
-    const checkAllFields = () => {
-        return productName && productImage && category && description && quantity && price && weight && selfLife;
+  const handleImageClick = (index) => {
+    if (fileInputs.current[index]) {
+      fileInputs.current[index].click();
+    }
+  };
+
+  const handleImageChange = (index, e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const updatedImages = [...productImages];
+      updatedImages[index] = file;
+      setProductImages(updatedImages);
+    }
+  };
+
+  const checkAllFields = () => {
+    return (
+      productName &&
+      productImages.some((img) => img !== null) &&
+      category &&
+      description &&
+      quantity &&
+      price &&
+      weight &&
+      selfLife
+    );
+  };
+
+  const handleAddProduct = async (e) => {
+    e.preventDefault();
+    if (!checkAllFields()) {
+      setError('All fields including at least one image are required.');
+      return;
     }
 
-    const handleAddProduct = async (e) => {
-        e.preventDefault();
-        if (!productName || !productImage || !category || !description || !quantity || !price || !weight || !selfLife) {
-            setError("All fields are required");
-            return;
-        }
+    const formData = new FormData();
+    formData.append('productName', productName);
+    productImages.forEach((img) => {
+      if (img) formData.append('productImages', img);
+    });
+    formData.append('category', category);
+    formData.append('description', description);
+    formData.append('quantity', quantity);
+    formData.append('price', price);
+    formData.append('weight', weight);
+    formData.append('selfLife', selfLife);
+    if (discountPercent) formData.append('discountPercent', discountPercent);
+    formData.append('isNew', isNew);
 
-        const formData = new FormData();
-        formData.append("productName", productName);
-        formData.append("productImage", productImage);
-        formData.append("category", category);
-        formData.append("description", description);
-        formData.append("quantity", quantity);
-        formData.append("price", price);
-        formData.append("weight", weight);
-        formData.append("selfLife", selfLife);
-        if (discountPercent) {
-            formData.append("discountPercent", discountPercent);    
-        }
-        formData.append("isNew", isNew);
+    try {
+      const res = await axios.post('/api/seller/add-product', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
 
-        try {   
-            const response = await axios.post("/api/seller/add-product", formData, {
-                headers: {
-                    "Content-Type": "multipart/form-data"
-                }
-            });
-            if (response.status === 200) {
-                console.log("Product added successfully", response.data);
-                setProductName("");
-                setProductImage(null);
-                setCategory("");
-                setDescription("");
-                setQuantity("");
-                setPrice("");
-                setWeight("");
-                setSelfLife("");
-                setDiscountPercent("");
-                setIsNew(false);
-                setError("");
-
-            } else {
-                console.error("Failed to add product", response.data);
-                throw new Error("Failed to add product");
-            }
-        } catch (err) {
-            console.error("Error adding product", err);
-            setError(err.message);
-        }
+      if (res.status === 200) {
+        console.log('Product added successfully');
+        // Reset fields
+        setProductName('');
+        setProductImages([null, null, null, null]);
+        setCategory('');
+        setDescription('');
+        setQuantity('');
+        setPrice('');
+        setWeight('');
+        setSelfLife('');
+        setDiscountPercent('');
+        setIsNew(false);
+        setError('');
+      }
+    } catch (err) {
+      console.error(err);
+      setError(err?.response?.data?.message || err.message);
     }
+  };
 
   return (
-    <div className=" w-3/3 rounded">
-                                <h2 className="text-xl font-semibold mb-4 border-b pb-2">Add Product</h2>
-                                <form className="flex flex-col space-y-4">
-                                    
-                                    <div className="flex flex-col">
-                                        <label className="text-md  ">Product Name</label>
-                                        <input 
-                                            type="text" placeholder="Product Name" required autoFocus
-                                            className="p-2 border rounded mb-2 bg-white" 
-                                            value={productName}
-                                            onChange={(e) => setProductName(e.target.value)}
-                                            />
-                                    </div>
+    <div className="w-full max-w-2xl p-6 bg-white rounded-lg shadow">
+      <h2 className="text-2xl font-bold mb-4 border-b pb-2">Add Product</h2>
+      <form onSubmit={handleAddProduct} className="space-y-4">
+        {/* Product Name */}
+        <div>
+          <label className="font-medium">Product Name</label>
+          <input
+            type="text"
+            placeholder='Enter product name'
+            className="w-full p-2 border rounded bg-gray-50"
+            value={productName}
+            onChange={(e) => setProductName(e.target.value)}
+            required
+          />
+        </div>
 
-                                    <div className="grid grid-cols-2 gap-4 items-baseline">
-                                    <div className="flex flex-col">
-                                            <label className="text-md ">Product Image</label>
-                                            <input 
-                                                type="file" accept="image/*" required
-                                                className=" bg-white p-1 border rounded mb-2
-                                                file:mr-4 file:py-1 file:px-2
-                                                file:rounded file:border-0
-                                                file:text-sm file:font-semibold
-                                                file:bg-blue-50 file:text-blue-700
-                                                hover:file:bg-blue-100 file:cursor-pointer
-                                                hover:cursor-pointer"
-                                                onChange={(e) => setProductImage(e.target.files[0])}
-                                                />
-                                    </div>
-                                        
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Select Category</label>
-                                            <select 
-                                                required
-                                                className="  bg-white p-2 border rounded mb-2 hover: cursor-pointer"
-                                                value={category}
-                                                onChange={(e) => setCategory(e.target.value)}
-                                                >
-                                                        <option 
-                                                            className="text-gray-500"
-                                                            value="" disabled >Select Category</option>
-                                                        <option 
-                                                            className="text-gray-700"
-                                                            value="snacks">Snacks</option>
-                                                        <option 
-                                                            className="text-gray-700"
-                                                            value="fruits">Fruits</option>
-                                                        <option 
-                                                            className="text-gray-700"
-                                                            value="vegetables">Vegetables</option>
-                                                        <option 
-                                                            className="text-gray-700"
-                                                            value="dairy">Dairy</option>
-                                                        <option
-                                                            className="text-gray-700"
-                                                            value="drinks">Drinks</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    
-                                    <div className="flex flex-col">
-                                        <label className="text-md ">Description</label>
-                                        <textarea 
-                                            placeholder="Product Description" required
-                                            className=" bg-white p-2 border rounded mb-2" rows="2"
-                                            value={description}
-                                            onChange={(e) => setDescription(e.target.value)}
-                                            ></textarea>
-                                    </div>
+        {/* Image Uploads */}
+        <div>
+            <label className="font-medium">Upload Product Images {'(Max 4)'}</label>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2">
+                {productImages.map((img, index) => (
+                <div
+                    key={index}
+                    className="relative w-full h-28 border-2 border-dashed border-gray-400 rounded-md flex items-center justify-center cursor-pointer hover:border-blue-500 group"
+                    onClick={() => handleImageClick(index)}
+                >
+                    {img ? (
+                    <>
+                        <Image
+                        src={URL.createObjectURL(img)}
+                        alt={`Product Image ${index + 1}`}
+                        className="w-full h-full object-cover rounded-md"
+                        width={112}
+                        height={112}
+                        />
+                        {/* ❌ Delete Icon */}
+                        <button
+                        type="button"
+                        onClick={(e) => {
+                            e.stopPropagation(); // Prevent triggering file input
+                            const updatedImages = [...productImages];
+                            updatedImages[index] = null;
+                            setProductImages(updatedImages);
+                        }}
+                        className="absolute top-1 right-1 bg-white rounded-full shadow text-red-500 hover:text-red-700 font-bold w-6 h-6 flex items-center justify-center z-10"
+                        title="Remove Image"
+                        >
+                        ×
+                        </button>
+                    </>
+                    ) : (
+                    <span className="text-2xl text-gray-400">
+                        <Camera className="w-6 h-6" />
+                    </span>
+                    )}
 
-                                    <div className="grid grid-cols-2 gap-4 items-baseline">
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Quantity</label>
-                                            <input 
-                                                type="number" placeholder="Quantity" 
-                                                required min={0}
-                                                className=" bg-white p-2 border rounded mb-2" 
-                                                value={quantity}
-                                                onChange={(e) => setQuantity(e.target.value)}
-                                                />
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Price</label>
-                                            <input 
-                                                type="number" placeholder="Price" 
-                                                required min={0}
-                                                className=" bg-white p-2 border rounded" 
-                                                value={price}
-                                                onChange={(e) => setPrice(e.target.value)}
-                                                />
-                                        </div>
-                                    </div>
+                    <input
+                    type="file"
+                    accept="image/*"
+                    ref={(el) => (fileInputs.current[index] = el)}
+                    onChange={(e) => handleImageChange(index, e)}
+                    className="hidden"
+                    />
+                </div>
+                ))}
+            </div>
+            </div>
+        {/* Category */}
+        <div>
+          <label className="font-medium">Category</label>
+          <select
+            className="w-full p-2 border rounded bg-gray-50"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            required
+          >
+            <option value="" disabled>Select Category</option>
+            <option value="snacks">Snacks</option>
+            <option value="fruits">Fruits</option>
+            <option value="vegetables">Vegetables</option>
+            <option value="dairy">Dairy</option>
+            <option value="drinks">Drinks</option>
+          </select>
+        </div>
 
-                                    <div className="grid grid-cols-2 gap-4 items-baseline">
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Weight</label>
-                                            <input 
-                                                type="number" placeholder="Weight" 
-                                                required min={0}
-                                                className=" bg-white p-2 border rounded mb-2" 
-                                                value={weight}
-                                                onChange={(e) => setWeight(e.target.value)}
-                                                />
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">{`Self Life (days)`}</label>
-                                            <input 
-                                                type="number" placeholder="Self Life in days" 
-                                                required min={0}
-                                                className=" bg-white p-2 border rounded mb-2" 
-                                                value={selfLife}
-                                                onChange={(e) => setSelfLife(e.target.value)}
-                                                />
-                                        </div>
-                                    </div>
-                                    <div className="grid grid-cols-2 gap-4 items-baseline">
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Discount Percent</label>
-                                            <input
-                                                type="number" placeholder="Discount Percent"
-                                                min={0} max={100}
-                                                className=" bg-white p-2 border rounded mb-2"
-                                                value={discountPercent}
-                                                onChange={(e) => setDiscountPercent(e.target.value)}
-                                                />
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <label className="text-md ">Is New Product?</label>
-                                            <select
-                                                className=" bg-white p-2 border rounded mb-2 hover: cursor-pointer"
-                                                value={isNew}
-                                                onChange={(e) => setIsNew(e.target.value === "true")}
-                                                >
-                                                    <option value="false">No</option>
-                                                    <option value="true">Yes</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    
-                                    <button 
-                                        type="submit" 
-                                        className="bg-green-500 text-white p-2 rounded hover:bg-green-600 cursor-pointer"
-                                        onClick={(e) => {if(checkAllFields()) handleAddProduct(e)}}
-                                        >Add Product</button>
+        {/* Description */}
+        <div>
+          <label className="font-medium">Description</label>
+          <textarea
+            className="w-full p-2 border rounded bg-gray-50"
+            placeholder="Enter product description" 
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            rows={2}
+            required
+          />
+        </div>
 
-                                    {error && <div className="text-red-500 mt-2">{error}</div>}
-                                </form>
-                            </div>
-  )
-}
+        {/* Quantity & Price */}
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="font-medium">Quantity</label>
+            <input
+              type="number"
+              className="w-full p-2 border rounded bg-gray-50"
+              placeholder='Enter quantity'
+              value={quantity}
+              onChange={(e) => setQuantity(e.target.value)}
+              min={1}
+              required
+            />
+          </div>
+          <div>
+            <label className="font-medium">Price (₹)</label>
+            <input
+              type="number"
+              className="w-full p-2 border rounded bg-gray-50"
+              placeholder='Enter price'
+              value={price}
+              onChange={(e) => setPrice(e.target.value)}
+              min={1}
+              required
+            />
+          </div>
+        </div>
 
-export default AddProduct
+        {/* Weight & Shelf Life */}
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="font-medium">Weight (g)</label>
+            <input
+              type="number"
+              className="w-full p-2 border rounded bg-gray-50"
+              placeholder='Enter weight'
+              value={weight}
+              onChange={(e) => setWeight(e.target.value)}
+              min={1}
+              required
+            />
+          </div>
+          <div>
+            <label className="font-medium">Shelf Life (days)</label>
+            <input
+              type="number"
+              className="w-full p-2 border rounded bg-gray-50"
+                placeholder='Enter shelf life'
+              value={selfLife}
+              onChange={(e) => setSelfLife(e.target.value)}
+              min={1}
+              required
+            />
+          </div>
+        </div>
+
+        {/* Discount & Is New */}
+        <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label className="font-medium">Discount (%)</label>
+            <input
+              type="number"
+              className="w-full p-2 border rounded bg-gray-50"
+              placeholder='Enter discount percentage'
+              value={discountPercent}
+              onChange={(e) => setDiscountPercent(e.target.value)}
+              min={0}
+              max={100}
+            />
+          </div>
+          <div>
+            <label className="font-medium">Is New Product?</label>
+            <select
+              className="w-full p-2 border rounded bg-gray-50"
+              placeholder='Is this a new product?'
+              value={isNew}
+              onChange={(e) => setIsNew(e.target.value === 'true')}
+            >
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        {/* Submit */}
+        <button
+          type="submit"
+          className="w-full bg-green-600 text-white p-2 rounded hover:bg-green-700 font-semibold cursor-pointer"
+        >
+          Add Product
+        </button>
+
+        {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
+      </form>
+    </div>
+  );
+};
+
+export default AddProduct;

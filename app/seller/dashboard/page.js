@@ -3,6 +3,7 @@
 import { useState } from "react";
 import AddProduct from "@/app/components/AddProduct";
 import SellerProductCard from "@/app/components/SellerProductCard";
+import {SquarePlus, View, ListOrdered} from 'lucide-react'
 
 const { feedData } = require("../../utils/constants");
 
@@ -27,19 +28,22 @@ export default function Dashboard() {
           {/* Sidebar */}
           <div className="flex flex-col gap-4">
             <button className={tabStyle("add")} onClick={() => setView("add")}>
-              ➕ Add Product
+                <SquarePlus className="inline-block mr-1" size={20} />
+               <span>Add Product</span>
             </button>
             <button
               className={tabStyle("products")}
               onClick={() => setView("products")}
             >
-              📦 View Products
+              <View className="inline-block mr-1" size={20} />
+              <span>Products</span>
             </button>
             <button
               className={tabStyle("orders")}
               onClick={() => setView("orders")}
             >
-              📋 Orders
+              <ListOrdered className="inline-block mr-1" size={20} />
+              <span>Orders</span>
             </button>
           </div>
 
