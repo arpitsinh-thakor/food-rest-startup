@@ -57,7 +57,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Line */}
-      <div className="mt-5 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
+      <div className="mt-10 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
         &copy; 2025 Food Rest Startup. All rights reserved.
       </div>
     </footer>

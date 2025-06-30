@@ -72,15 +72,15 @@ const AddProduct = () => {
     }
 
   return (
-    <div className=" w-2/3 rounded shadow">
-                                <h2 className="text-xl font-semibold mb-2">Add Product</h2>
+    <div className=" w-3/3 rounded">
+                                <h2 className="text-xl font-semibold mb-4 border-b pb-2">Add Product</h2>
                                 <form className="flex flex-col space-y-4">
                                     
                                     <div className="flex flex-col">
                                         <label className="text-md  ">Product Name</label>
                                         <input 
                                             type="text" placeholder="Product Name" required autoFocus
-                                            className="p-2 border rounded mb-2" 
+                                            className="p-2 border rounded mb-2 bg-white" 
                                             value={productName}
                                             onChange={(e) => setProductName(e.target.value)}
                                             />
@@ -91,7 +91,7 @@ const AddProduct = () => {
                                             <label className="text-md ">Product Image</label>
                                             <input 
                                                 type="file" accept="image/*" required
-                                                className="p-1 border rounded mb-2
+                                                className=" bg-white p-1 border rounded mb-2
                                                 file:mr-4 file:py-1 file:px-2
                                                 file:rounded file:border-0
                                                 file:text-sm file:font-semibold
@@ -106,7 +106,7 @@ const AddProduct = () => {
                                             <label className="text-md ">Select Category</label>
                                             <select 
                                                 required
-                                                className="p-2 border rounded mb-2 hover: cursor-pointer"
+                                                className="  bg-white p-2 border rounded mb-2 hover: cursor-pointer"
                                                 value={category}
                                                 onChange={(e) => setCategory(e.target.value)}
                                                 >
@@ -136,7 +136,7 @@ const AddProduct = () => {
                                         <label className="text-md ">Description</label>
                                         <textarea 
                                             placeholder="Product Description" required
-                                            className="p-2 border rounded mb-2" rows="2"
+                                            className=" bg-white p-2 border rounded mb-2" rows="2"
                                             value={description}
                                             onChange={(e) => setDescription(e.target.value)}
                                             ></textarea>
@@ -148,7 +148,7 @@ const AddProduct = () => {
                                             <input 
                                                 type="number" placeholder="Quantity" 
                                                 required min={0}
-                                                className="p-2 border rounded mb-2" 
+                                                className=" bg-white p-2 border rounded mb-2" 
                                                 value={quantity}
                                                 onChange={(e) => setQuantity(e.target.value)}
                                                 />
@@ -158,7 +158,7 @@ const AddProduct = () => {
                                             <input 
                                                 type="number" placeholder="Price" 
                                                 required min={0}
-                                                className="p-2 border rounded" 
+                                                className=" bg-white p-2 border rounded" 
                                                 value={price}
                                                 onChange={(e) => setPrice(e.target.value)}
                                                 />
@@ -171,7 +171,7 @@ const AddProduct = () => {
                                             <input 
                                                 type="number" placeholder="Weight" 
                                                 required min={0}
-                                                className="p-2 border rounded mb-2" 
+                                                className=" bg-white p-2 border rounded mb-2" 
                                                 value={weight}
                                                 onChange={(e) => setWeight(e.target.value)}
                                                 />
@@ -181,7 +181,7 @@ const AddProduct = () => {
                                             <input 
                                                 type="number" placeholder="Self Life in days" 
                                                 required min={0}
-                                                className="p-2 border rounded mb-2" 
+                                                className=" bg-white p-2 border rounded mb-2" 
                                                 value={selfLife}
                                                 onChange={(e) => setSelfLife(e.target.value)}
                                                 />
@@ -193,7 +193,7 @@ const AddProduct = () => {
                                             <input
                                                 type="number" placeholder="Discount Percent"
                                                 min={0} max={100}
-                                                className="p-2 border rounded mb-2"
+                                                className=" bg-white p-2 border rounded mb-2"
                                                 value={discountPercent}
                                                 onChange={(e) => setDiscountPercent(e.target.value)}
                                                 />
@@ -201,7 +201,7 @@ const AddProduct = () => {
                                         <div className="flex flex-col">
                                             <label className="text-md ">Is New Product?</label>
                                             <select
-                                                className="p-2 border rounded mb-2 hover: cursor-pointer"
+                                                className=" bg-white p-2 border rounded mb-2 hover: cursor-pointer"
                                                 value={isNew}
                                                 onChange={(e) => setIsNew(e.target.value === "true")}
                                                 >

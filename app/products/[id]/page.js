@@ -11,8 +11,7 @@ const ProductDetailedPage = async ({params}) => {
   const product = feedData.find(item => item.id === parseInt(id))
 
   return (
-    <div className="container mx-auto p-4
-      bg-gradient-to-r from-[#ff9a56] to-[#ffb366] shadow-lg">
+    <div className="container mx-auto p-4">
       <ProductCardDetailed product={product} />
       <RelatedProducts id={id} />
     </div> 

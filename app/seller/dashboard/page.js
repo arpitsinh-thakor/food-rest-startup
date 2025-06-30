@@ -1,106 +1,93 @@
 "use client";
+
+import { useState } from "react";
 import AddProduct from "@/app/components/AddProduct";
 import SellerProductCard from "@/app/components/SellerProductCard";
-import axios from "axios";
-import { useState } from "react";
 
-const {feedData} =  require("../../utils/constants");
+const { feedData } = require("../../utils/constants");
 
 export default function Dashboard() {
+  const [view, setView] = useState("add");
 
-    const [viewAddProduct, setViewAddProduct] = useState(true);
-    const [viewProducts, setViewProducts] = useState(false);
-    const [viewOrders, setViewOrders] = useState(false);
+  const tabStyle = (active) =>
+    `py-3 px-4 rounded-md transition font-medium text-sm shadow-sm ${
+      view === active
+        ? "bg-white text-[#ff6b00]"
+        : "bg-[#fef3e7] text-gray-700 hover:bg-white"
+    }`;
 
+  return (
+    <div className="min-h-screen w-full px-4 py-5 text-gray-900">
+      <div className="max-w-6xl mx-auto">
+        <h1 className="text-3xl font-bold text-center mb-4 border-b pb-2">
+          Seller Dashboard
+        </h1>
 
-    return (
-       <div
-            className="bg-gray-800 min-h-screen flex flex-col items-center justify-center text-white rounded-xl    ">   
-            <div
-             >
-                <h1 className="flex text-2xl font-bold mb-4 justify-center p-2">Seller Dashboard</h1>
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+          {/* Sidebar */}
+          <div className="flex flex-col gap-4">
+            <button className={tabStyle("add")} onClick={() => setView("add")}>
+              ➕ Add Product
+            </button>
+            <button
+              className={tabStyle("products")}
+              onClick={() => setView("products")}
+            >
+              📦 View Products
+            </button>
+            <button
+              className={tabStyle("orders")}
+              onClick={() => setView("orders")}
+            >
+              📋 Orders
+            </button>
+          </div>
 
-                <div
-                    className="grid grid-cols-10 gap-2"
-                 >
+          {/* Main Content */}
+          <div className="bg-[#fef3e7] md:col-span-3 p-6 rounded-xl shadow-lg space-y-6">
+            {view === "add" && <AddProduct />}
 
-                    <div
-                        className="col-span-2 flex flex-col p-4  gap-2 items-center "
-                     >
-                        <button 
-                            className="w-full py-4 bg-blue-500 text-white rounded hover:bg-blue-600  cursor-pointer"
-                            onClick={() => {
-                                setViewAddProduct(true);
-                                setViewProducts(false);
-                                setViewOrders(false);
-                            }}
-                            >
-                            Add Product 
-                        </button>
-                        <button 
-                            className="w-full py-4 bg-yellow-500 text-white rounded hover:bg-yellow-600  cursor-pointer"
-                            onClick={() => {
-                                setViewAddProduct(false);
-                                setViewProducts(true);
-                                setViewOrders(false);
-                            }}
-                            >
-                            View Products
-                        </button>
-                        <button 
-                            className="w-full py-4 bg-red-500 text-white rounded hover:bg-red-600  cursor-pointer"
-                            onClick={() =>{
-                                setViewAddProduct(false);
-                                setViewProducts(false);
-                                setViewOrders(true);
-                            }}
-                            >
-                            Orders
-                        </button>
-                    </div>
-                    <div
-                        className="col-span-6 p-3 bg-gray-700 rounded-xl shadow-lg flex flex-col items-center justify-center space-y-4"
-                        >
-                        {viewAddProduct && (
-                            <AddProduct/>
-                        )}
+            {view === "products" && (
+              <div>
+                <h2 className="text-xl font-semibold mb-4 border-b pb-2">
+                  Your Products
+                </h2>
+                {feedData && feedData.length > 0 ? (
+                  <div className="space-y-3">
+                    {feedData.map((product) => (
+                      <SellerProductCard
+                        key={product.id}
+                        product={product}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-gray-500">No products added yet.</p>
+                )}
+              </div>
+            )}
 
-                        {viewProducts && (
-                            <div className="rounded shadow">
-                                <h2 className="text-xl font-semibold mb-2">Your Products</h2>
-                                {
-                                    feedData ? (
-                                        <div className="flex flex-col space-y-2">
-                                            {feedData.map((product) => (
-                                                <SellerProductCard
-                                                    key= {product.id}
-                                                    product =  {product}
-                                                />
-                                            ))}
-                                        </div>
-                                    ) : (
-                                        <p className="text-gray-500">No products added yet.</p>
-                                    )   
-                                }
-                            </div>
-                        )}
-
-                        {viewOrders && (
-                            <div className="rounded shadow">
-                                <h2 className="text-xl font-semibold mb-2">Your Orders</h2>
-                                <ul className="space-y-2">
-                                    <li className="p-2 border rounded">Order 1 - Product 1</li>
-                                    <li className="p-2 border rounded">Order 2 - Product 2</li>
-                                    <li className="p-2 border rounded">Order 3 - Product 3</li>
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-
-                </div>
-
-                
-            </div>
-       </div>
-    );
+            {view === "orders" && (
+              <div>
+                <h2 className="text-xl font-semibold mb-4 border-b pb-2">
+                  Your Orders
+                </h2>
+                <ul className="space-y-3">
+                  <li className="p-3 bg-[#fef3e7] rounded-md">
+                    🧾 Order 1 - Product 1
+                  </li>
+                  <li className="p-3 bg-[#fef3e7] rounded-md">
+                    🧾 Order 2 - Product 2
+                  </li>
+                  <li className="p-3 bg-[#fef3e7] rounded-md">
+                    🧾 Order 3 - Product 3
+                  </li>
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
