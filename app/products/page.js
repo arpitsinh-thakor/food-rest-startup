@@ -10,7 +10,6 @@ const Products = () => {
     <div>
         <div className=" mx-auto p-4 bg-gradient-to-r from-[#ff9a56] to-[#ffb366] shadow-lg">
             <div>
-            <h1 className="text-2xl font-bold mb-4">Products</h1>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {
                     feedData.map((item) => (

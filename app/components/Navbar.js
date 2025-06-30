@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { selectIsAuthenticated, selectUserFirstName } from "../store/features/userSlice";
-import { UserCircle } from "lucide-react";
+import { UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
 import { useState, useRef } from "react";
 import { useDispatch } from "react-redux";
 import {toast} from 'react-hot-toast';
@@ -26,7 +26,7 @@ const Navbar = () => {
   const handleMouseLeave = () => {
     timeoutRef.current = setTimeout(() => {
       setDropdownOpen(false);
-    }, 1000); 
+    }, 500); 
   };
 
   const handleLogout = (e) => {
@@ -43,27 +43,60 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
         
         {/* Left: Brand + Links */}
-        <div className="flex items-center space-x-6">
+        <div className="flex items-center space-x-4">
           <Link href="/" className="text-xl font-bold text-green-400 hover:text-green-300">
             Food-Rest-Startup
           </Link>
-          <Link href="/seller" className="hover:text-gray-300">Seller</Link>
-          <Link href="/products" className="hover:text-gray-300">All Products</Link>
+          <Link href="/" className="hover:text-gray-300">
+            <House size={24} className="inline-block mr-1" />
+          </Link>
         </div>
 
+        {/* Center: Search Bar */}
+        <div className="mx-4 w-full max-w-md">
+          <form 
+            onSubmit={(e) => {
+              e.preventDefault();
+              const query = e.target.search.value.trim();
+              if (query) {
+                // You can handle search navigation here
+                toast.success(`Searching for "${query}"`);
+                // Example: router.push(`/search?q=${query}`);
+              }
+            }} 
+            className="flex items-center bg-gray-800 rounded-full overflow-hidden shadow-sm focus-within:ring-1 focus-within:ring-white"
+          >
+            <input 
+              type="text"
+              name="search"
+              placeholder="Search for products..."
+              className="flex-grow px-4 py-2 bg-transparent text-white placeholder-gray-400 focus:outline-none"
+            />
+            <button type="submit" className="px-3 text-gray-300 hover:text-white">
+              <Search size={20} />
+            </button>
+          </form>
+        </div>
+
+
         {/* Right: Auth / Profile Section */}
-        <div className="flex items-center space-x-6 relative">
+        <div className="flex gap-2 items-center space-x-2 relative">
+          <span className="text-sm text-gray-300">{greeting}</span>
 
-          <div>
-            <span className="
-            text-sm text-gray-300 font-semibold"
-              >{greeting}</span>
-          </div>
+          <Link href="/seller" className="bg-white text-gray-500 border hover:border border-white rounded-xl px-4">Seller</Link>
+          <Link href="/products" className="hover:text-gray-300">All Products</Link>
 
-          <Link href="/cart" className="hover:text-gray-300">Cart</Link>
+          <Link href="/cart" className="hover:text-gray-300">
+            <ShoppingCart size={24} className="inline-block mr-1" />
+          </Link>
 
           {!isAuthenticated ? (
-            <Link href="/login" className="hover:text-gray-300">Login</Link>
+            <Link href="/login" className="
+              flex items-center 
+              hover:text-gray-300">
+              <LogIn size={24} />
+              <span className="ml-1">Login</span>
+            </Link>
           ) : (
             <div
               className="relative"

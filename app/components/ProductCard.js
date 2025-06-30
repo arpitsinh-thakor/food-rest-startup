@@ -30,7 +30,7 @@ const ProductCard = ({ product }) => {
 
   return (
     <div
-  className="bg-white rounded-xl p-1 flex flex-col w-5/6 h-100
+  className="bg-white rounded-xl p-1 flex flex-col w-11/12 h-full
               border-1 border-transparent
              hover:border-black
              transition-all duration-300
@@ -107,7 +107,8 @@ const ProductCard = ({ product }) => {
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
                   onClick={() =>
                     cartQuantity > 1
-                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1)):
+                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1),
+                        toast.success(`${productName} quantity decreased! now x${cartQuantity-1}`)):
                         dispatch(removeItemFromCart(id), setAddedToCart(false), setCartQuantity(1),
                         toast.error(`${productName} removed from cart!`, {
                           position: "top-center",
@@ -130,6 +131,7 @@ const ProductCard = ({ product }) => {
                     if (cartQuantity < quantity) {
                       dispatch(increaseItemQuantity(id));
                       setCartQuantity(cartQuantity + 1);
+                      toast.success(`${productName} x${cartQuantity+1} added `);
                     }else{
                         toast.error(`Maximum availabe quantity reached for ${productName}`, {
                           position: "top-center",
@@ -146,17 +148,6 @@ const ProductCard = ({ product }) => {
                   +
                 </button>
               </div>
-
-              <button
-                className="w-full bg-green-500 text-white py-1.5 rounded hover:bg-green-600 transition text-sm hover:cursor-pointer"
-                onClick={() => {
-                  setAddedToCart(false);
-                  setCartQuantity(1);
-                  router.push('/cart');
-                }}
-              >
-                Buy Now
-              </button>
             </>
           ) : (
             <button

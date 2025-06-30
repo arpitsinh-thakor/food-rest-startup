@@ -33,6 +33,7 @@ export default function RootLayout({ children }) {
               reverseOrder={false}
               toastOptions={{
                 className: 'bg-gray-800 text-white',
+                duration: 1000,
                 style: {
                   fontSize: '0.875rem',
                   padding: '0.5rem 1rem',
