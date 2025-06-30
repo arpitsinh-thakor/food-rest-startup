@@ -59,23 +59,25 @@ const Navbar = () => {
               e.preventDefault();
               const query = e.target.search.value.trim();
               if (query) {
-                // You can handle search navigation here
-                toast.success(`Searching for "${query}"`);
-                // Example: router.push(`/search?q=${query}`);
+                // toast.success(`Searching for "${query}"`);
               }
             }} 
-            className="flex items-center bg-gray-800 rounded-full overflow-hidden shadow-sm focus-within:ring-1 focus-within:ring-white"
+            className="flex items-center bg-white rounded-full overflow-hidden shadow-sm focus-within:ring-1 focus-within:ring-white"
           >
             <input 
               type="text"
               name="search"
               placeholder="Search for products..."
-              className="flex-grow px-4 py-2 bg-transparent text-white placeholder-gray-400 focus:outline-none"
+              className="flex-grow px-4 py-2  text-black placeholder-gray-400 focus:outline-none"
             />
-            <button type="submit" className="px-3 text-gray-300 hover:text-white">
-              <Search size={20} />
+            <button 
+              type="submit" 
+              className="p-2 bg-white rounded-r-full text-gray-500 hover:bg-gray-200 transition"
+            >
+              <Search size={20} className="text-gray-800" />
             </button>
           </form>
+
         </div>
 
 

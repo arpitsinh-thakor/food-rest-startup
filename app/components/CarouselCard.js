@@ -28,7 +28,7 @@ const CarouselCard = ({ images }) => {
   };
 
   return (
-    <div className="relative w-full mx-auto mb-3 mt-5">
+    <div className="relative w-full mx-auto mb-3 mt-5 border-b pb-1.5 border-gray-200">
       {/* Image */}
       <div className="relative  h-40 md:h-48 lg:h-64 overflow-hidden">
        <Image
@@ -40,22 +40,18 @@ const CarouselCard = ({ images }) => {
       </div>
 
       {/* Navigation Buttons */}
-      <button
-        onClick={handlePrev}
-        className="absolute top-1/2 left-3 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
-      >
-        <ChevronLeft className="w-3 h-3" />
-      </button>
-      <button
-        onClick={handleNext}
-        className="absolute  top-1/2 right-3 -translate-y-1/2 z-10 bg-white p-2 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
-      >
-        <ChevronRight className="w-3 h-3" />
-      </button>
+      
 
       {/* Dots Indicator */}
-      <div className="flex justify-center space-x-2 mt-2">
-        {images.map((_, index) => (
+      <div className="flex items-center justify-center space-x-2 mt-1">
+        <button
+          onClick={handlePrev}
+          className="bg-white p-1 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
+        >
+        < ChevronLeft className="w-3 h-3" />
+        </button>
+        {
+          images.map((_, index) => (
           <button
             key={index}
             onClick={() => handleDotClick(index)}
@@ -63,7 +59,14 @@ const CarouselCard = ({ images }) => {
               index === currentIndex ? 'bg-blue-500' : 'bg-gray-200'
             } transition`}
           />
-        ))}
+          ))
+        }
+        <button
+          onClick={handleNext}
+           className="  bg-white p-1 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
+        >
+          <ChevronRight className="w-3 h-3" />
+        </button>
       </div>
     </div>
   );

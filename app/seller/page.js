@@ -10,7 +10,11 @@ export default function Seller() {
   return (
     <div className="flex items-center justify-center min-h-screen bg-gradient-to-r from-[#ff9a56] to-[#ffb366] px-4">
       <div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-8 space-y-6">
-        <h1 className="text-3xl font-extrabold text-center text-gray-800">
+        <h1 className="text-3xl font-bold text-center text-gray-800 mb-2
+                      border-b-2 rounded-b-full border-blue-500 pb-2 transition-all duration-300 hover:border-blue-600 hover:text-blue-600
+                      focus:outline-none focus:ring-2 focus
+                      :ring-blue-500 focus:border-blue-500
+          ">
           Admin Panel
         </h1>
 
@@ -42,7 +46,7 @@ export default function Seller() {
               />
               <button
                 onClick={() => setIsSignUp(false)}
-                className="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+                className="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200 hover:cursor-pointer"
               >
                 Sign Up
               </button>
@@ -75,7 +79,7 @@ export default function Seller() {
               />
               <button
                 onClick={() => router.push("/seller/dashboard")}
-                className="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200"
+                className="w-full py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition duration-200 cursor-pointer"
               >
                 Sign In
               </button>
