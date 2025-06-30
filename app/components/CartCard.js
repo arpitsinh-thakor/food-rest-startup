@@ -9,7 +9,7 @@ import { removeItemFromCart, decrementItemQuantity, increaseItemQuantity } from 
 import { selectItemQuantity, selectMaximumQuantity  } from '../store/features/cartSlice';
 
 const CartCard = ({ product, onRemove }) => {
-  const { id, productName, productImage, price, quantity, weight = 'N/A' } = product;
+  const { id, productName, productImages, price, quantity, weight = 'N/A' } = product;
   const [cartQuantity, setCartQuantity] = useState(quantity);
   const [subtotal, setSubtotal] = useState(price * cartQuantity);
   const quantityFromStore = useSelector((state) => selectItemQuantity(state, id));
@@ -43,7 +43,7 @@ const CartCard = ({ product, onRemove }) => {
       
       {/* Product Details */}
       <div className="col-span-7 flex items-center space-x-4  ">
-        <Image src={productImage} alt={productName} width={64} height={64} className="rounded border" />
+        <Image src={productImages[0]} alt={productName} width={64} height={64} className="rounded border" />
         <div >
           <p className="font-semibold text-gray-800">{productName}</p>
           <p className="text-sm text-gray-500">Weight: {weight}</p>

@@ -1,13 +1,13 @@
 'use client';
 
 import Link from "next/link";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { selectIsAuthenticated, selectUserFirstName } from "../store/features/userSlice";
 import { UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
 import { useState, useRef } from "react";
-import { useDispatch } from "react-redux";
 import {toast} from 'react-hot-toast';
 import { logout } from "../store/features/userSlice"; // Assuming you have a logout action
+import { selectCartItemCount } from "../store/features/cartSlice";
 
 const Navbar = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -17,6 +17,8 @@ const Navbar = () => {
   const timeoutRef = useRef(null);
 
   const dispatch = useDispatch();
+
+  const cartItemCount = useSelector(selectCartItemCount)
 
   const handleMouseEnter = () => {
     clearTimeout(timeoutRef.current);
@@ -88,8 +90,14 @@ const Navbar = () => {
           <Link href="/seller" className="bg-white text-gray-500 border hover:border border-white rounded-xl px-4">Seller</Link>
           <Link href="/products" className="hover:text-gray-300">All Products</Link>
 
-          <Link href="/cart" className="hover:text-gray-300">
+          <Link href="/cart" className="relative hover:text-gray-300">
             <ShoppingCart size={24} className="inline-block mr-1" />
+            
+            {cartItemCount > 0 && (
+              <span className="absolute -top-2 -right-1 bg-red-600 text-white text-xs font-semibold rounded-full px-1.5 py-0.5">
+                {cartItemCount}
+              </span>
+            )}
           </Link>
 
           {!isAuthenticated ? (

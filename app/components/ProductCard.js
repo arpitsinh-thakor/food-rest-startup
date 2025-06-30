@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import {toast  } from 'react-hot-toast';
+import OrderSummaryPopup from './OrderSummaryPopup';
 
 import {useSelector, useDispatch}  from 'react-redux';
 import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart } from '../store/features/cartSlice';
@@ -23,6 +24,13 @@ const ProductCard = ({ product }) => {
 
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartQuantity, setCartQuantity] = useState(1);
+
+  const [showSummary, setShowSummary] = useState(false);
+
+  const showOrderSummary = () => {
+    setShowSummary(true);
+    setTimeout(() => setShowSummary(false), 2000); 
+  };
 
   const discountedPrice = discountPercent
     ? (price / (1 - discountPercent / 100)).toFixed(2)
@@ -107,18 +115,9 @@ const ProductCard = ({ product }) => {
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
                   onClick={() =>
                     cartQuantity > 1
-                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1),
-                        toast.success(`${productName} quantity decreased! now x${cartQuantity-1}`)):
+                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1), showOrderSummary()):
                         dispatch(removeItemFromCart(id), setAddedToCart(false), setCartQuantity(1),
-                        toast.error(`${productName} removed from cart!`, {
-                          position: "top-center",
-                          autoClose: 1500,
-                          hideProgressBar: false,
-                          closeOnClick: true,
-                          pauseOnHover: true,
-                          draggable: true,
-                          progress: undefined,
-                        })
+                        toast.error(`${productName} removed from cart!`)
                       )
                   }
                 >
@@ -131,17 +130,9 @@ const ProductCard = ({ product }) => {
                     if (cartQuantity < quantity) {
                       dispatch(increaseItemQuantity(id));
                       setCartQuantity(cartQuantity + 1);
-                      toast.success(`${productName} x${cartQuantity+1} added `);
+                      showOrderSummary();
                     }else{
-                        toast.error(`Maximum availabe quantity reached for ${productName}`, {
-                          position: "top-center",
-                          autoClose: 1500,
-                          hideProgressBar: false,
-                          closeOnClick: true,
-                          pauseOnHover: true,
-                          draggable: true,
-                          progress: undefined,
-                        });
+                        toast.error(`Maximum availabe quantity reached for ${productName}`);
                     }
                   }}
                 >
@@ -155,15 +146,8 @@ const ProductCard = ({ product }) => {
                 onClick={() => {
                   dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
                   setAddedToCart(true);
-                  toast.success(`${productName} added to cart!`, {
-                    position: "top-center",
-                    autoClose: 1500,
-                    hideProgressBar: false,
-                    closeOnClick: true,
-                    pauseOnHover: true,
-                    draggable: true,
-                    progress: undefined,
-                  });
+                  toast.success(`${productName} added to cart!`)
+                  showOrderSummary();
                 }}
             >
               Add to Cart
@@ -171,7 +155,9 @@ const ProductCard = ({ product }) => {
           )}
         </div>
       </div>
+      <OrderSummaryPopup visible={showSummary} />
     </div>
+    
   );
 };
 
