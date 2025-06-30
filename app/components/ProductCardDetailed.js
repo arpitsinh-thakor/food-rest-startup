@@ -1,10 +1,18 @@
 'use client';
 import React, { useState } from 'react';
 import Image from 'next/image';
-import {toast} from 'react-hot-toast';
+import { toast } from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+import { useDispatch } from 'react-redux';
+import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart } from '../store/features/cartSlice';
 
 const ProductCardDetailed = ({ product }) => {
+
+  const router = useRouter();
+  const dispatch = useDispatch();
+
   const {
+    id,
     productName,
     productImage,
     price,
@@ -26,26 +34,25 @@ const ProductCardDetailed = ({ product }) => {
 
   return (
     <div className="p-4">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-sky-200 rounded-xl shadow-md p-4 hover:shadow-lg transition-all duration-300 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white rounded-2xl shadow-lg p-6 max-w-5xl mx-auto transition-all duration-300 hover:shadow-2xl">
         
         {/* Product Image */}
-        <div className="relative w-full h-72 md:h-[400px] overflow-hidden rounded-lg group">
+        <div className="relative w-full h-72 md:h-[400px] overflow-hidden rounded-xl">
           <Image
             src={productImage}
             alt={productName}
             fill
-            className="object-cover rounded-lg"
+            className="object-cover rounded-xl"
             sizes="(max-width: 768px) 100vw, 50vw"
             loading="lazy"
           />
-
           {isNew && (
-            <span className="absolute top-3 left-3 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded shadow">
+            <span className="absolute top-3 left-3 bg-green-600 text-white text-xs font-semibold px-2 py-1 rounded-full shadow">
               NEW
             </span>
           )}
           {discountPercent && (
-            <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded shadow">
+            <span className="absolute top-3 right-3 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded-full shadow">
               {discountPercent}% OFF
             </span>
           )}
@@ -54,83 +61,66 @@ const ProductCardDetailed = ({ product }) => {
         {/* Product Details */}
         <div className="flex flex-col justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2 truncate" title={productName}>
-              {productName}
-            </h2>
+            <h2 className="text-2xl font-bold text-gray-800 mb-1">{productName}</h2>
 
-            {/* Price + Cart next to each other */}
-            <div className="flex items-start justify-between bg-sky-100 p-3 rounded-lg shadow-sm mb-4 gap-4 flex-wrap">
-              {/* Price Block */}
-              <div className="flex flex-col">
-                <p className="text-gray-700 text-sm">Price:</p>
+            {/* Pricing & Cart */}
+            <div className="flex items-start justify-between bg-gray-50 p-4 rounded-xl mb-4 shadow-sm">
+              <div>
+                <p className="text-sm text-gray-500">Price:</p>
                 {discountPercent ? (
                   <>
-                    <span className="text-gray-500 line-through text-sm">₹{originalPrice}</span>
-                    <span className="text-red-600 font-bold text-xl">₹{price}</span>
+                    <p className="text-gray-500 line-through text-sm">₹{originalPrice}</p>
+                    <p className="text-xl font-bold text-red-600">₹{price}</p>
                   </>
                 ) : (
-                  <span className="text-gray-900 font-bold text-xl">₹{price}</span>
+                  <p className="text-xl font-bold text-gray-800">₹{price}</p>
                 )}
               </div>
 
-              {/* Cart Actions on Right Side */}
-              <div className="flex flex-col items-end gap-2 min-w-[140px] w-full sm:w-auto">
+              {/* Cart Logic */}
+              <div className="flex flex-col gap-2 w-full sm:w-auto sm:min-w-[140px] text-sm">
                 {addedToCart ? (
                   <>
-                    <div className="flex items-center gap-2 w-full">
+                    <div className="flex items-center gap-2">
                       <button
-                        className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition"
-                        onClick={() =>
-                            cartQuantity > 1
-                            ? setCartQuantity(cartQuantity - 1)
-                            : (
-                                setAddedToCart(false),
-                                setCartQuantity(1),
-                                toast.error(`${productName} removed from cart!`, {
-                                  position: "top-center",
-                                  autoClose: 2000,
-                                  hideProgressBar: false,
-                                  closeOnClick: true,
-                                  pauseOnHover: true,
-                                  draggable: true,
-                                  progress: undefined,
-                                }
-                              )
-                            )
-                        }
+                        className="flex-1 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transitionc cursor-pointer"
+                        onClick={() => {
+                          if (cartQuantity > 1) {
+                            setCartQuantity(cartQuantity - 1);
+                            dispatch(decrementItemQuantity(id))
+                            toast.success(`${productName} quantity decreased! now x${cartQuantity - 1}`);
+                          } else {
+                            dispatch(removeItemFromCart(id))
+                            setAddedToCart(false);
+                            setCartQuantity(1);
+                            toast.error(`${productName} removed from cart.`);
+                          }
+                        }}
                       >
                         −
                       </button>
-                      <span className="font-semibold text-gray-800">{cartQuantity}</span>
+                      <span className="px-2 font-semibold">{cartQuantity}</span>
                       <button
-                        className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition"
+                        className="flex-1 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition cursor-pointer"
                         onClick={() => {
-                            if (cartQuantity < quantity) {
-                                setCartQuantity(cartQuantity + 1);
-                                 
-                            } else {
-                                toast.error(`Cannot add more than available quantity (${quantity})`, {
-                                  position: "top-center",
-                                  autoClose: 2000,
-                                  hideProgressBar: false,
-                                  closeOnClick: true,
-                                  pauseOnHover: true,
-                                  draggable: true,
-                                  progress: undefined,
-                                });
-                            }
+                          if (cartQuantity < quantity) {
+                            dispatch(increaseItemQuantity(id));
+                            setCartQuantity(cartQuantity + 1);
+                            toast.success(`${productName} quantity increased! now x${cartQuantity + 1}`);
+                          } else {
+                            toast.error(`Cannot add more than available stock (${quantity})`);
+                          }
                         }}
                       >
                         +
                       </button>
                     </div>
-
                     <button
-                      className="w-full bg-green-500 text-white py-1.5 rounded hover:bg-green-600 transition text-sm"
+                      className="bg-green-600 text-white py-1.5 rounded hover:bg-green-700 transition cursor-pointer"
                       onClick={() => {
-                        alert(`Buying ${cartQuantity} × ${productName}`);
                         setAddedToCart(false);
                         setCartQuantity(1);
+                        router.push('/cart');
                       }}
                     >
                       Buy Now
@@ -138,19 +128,12 @@ const ProductCardDetailed = ({ product }) => {
                   </>
                 ) : (
                   <button
-                    className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600 transition font-medium"
+                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition font-medium cursor-pointer"
                     onClick={() => {
-                      setAddedToCart(true)
+                      dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
+                      setAddedToCart(true);
                       setCartQuantity(1);
-                      toast.success(`${productName} added to cart!`, {
-                        position: "top-center",
-                        autoClose: 2000,
-                        hideProgressBar: false,
-                        closeOnClick: true,
-                        pauseOnHover: true,
-                        draggable: true,
-                        progress: undefined,
-                      });
+                      toast.success(`${productName} added to cart!`);
                     }}
                   >
                     Add to Cart
@@ -160,16 +143,14 @@ const ProductCardDetailed = ({ product }) => {
             </div>
 
             {/* Description */}
-            <p className="text-gray-700 mb-3" title={description}>
-              {description}
-            </p>
+            <p className="text-gray-600 mb-3 leading-relaxed">{description}</p>
 
-            {/* Product Specs */}
-            <div className="text-sm text-gray-700 space-y-1">
-              <p><span className="font-medium">Category:</span> {category}</p>
-              <p><span className="font-medium">Available:</span> {quantity}</p>
-              <p><span className="font-medium">Weight:</span> {weight}g</p>
-              <p><span className="font-medium">Shelf Life:</span> {selfLife} days</p>
+            {/* Specs */}
+            <div className="grid grid-cols-2 gap-2 text-sm text-gray-700">
+              <p><span className="font-semibold">Category:</span> {category}</p>
+              <p><span className="font-semibold">Available:</span> {quantity}</p>
+              <p><span className="font-semibold">Weight:</span> {weight}g</p>
+              <p><span className="font-semibold">Shelf Life:</span> {selfLife} days</p>
             </div>
           </div>
         </div>
