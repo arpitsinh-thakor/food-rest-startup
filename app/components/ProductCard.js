@@ -14,7 +14,7 @@ const ProductCard = ({ product }) => {
   const {
     id,
     productName,
-    productImage,
+    productImages,
     price,
     isNew,
     discountPercent,
@@ -48,7 +48,7 @@ const ProductCard = ({ product }) => {
         onClick={() => router.push(`/products/${id}`)}
       >
         <Image
-          src={productImage}
+          src={productImages[0]}
           alt={productName}
           fill
           className="rounded-lg object-cover"
