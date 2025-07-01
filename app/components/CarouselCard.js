@@ -28,14 +28,14 @@ const CarouselCard = ({ images }) => {
   };
 
   return (
-    <div className="relative w-full mx-auto mb-3 mt-5 border-b pb-1.5 border-gray-200">
+    <div className="relative w-full mx-auto mb-3  border-b pb-1.5 border-gray-200">
       {/* Image */}
-      <div className="relative  h-40 md:h-48 lg:h-64 overflow-hidden">
+      <div className="relative  h-50 md:h-48 lg:h-64 overflow-hidden">
        <Image
           src={images[currentIndex].image}
           alt={images[currentIndex].alt}
           fill
-          className='object-fill w-full h-full transition-transform duration-500 ease-in-out rounded-lg'
+          className='object-fill w-full h-full transition-transform duration-500 ease-in-out'
         />
       </div>
 

@@ -22,15 +22,13 @@ const Footer = () => {
               <Link href="/orders" className="hover:text-white">Track Your Order</Link>
             </li>
             <li>
-              <Link href="/products" className="hover:text-white">All Products</Link></li>
-            <li>
-              <Link href="/about" className="hover:text-white">About Us</Link>
+              <Link href="/about" className="hover:text-white">Return & Refund Policy</Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-white">Contact Us</Link>
+              <Link href="/contact" className="hover:text-white">FAQ's</Link>
             </li>
             <li>
-              <Link href="/orders" className="hover:text-white">Your Orders</Link>
+              <Link href="/orders" className="hover:text-white">Privacy</Link>
             </li>
 
           </ul>

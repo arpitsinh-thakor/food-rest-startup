@@ -18,7 +18,7 @@ const JoinMovement = () => {
 
         <div className="mt-6 flex justify-center">
           <Link
-            href="https://instagram.com/yourbrand" // Replace with your real link
+            href="https://instagram.com/" // Replace with your real link
             target="_blank"
             className="inline-flex items-center gap-2 bg-gradient-to-r from-pink-500 to-yellow-500 text-white font-medium px-6 py-3 rounded-full shadow-md hover:scale-105 transition-transform"
           >

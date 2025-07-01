@@ -20,7 +20,7 @@ export default function Dashboard() {
   return (
     <div className="min-h-screen w-full px-4 py-5 text-gray-900">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl text-white font-bold text-center mb-4 border-b pb-2">
+        <h1 className="text-3xl text-gray-900 font-bold text-center mb-4 border-b pb-2">
           Seller Dashboard
         </h1>
 

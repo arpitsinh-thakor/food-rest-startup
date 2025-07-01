@@ -4,6 +4,7 @@ import Carousel from "./components/Carousel";
 import Feed from "./components/Feed";
 import OrderSummaryPopup from './components/OrderSummaryPopup';
 import JoinMovement from "./components/fillers/JoinMovement";
+import OurValues from "./components/fillers/OurValues";
 
 export default function Home() {
 
@@ -23,6 +24,7 @@ export default function Home() {
         <OrderSummaryPopup visible={showSummary} />
         <Carousel />
         <Feed showOrderSummary = {showOrderSummary}/>
+        <OurValues />
         <JoinMovement />
       </div>
     </div>

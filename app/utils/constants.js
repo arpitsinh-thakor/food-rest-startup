@@ -17,6 +17,18 @@ import product_img5 from "../assests/product_img5.png";
 import product_img6 from "../assests/product_img6.png";
 import product_img7 from "../assests/product_img7.png";
 
+import customer from '../assests/core_values_images/customer.png'
+import quality from '../assests/core_values_images/quality.png'
+import reliability from '../assests/core_values_images/reliability.png'
+import transperancy from '../assests/core_values_images/transparency.png'
+import innovation from '../assests/core_values_images/innovation.png'
+import sustainability from '../assests/core_values_images/sustainability.png'
+import community from '../assests/core_values_images/community.png'
+import hygiene from '../assests/core_values_images/hygiene.png'
+import diversity from '../assests/core_values_images/diversity.png'
+import speed from '../assests/core_values_images/speed.png'
+
+
 export const feedData = [
   {
     id: 1,
@@ -186,9 +198,6 @@ export const feedData = [
   },
 ];
 
-
-
-
 export const carouselData = [
   {
     id: 1,
@@ -263,3 +272,66 @@ export const ordersData = [
     ]
   }
 ]
+
+export const coreValuesData = [
+  {
+    id: 1,
+    title: "Customer First",
+    image: customer, 
+    description: "We prioritize customer satisfaction above all, ensuring timely delivery, fresh food, and seamless support."
+  },
+  {
+    id: 2,
+    title: "Freshness & Quality",
+    image: quality,
+    description: "We commit to delivering only the freshest ingredients and highest quality meals every time."
+  },
+  {
+    id: 3,
+    title: "Reliability",
+    image: reliability,
+    description: "We deliver on our promises—fast, accurate, and consistent service you can trust, every single time."
+  },
+  {
+    id: 4,
+    title: "Transparency",
+    image: transperancy,
+    description: "We believe in clear communication—no hidden fees, accurate tracking, and honest product descriptions."
+  },
+  {
+    id: 5,
+    title: "Innovation",
+    image: innovation,
+    description: "We continuously improve our technology and service to create a smarter, faster, and better food experience."
+  },
+  {
+    id: 6,
+    title: "Sustainability",
+    image: sustainability,
+    description: "We promote eco-friendly packaging, reduce food waste, and support local producers whenever possible."
+  },
+  {
+    id: 7,
+    title: "Community Focus",
+    image: community,
+    description: "We support local restaurants, empower delivery partners, and give back to the communities we serve."
+  },
+  {
+    id: 8,
+    title: "Safety & Hygiene",
+    image: hygiene,
+    description: "We uphold the highest standards of food safety and hygiene across all touchpoints—from kitchen to doorstep."
+  },
+  {
+    id: 9,
+    title: "Diversity & Inclusion",
+    image: diversity,
+    description: "We celebrate diverse tastes and cultures, ensuring our platform is welcoming for everyone—vendors, users, and partners alike."
+  },
+  {
+    id: 10,
+    title: "Speed & Convenience",
+    image: speed,
+    description: "We make it easy and fast to get the food you love—just a few clicks, and it's at your door."
+  }
+];
