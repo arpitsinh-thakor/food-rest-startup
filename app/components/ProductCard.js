@@ -38,6 +38,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
              hover:shadow-black
               hover:shadow-md
              shadow-sm shadow-gray-300
+              hover:scale-102
   "
 >
 
