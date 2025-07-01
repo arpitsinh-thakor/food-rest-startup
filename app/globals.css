@@ -41,4 +41,8 @@ body {
   will-change: transform;
 }
 
+.group:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
 
