@@ -8,7 +8,7 @@ const OurValues = () => {
   const scrollingData = [...coreValuesData, ...coreValuesData]; // Duplicate for seamless scroll
 
   return (
-    <section className="py-10 ">
+    <div className="w-full py-10 ">
       <h2 className="text-3xl font-bold text-center text-gray-900">Our Core Values</h2>
       <p className="text-center text-gray-600 mt-2 mb-5 text-sm sm:text-base">
         What drives us every day to deliver excellence.
@@ -16,7 +16,7 @@ const OurValues = () => {
 
       {/* ⬇️ This group wraps the animated container AND its children */}
       <div className="relative overflow-hidden h-[320px] group">
-        <div className="max-w-6xl mx-auto px-4">
+        <div className="max-w-6xl ">
           <div
             className="flex gap-6 animate-marquee motion-safe:group-hover:paused"
             style={{
@@ -45,7 +45,7 @@ const OurValues = () => {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 };
 
