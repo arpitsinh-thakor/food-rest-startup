@@ -243,6 +243,24 @@ const EditProduct = ({ product, setIsEditing}) => {
             </select>
           </div>
         </div>
+        <div>
+          <label className="text-md">Availability</label>
+          <div className="flex items-center gap-2 mt-2">
+            <span className="text-sm text-gray-700">Available</span>
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={product.isAvailable}
+                onChange={() => {
+                  product.isAvailable = !product.isAvailable;
+                }}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-500 transition-colors duration-300"></div>
+              <div className="absolute left-1 top-1 bg-white w-4 h-4 rounded-full shadow-md transform peer-checked:translate-x-5 transition-transform duration-300" />
+            </label>
+            </div>
+        </div>
 
         <div
             className="flex flex-row justify-between items-center gap-2 mt-4"

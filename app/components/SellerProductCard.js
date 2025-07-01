@@ -1,7 +1,6 @@
 'use client';
-import React from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
-import { useState } from 'react';
 import EditProduct from './EditProduct';
 
 const SellerProductCard = ({ product }) => {
@@ -13,50 +12,70 @@ const SellerProductCard = ({ product }) => {
     quantity,
   } = product;
 
-  const [isEditing, setIsEditing] = useState(false); 
+  const [isEditing, setIsEditing] = useState(false);
+  const [isAvailable, setIsAvailable] = useState(true); // Toggle availability
 
   return (
     <div>
-      {
-        isEditing ? (
-          <EditProduct product={product} setIsEditing={setIsEditing} />
-        ) : (
-          <div className="bg-white rounded-lg shadow-md p-1.5 hover:shadow-lg transition-shadow duration-300 flex items-center justify-between gap-4">
+      {isEditing ? (
+        <EditProduct product={product} setIsEditing={setIsEditing} />
+      ) : (
+        <div className="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition flex flex-col md:flex-row items-center justify-between gap-4">
+          
           {/* Left: Image + Info */}
-            <div className="flex items-center gap-4 flex-grow">
-              <Image
-                src={productImages[0]}
-                alt={productName}
-                width={120}
-                height={120}
-                className="rounded-lg object-cover"
-              />
-              <div>
-                <h3 className="text-lg font-semibold mb-1 text-gray-700">{productName}</h3>
-                <p className="text-gray-600 text-sm">Category: {category}</p>
-                <p className="text-gray-600 text-sm">Price: ₹{price}</p>
-                <p className="text-gray-600 text-sm">Quantity: {quantity}</p>
-              </div>
-            </div>
-
-            {/* Right: Buttons */}
-            <div className="flex flex-col gap-1 items-end">
-              <button 
-                  className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition-colors duration-300 w-32 cursor-pointer"
-                  onClick={() => {
-                      //display EditProduct component
-                      setIsEditing(true);
-                  }}
-                  >
-                Edit
-              </button>
-              <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition-colors duration-300 w-32 cursor-pointer">
-                Delete
-              </button>
+          <div className="flex items-center gap-4 flex-grow w-full">
+            <Image
+              src={productImages[0]}
+              alt={productName}
+              width={100}
+              height={100}
+              className="rounded-lg object-cover border border-gray-200"
+            />
+            <div className="space-y-1">
+              <h3 className="text-lg font-semibold text-gray-800">{productName}</h3>
+              <p className="text-sm text-gray-600">Category: <span className="font-medium">{category}</span></p>
+              <p className="text-sm text-gray-600">Price: <span className="text-green-700 font-semibold">₹{price}</span></p>
+              <p className="text-sm text-gray-600">Stock: <span className="font-semibold">{quantity}</span></p>
             </div>
           </div>
-              )
-          }
+
+          {/* Right: Toggle + Buttons */}
+          <div className="flex flex-col items-end gap-2 w-full md:w-auto">
+            {/* Toggle Switch */}
+            <div className="flex items-center gap-1 px-3 py-2 border border-gray-300 rounded-lg shadow-sm bg-white hover:shadow-md transition cursor-pointer w-fit">
+            <span className="text-sm font-medium text-gray-700">
+              {isAvailable ? 'Available' : 'Unavailable'}
+            </span>
+
+            <label className="relative inline-flex items-center cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isAvailable}
+                onChange={() => setIsAvailable(!isAvailable)}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-500 transition-colors duration-300"></div>
+              <div className="absolute left-1 top-1 bg-white w-4 h-4 rounded-full shadow-md transform peer-checked:translate-x-5 transition-transform duration-300" />
+            </label>
+          </div>
+
+
+            <button
+              onClick={() => setIsEditing(true)}
+              className="bg-blue-600 text-white px-4 py-1.5 rounded-md hover:bg-blue-700 w-32 transition cursor-pointer"
+            >
+              Edit
+            </button>
+
+            <button
+              onClick={() => console.log('Delete product')}
+              className="bg-red-500 text-white px-4 py-1.5 rounded-md hover:bg-red-600 w-32 transition cursor-pointer"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
