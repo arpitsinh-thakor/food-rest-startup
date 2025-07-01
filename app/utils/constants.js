@@ -216,3 +216,50 @@ export const carouselData = [
     alt: "Food Collection Banner 5",
   },
 ];
+
+export const ordersData = [
+  {
+    "id": "ORD1001",
+    "date": "2025-06-28T10:30:00Z",
+    "totalAmount": 1499,
+    "items": [
+      { "name": "Organic Honey", "price": 499, "quantity": 2 },
+      { "name": "Turmeric Powder", "price": 501, "quantity": 1 }
+    ]
+  },
+  {
+    "id": "ORD1002",
+    "date": "2025-06-25T17:45:00Z",
+    "totalAmount": 899,
+    "items": [
+      { "name": "Masala Chai", "price": 299, "quantity": 3 }
+    ]
+  },
+  {
+    "id": "ORD1003",
+    "date": "2025-06-20T14:15:00Z",
+    "totalAmount": 1325,
+    "items": [
+      { "name": "Shuddh Ghee", "price": 650, "quantity": 1 },
+      { "name": "Whole Wheat Atta", "price": 675, "quantity": 1 }
+    ]
+  },
+  {
+    "id": "ORD1004",
+    "date": "2025-06-18T09:20:00Z",
+    "totalAmount": 1598,
+    "items": [
+      { "name": "Cold Pressed Coconut Oil", "price": 799, "quantity": 2 }
+    ]
+  },
+  {
+    "id": "ORD1005",
+    "date": "2025-06-10T11:00:00Z",
+    "totalAmount": 1020,
+    "items": [
+      { "name": "A2 Cow Milk", "price": 170, "quantity": 3 },
+      { "name": "Jaggery Powder", "price": 255, "quantity": 1 },
+      { "name": "Rock Salt", "price": 255, "quantity": 1 }
+    ]
+  }
+]

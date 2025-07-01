@@ -18,7 +18,9 @@ const Footer = () => {
         <div>
           <h3 className="text-md font-semibold mb-3">Quick Links</h3>
           <ul className="space-y-2 text-sm text-gray-300">
-            <li></li>
+            <li>
+              <Link href="/orders" className="hover:text-white">Track Your Order</Link>
+            </li>
             <li>
               <Link href="/products" className="hover:text-white">All Products</Link></li>
             <li>
@@ -27,6 +29,10 @@ const Footer = () => {
             <li>
               <Link href="/contact" className="hover:text-white">Contact Us</Link>
             </li>
+            <li>
+              <Link href="/orders" className="hover:text-white">Your Orders</Link>
+            </li>
+
           </ul>
         </div>
 
@@ -67,7 +73,7 @@ const Footer = () => {
       </div>
 
       {/* Bottom Line */}
-      <div className="mt-16 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
+      <div className="mt-20 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
         &copy; 2025 Food Rest Startup. All rights reserved.
       </div>
     </footer>
