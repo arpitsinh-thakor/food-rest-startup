@@ -25,7 +25,7 @@ const Footer = () => {
               <Link href="/about" className="hover:text-white">Return & Refund Policy</Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-white">FAQ's</Link>
+              <Link href="/contact" className="hover:text-white">FAQs</Link>
             </li>
             <li>
               <Link href="/orders" className="hover:text-white">Privacy</Link>
