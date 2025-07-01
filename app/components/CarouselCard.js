@@ -30,7 +30,7 @@ const CarouselCard = ({ images }) => {
   return (
     <div className="relative w-full mx-auto mb-3  border-b pb-1.5 border-gray-200">
       {/* Image */}
-      <div className="relative  h-50 md:h-48 lg:h-64 overflow-hidden">
+      <div className="relative  h-72 md:h-72 lg:h-72 overflow-hidden">
        <Image
           src={images[currentIndex].image}
           alt={images[currentIndex].alt}
