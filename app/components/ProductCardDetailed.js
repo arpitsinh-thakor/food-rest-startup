@@ -49,7 +49,7 @@ const ProductCardDetailed = ({ product }) => {
               <div
                 key={idx}
                 onClick={() => setActiveImageIndex(idx)}
-                className={`relative w-16 h-16 border-2 rounded-md overflow-hidden cursor-pointer ${
+                className={`relative w-24 h-28 border-2 rounded-md overflow-hidden cursor-pointer ${
                   activeImageIndex === idx ? 'border-blue-600' : 'border-gray-300'
                 }`}
               >
@@ -71,7 +71,7 @@ const ProductCardDetailed = ({ product }) => {
               alt={productName}
               fill
               className="object-cover rounded-xl"
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 800px) 100vw, 50vw"
               loading="lazy"
             />
             {isNew && (
