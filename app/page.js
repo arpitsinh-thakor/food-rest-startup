@@ -3,6 +3,7 @@ import { useState } from "react";
 import Carousel from "./components/Carousel";
 import Feed from "./components/Feed";
 import OrderSummaryPopup from './components/OrderSummaryPopup';
+import JoinMovement from "./components/fillers/JoinMovement";
 
 export default function Home() {
 
@@ -22,6 +23,7 @@ export default function Home() {
         <OrderSummaryPopup visible={showSummary} />
         <Carousel />
         <Feed showOrderSummary = {showOrderSummary}/>
+        <JoinMovement />
       </div>
     </div>
   );

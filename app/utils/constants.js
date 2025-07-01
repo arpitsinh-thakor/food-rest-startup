@@ -4,6 +4,10 @@ import img2 from "../assests/carousel_images/new1.jpg";
 import img3 from "../assests/carousel_images/new2.jpg";
 import img4 from "../assests/carousel_images/new3.jpg";
 import img5 from "../assests/carousel_images/new4.jpg";
+import img6 from "../assests/carousel_images/new5.jpg";
+import img7 from "../assests/carousel_images/new6.jpg";
+import img8 from "../assests/carousel_images/new7.jpg";
+import img9 from "../assests/carousel_images/new8.jpg";
 
 import product_img1 from "../assests/product_img1.jpg";
 import product_img2 from "../assests/product_img2.png";
@@ -193,22 +197,22 @@ export const carouselData = [
   },
   {
     id: 2,
-    image: img2,
+    image: img6,
     alt: "Food Collection Banner 2",
   },
   {
     id: 3,
-    image: img3,
+    image: img7,
     alt: "Food Collection Banner 3",
   },
   {
     id: 4,
-    image: img4,
+    image: img8,
     alt: "Food Collection Banner 4",
   },
   {
     id: 5,
-    image: img5,
+    image: img9,
     alt: "Food Collection Banner 5",
   },
 ];
