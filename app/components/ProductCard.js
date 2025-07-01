@@ -8,7 +8,7 @@ import OrderSummaryPopup from './OrderSummaryPopup';
 import {useSelector, useDispatch}  from 'react-redux';
 import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart } from '../store/features/cartSlice';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, showOrderSummary }) => {
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -24,13 +24,6 @@ const ProductCard = ({ product }) => {
 
   const [addedToCart, setAddedToCart] = useState(false);
   const [cartQuantity, setCartQuantity] = useState(1);
-
-  const [showSummary, setShowSummary] = useState(false);
-
-  const showOrderSummary = () => {
-    setShowSummary(true);
-    setTimeout(() => setShowSummary(false), 2000); 
-  };
 
   const discountedPrice = discountPercent
     ? (price / (1 - discountPercent / 100)).toFixed(2)
@@ -155,7 +148,6 @@ const ProductCard = ({ product }) => {
           )}
         </div>
       </div>
-      <OrderSummaryPopup visible={showSummary} />
     </div>
     
   );

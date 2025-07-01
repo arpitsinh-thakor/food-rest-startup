@@ -9,7 +9,7 @@ const OrderSummaryPopup = ({ visible }) => {
   if (!visible) return null;
 
   return (
-    <div className="fixed top-1/3 right-4 transform -translate-y-1/2 z-50 bg-white shadow-xl rounded-lg w-72 p-4 border border-gray-300 animate-fade-in-up">
+    <div className="fixed top-[70px] right-4 z-50 bg-white shadow-xl rounded-lg w-72 p-4 border border-gray-300 animate-fade-in-up transition-all">
       <h3 className="font-bold text-lg mb-2 text-gray-800">Cart Summary</h3>
       <div className="max-h-48 overflow-y-auto">
         {[...cartItems]

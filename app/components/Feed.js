@@ -4,7 +4,7 @@ import ProductCard from './ProductCard';
 
 const {feedData} =  require("../utils/constants");
 
-const Feed = () => {
+const Feed = ({showOrderSummary}) => {
   return (
     // bg-[#ff9a56]
     <div className="p-2">
@@ -14,7 +14,7 @@ const Feed = () => {
                 {
                     feedData.map((item) => (
                         <div key={item.id}  className="flex justify-center p-1">
-                            <ProductCard product = {item} />
+                        <ProductCard product = {item} showOrderSummary = {showOrderSummary}/>
                         </div>
                     ))
                 }
