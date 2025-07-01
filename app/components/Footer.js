@@ -3,8 +3,8 @@ import Link from 'next/link';
 
 const Footer = () => {
   return (
-    <footer className="w-full bg-gray-900 text-white py-6">
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+    <footer className="w-full bg-gray-900 text-white py-8">
+      <div className="max-w-7xl mx-auto px-6 mb-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
         
         {/* Company Info */}
         <div>
@@ -42,22 +42,32 @@ const Footer = () => {
         {/* Social Links */}
         <div>
           <h3 className="text-md font-semibold mb-3">Follow Us</h3>
-          <div className="flex space-x-4 text-blue-400">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              <Instagram size={20} />
-            </a>
-            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              <Facebook size={20} />
-            </a>
-            <a href="call" target="_blank" rel="noopener noreferrer" className="hover:text-white">
-              <PhoneCall size={20} />
-            </a>
+          <div className="flex flex-col gap-2 space-x-4 text-blue-400">
+            <div className="flex items-center gap-2">
+              <a href="" className='flex items-center  hover:text-white' target="_blank" rel="noopener noreferrer">
+                <Instagram size={20} />
+                <span className="ml-2">Instagram</span>
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <a href="" className='flex items-center  hover:text-white' target="_blank" rel="noopener noreferrer">
+                <Facebook size={20} />
+                <span className="ml-2">Facebook</span>
+              </a>
+            </div>
+            <div className="flex items-center gap-2">
+              <a href="" className='flex items-center  hover:text-white' target="_blank" rel="noopener noreferrer">
+                <PhoneCall size={20} />
+                <span className="ml-2">Watsapp</span>
+              </a>
+            </div>
+              
           </div>
         </div>
       </div>
 
       {/* Bottom Line */}
-      <div className="mt-10 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
+      <div className="mt-16 border-t border-gray-700 pt-4 text-center text-sm text-gray-500">
         &copy; 2025 Food Rest Startup. All rights reserved.
       </div>
     </footer>
