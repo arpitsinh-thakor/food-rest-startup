@@ -2,23 +2,22 @@
 
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
-import { selectIsAuthenticated, selectUserFirstName } from "../store/features/userSlice";
-import { UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
-import { useState, useRef } from "react";
-import {toast} from 'react-hot-toast';
-import { logout } from "../store/features/userSlice"; // Assuming you have a logout action
+import { selectIsAuthenticated, selectUserFirstName, logout } from "../store/features/userSlice";
 import { selectCartItemCount } from "../store/features/cartSlice";
+import { Menu, X, UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
+import { toast } from 'react-hot-toast';
 
 const Navbar = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const userFirstName = useSelector(selectUserFirstName);
+  const cartItemCount = useSelector(selectCartItemCount);
   const greeting = isAuthenticated ? `Hello, ${userFirstName}` : "Welcome, Guest";
+
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const timeoutRef = useRef(null);
-
   const dispatch = useDispatch();
-
-  const cartItemCount = useSelector(selectCartItemCount)
 
   const handleMouseEnter = () => {
     clearTimeout(timeoutRef.current);
@@ -28,114 +27,163 @@ const Navbar = () => {
   const handleMouseLeave = () => {
     timeoutRef.current = setTimeout(() => {
       setDropdownOpen(false);
-    }, 500); 
+    }, 400);
   };
 
   const handleLogout = (e) => {
     e.preventDefault();
     localStorage.removeItem("token");
-    dispatch(logout()); 
-    setDropdownOpen(false); 
+    dispatch(logout());
+    setDropdownOpen(false);
+    setMobileMenuOpen(false);
     toast.success("Logged out successfully!");
   };
 
+  // Close sidebar on escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
+    <>
+      {/* NAVBAR */}
+      <nav className="bg-gray-900 text-white shadow sticky top-0 z-50 rounded-t-md">
+        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
-    <nav className="bg-gray-900 text-white shadow sticky top-0 z-50  rounded-t-md p-1">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
-        
-        {/* Left: Brand + Links */}
-        <div className="flex items-center space-x-4">
-          <Link href="/" className="text-xl font-bold text-green-400 hover:text-green-300">
-            Food-Rest-Startup
-          </Link>
-          <Link href="/" className="hover:text-gray-300">
-            <House size={24} className="inline-block mr-1" />
-          </Link>
-        </div>
-
-        {/* Center: Search Bar */}
-        <div className="mx-4 w-full max-w-md">
-          <form 
-            onSubmit={(e) => {
-              e.preventDefault();
-              const query = e.target.search.value.trim();
-              if (query) {
-                // toast.success(`Searching for "${query}"`);
-              }
-            }} 
-            className="flex items-center bg-white rounded-full overflow-hidden shadow-sm focus-within:ring-1 focus-within:ring-white"
-          >
-            <input 
-              type="text"
-              name="search"
-              placeholder="Search for products..."
-              className="flex-grow px-4 py-2  text-black placeholder-gray-400 focus:outline-none"
-            />
-            <button 
-              type="submit" 
-              className="py-2.5 px-4 rounded-r-full bg-gray-300  hover:bg-gray-400 transition"
-            >
-              <Search size={20} className="text-gray-800" />
-            </button>
-          </form>
-
-        </div>
-
-
-        {/* Right: Auth / Profile Section */}
-        <div className="flex gap-2 items-center space-x-2 relative">
-          <span className="text-sm text-gray-300">{greeting}</span>
-
-          <Link href="/seller" className="bg-white text-gray-500 border hover:border border-white rounded-xl px-4">Seller</Link>
-          <Link href="/products" className="hover:text-gray-300">All Products</Link>
-
-          <Link href="/cart" className="relative hover:text-gray-300">
-            <ShoppingCart size={24} className="inline-block mr-1" />
-            
-            {cartItemCount > 0 && (
-              <span className="absolute -top-2 -right-1 bg-red-600 text-white text-xs font-semibold rounded-full px-1.5 py-0.5">
-                {cartItemCount}
-              </span>
-            )}
-          </Link>
-
-          {!isAuthenticated ? (
-            <Link href="/login" className="
-              flex items-center 
-              hover:text-gray-300">
-              <LogIn size={24} />
-              <span className="ml-1">Login</span>
+          {/* Left: Logo */}
+          <div className="flex items-center space-x-4">
+            <Link href="/" className="text-xl font-bold text-green-400 hover:text-green-300">
+              Food-Rest
             </Link>
-          ) : (
-            <div
-              className="relative"
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-            >
-              {/* Profile Icon */}
-              <button className="hover:text-gray-300 flex items-center">
-                <UserCircle size={28} />
-              </button>
+          </div>
 
-              {/* Dropdown Menu */}
-              {dropdownOpen && (
-                <div className="absolute right-0 mt-2 w-25 bg-white text-gray-900 rounded shadow-lg z-50">
-                  <Link href="/profile" className="block px-4 py-2 hover:bg-blue-200">Profile</Link>
-                  <Link href="/orders" className="block px-4 py-2 hover:bg-green-100">Orders</Link>
-                  <button
-                    onClick={handleLogout}
-                    className="block w-full text-left px-4 py-2 hover:bg-red-100 text-red-600"
-                  >
+          {/* Center: Search (hidden on mobile) */}
+          <div className="hidden sm:block mx-4 w-full max-w-md">
+            <form onSubmit={(e) => e.preventDefault()} className="flex items-center bg-white rounded-full overflow-hidden">
+              <input
+                type="text"
+                name="search"
+                placeholder="Search..."
+                className="flex-grow px-4 py-2 text-black placeholder-gray-400 focus:outline-none"
+              />
+              <button type="submit" className="px-4 py-2 bg-gray-300 hover:bg-gray-400">
+                <Search size={20} className="text-gray-700" />
+              </button>
+            </form>
+          </div>
+
+
+          {/* Right: Desktop Links */}
+          <div className="hidden sm:flex items-center gap-4">
+            <span className="text-sm text-gray-300">{greeting}</span>
+            <Link href="/seller" className="text-sm bg-white text-gray-700 hover:text-black rounded-xl px-3 py-1">
+              Seller
+            </Link>
+            <Link href="/products" className="hover:text-gray-300 text-sm">All Products</Link>
+            <Link href="/cart" className="relative hover:text-gray-300">
+              <ShoppingCart size={22} />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-2 -right-1 bg-red-600 text-white text-xs font-semibold rounded-full px-1.5">
+                  {cartItemCount}
+                </span>
+              )}
+            </Link>
+
+            {!isAuthenticated ? (
+              <Link href="/login" className="flex items-center hover:text-gray-300">
+                <LogIn size={22} />
+                <span className="ml-1 text-sm">Login</span>
+              </Link>
+            ) : (
+              <div className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+                <button className="hover:text-gray-300 flex items-center">
+                  <UserCircle size={26} />
+                </button>
+                {dropdownOpen && (
+                  <div className="absolute right-0 mt-2 w-40 bg-white text-gray-900 rounded shadow-lg z-50">
+                    <Link href="/profile" className="block px-4 py-2 hover:bg-blue-100">Profile</Link>
+                    <Link href="/orders" className="block px-4 py-2 hover:bg-green-100">Orders</Link>
+                    <button onClick={handleLogout} className="block w-full text-left px-4 py-2 text-red-600 hover:bg-red-100">Logout</button>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Hamburger Icon - Mobile */}
+          <div className="sm:hidden flex items-center space-x-4">
+            <Link href="/cart" className="relative hover:text-gray-300">
+              <ShoppingCart size={22} />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-2 -right-1 bg-red-600 text-white text-xs font-semibold rounded-full px-1.5">
+                  {cartItemCount}
+                </span>
+              )}
+            </Link>
+            <div className="sm:hidden flex items-center">
+            <button onClick={() => setMobileMenuOpen(true)}>
+              <Menu size={26} />
+            </button>
+          </div>
+          </div>
+        </div>
+      </nav>
+
+      {/* Overlay + Sidebar */}
+      {mobileMenuOpen && (
+        <>
+          {/* Dim Background */}
+          
+          {/* Slide-in Sidebar */}
+          <div className="fixed right-0 top-0 h-full w-4/7 justify-between bg-white z-50 p-5 shadow-lg transition-transform duration-300 transform translate-x-0">
+            <div className="flex flex-col">
+              <div className="flex justify-between items-center mb-4">
+                <h2 className="text-lg font-semibold text-gray-800">Menu</h2>
+                <button onClick={() => setMobileMenuOpen(false)}>
+                  <X size={24} />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-gray-00">
+                <div className="text-sm text-gray-600">{greeting}</div>
+                <Link href="/seller" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>Seller</Link>
+                <Link href="/products" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>All Products</Link>
+                <Link href="/cart" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>
+                  Cart {cartItemCount > 0 && <span className="ml-2 bg-red-600 text-white text-xs rounded-full px-2">{cartItemCount}</span>}
+                </Link>
+
+                {!isAuthenticated ? (
+                  <Link href="/login" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>Login</Link>
+                ) : (
+                  <>
+                    <Link href="/profile" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>Profile</Link>
+                    <Link href="/orders" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>Orders</Link>
+                  </>
+                )}
+              </div>
+
+            </div>
+            <div
+            
+              >
+                {isAuthenticated && (
+                  <button 
+                    onClick={handleLogout} 
+                    className="fixed right-0 bottom-0 mt-4 w-full bg-red-600 text-white py-2 rounded hover:bg-red-700">
                     Logout
                   </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-    </nav>
+                )}
+              </div>
+          </div>
+        </>
+      )}
+    </>
   );
 };
 
