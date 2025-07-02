@@ -10,7 +10,7 @@ const CarouselCard = ({ images }) => {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % total);
-    }, 2000); // Auto-slide every 2 seconds
+    }, 3000); // Slower auto-slide for better UX
 
     return () => clearInterval(interval);
   }, [total]);
@@ -28,44 +28,49 @@ const CarouselCard = ({ images }) => {
   };
 
   return (
-    <div className="relative w-full mx-auto mb-3  border-b pb-1.5 border-gray-200">
-      {/* Image */}
-      <div className="relative  h-72 md:h-72 lg:h-72 overflow-hidden">
-       <Image
+    <div className="relative w-full mx-auto mb-3 border-b pb-2 border-gray-200">
+
+      {/* Image Container */}
+      <div className="relative w-full h-[250px] sm:h-[280px] md:h-[300px] lg:h-[320px] overflow-hidden ">
+        <Image
           src={images[currentIndex].image}
           alt={images[currentIndex].alt}
           fill
-          className='object-fill w-full h-full transition-transform duration-500 ease-in-out'
+          sizes="100vw"
+          className="object-cover transition duration-700 ease-in-out"
+          priority
         />
       </div>
 
-      {/* Navigation Buttons */}
-      
-
-      {/* Dots Indicator */}
-      <div className="flex items-center justify-center space-x-2 mt-1">
+      {/* Navigation Dots & Buttons */}
+      <div className="flex items-center justify-center gap-2 mt-2">
+        {/* Prev Button */}
         <button
           onClick={handlePrev}
-          className="bg-white p-1 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
+          className="bg-white p-1 rounded-full shadow-md hover:bg-gray-100 transition cursor-pointer"
         >
-        < ChevronLeft className="w-3 h-3" />
+          <ChevronLeft className="w-3 h-3 sm:w-3 sm:h-3 text-gray-600" />
         </button>
-        {
-          images.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => handleDotClick(index)}
-            className={`w-2 h-2 rounded-full ${
-              index === currentIndex ? 'bg-blue-500' : 'bg-gray-200'
-            } transition`}
-          />
-          ))
-        }
+
+        {/* Dots */}
+        <div className="flex gap-1">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => handleDotClick(index)}
+              className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full ${
+                index === currentIndex ? 'bg-blue-500' : 'bg-gray-300'
+              }`}
+            />
+          ))}
+        </div>
+
+        {/* Next Button */}
         <button
           onClick={handleNext}
-           className="  bg-white p-1 rounded-full shadow hover:bg-gray-100 transition cursor-pointer"
+          className="bg-white p-1 rounded-full shadow-md hover:bg-gray-100 transition cursor-pointer"
         >
-          <ChevronRight className="w-3 h-3" />
+          <ChevronRight className="w-3 h-3 sm:w-3 sm:h-3 text-gray-600" />
         </button>
       </div>
     </div>

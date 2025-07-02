@@ -57,9 +57,12 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
           {/* Left: Logo */}
-          <div className="flex items-center space-x-4">
-            <Link href="/" className="text-xl font-bold text-green-400 hover:text-green-300">
+          <div className="flex items-center space-xl-4 gap-1">
+            <Link href="/" className="text-xl mr-1 font-bold text-green-400 hover:text-green-300">
               Food-Rest
+            </Link>
+            <Link href="/" className="flex items-center text-gray-300 hover:text-white">
+              <House size={20} className="mr-1" />
             </Link>
           </div>
 
@@ -155,7 +158,7 @@ const Navbar = () => {
                 <Link href="/seller" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>Seller</Link>
                 <Link href="/products" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>All Products</Link>
                 <Link href="/cart" className="block hover:text-green-600" onClick={() => setMobileMenuOpen(false)}>
-                  Cart {cartItemCount > 0 && <span className="ml-2 bg-red-600 text-white text-xs rounded-full px-2">{cartItemCount}</span>}
+                  Cart {cartItemCount > 0 && <span className="ml-1 bg-red-600 text-white text-xs rounded-full px-2 py-1">{cartItemCount}</span>}
                 </Link>
 
                 {!isAuthenticated ? (

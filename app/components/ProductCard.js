@@ -7,6 +7,7 @@ import OrderSummaryPopup from './OrderSummaryPopup';
 
 import {useSelector, useDispatch}  from 'react-redux';
 import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart } from '../store/features/cartSlice';
+import { ShoppingCartIcon } from 'lucide-react';
 
 const ProductCard = ({ product, showOrderSummary }) => {
   const router = useRouter();
@@ -31,7 +32,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
 
   return (
     <div
-  className="bg-white rounded-xl p-1 flex flex-col w-11/12 h-full
+  className="bg-white rounded-xl p-1 flex flex-col w-full h-full
               border-1 border-transparent
              hover:border-black
              transition-all duration-300
@@ -84,7 +85,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
       </h2>
 
       {/* Price + Cart in a horizontal layout */}
-      <div className="flex items-start justify-between gap-3 px-2 py-2 bg-gray-100 rounded-lg ">
+      <div className="flex items-center justify-between px-2 py-2 gap-1 bg-gray-100 rounded-lg ">
         {/* Price */}
         <div className="flex flex-col"> 
           <p className="text-gray-700 text-sm">Price:</p>
@@ -101,10 +102,10 @@ const ProductCard = ({ product, showOrderSummary }) => {
         </div>
 
         {/* Cart Actions */}
-        <div className="flex flex-col items-end gap-1 min-w-[110px]">
+        <div className="flex flex-col items-center justify-between gap-0.5 min-w-[90px] ">
           {addedToCart ? (
             <>
-              <div className="flex items-center gap-1.5 w-full">
+              <div className="flex  items-center gap-1 w-full">
                 <button
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
                   onClick={() =>
@@ -136,7 +137,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
             </>
           ) : (
             <button
-                className="w-full bg-blue-500 text-white py-1.5 rounded hover:bg-blue-600 transition text-sm hover:cursor-pointer"
+                className="w-full bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition text-sm hover:cursor-pointer"
                 onClick={() => {
                   dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
                   setAddedToCart(true);
@@ -144,7 +145,9 @@ const ProductCard = ({ product, showOrderSummary }) => {
                   showOrderSummary();
                 }}
             >
-              Add to Cart
+              <div>
+                <ShoppingCartIcon className="inline mr-1 text-white" />
+              </div>
             </button>
           )}
         </div>
