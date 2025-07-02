@@ -118,18 +118,20 @@ const OrderSummaryCard = ({
       </div>
 
       {/* Payment Section */}
-      <div className="border-t border-gray-300 py-1 pb-2 mt-3">
-        <label className="text-sm font-semibold text-gray-700">PAYMENT METHOD</label>
+      <div className="border-t w-full border-gray-300 py-1 pb-2 mt-3">
+        <label className="w-full text-sm font-semibold text-gray-700">PAYMENT METHOD</label>
         <select
           value={paymentMethod}
           onChange={(e) => onPaymentChange(e.target.value)}
           className="bg-white mt-2 w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
         >
-          <option>Cash On Delivery</option>
-          <option>UPI</option>
-          <option>Credit Card</option>
-          <option>Net Banking</option>
+          <option value="Cash On Delivery">Cash On Delivery</option>
+          <option value="Online Payment">Online Payment</option>
+          <option value="UPI">UPI</option>
+          <option value="Card Payment">Card Payment</option>
+          <option value="Wallet">Wallet</option>
         </select>
+
       </div>
 
       {/* Coupon Section */}
