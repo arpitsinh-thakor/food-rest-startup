@@ -7,7 +7,7 @@ import { use } from "react";
 
 export async function GET(request) {
     try{
-        dbConnect()
+        await dbConnect()
 
         const rawProducts = await Product.find({ isAvailable: true },
             {
