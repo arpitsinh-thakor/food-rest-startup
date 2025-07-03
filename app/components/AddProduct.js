@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { useSelector } from 'react-redux';
 import {toast} from 'react-hot-toast';
 
-const AddProduct = () => {
+const AddProduct = ({ onSuccess }) => {
   // Get userId from Redux store
   const user = useSelector((state) => state.user);
   const userId = user?.user?.id || '';
@@ -91,9 +91,11 @@ const AddProduct = () => {
         },
       });
 
-      if (res.status === 200) {
+      if (res.status === 201) {
 
         toast.success('Product added successfully!');
+        
+        if (onSuccess) onSuccess(); 
 
         // Reset fields
         setProductName('');
@@ -105,8 +107,9 @@ const AddProduct = () => {
         setWeight('');
         setSelfLife('');
         setDiscountPercent('');
-        setIsNew(false);
+        setIsNewProduct(false);
         setError('');
+
       }
     } catch (err) {
       console.error(err);

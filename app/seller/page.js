@@ -1,14 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
-import { setUser } from '../store/features/userSlice';
+import { selectIsAuthenticated, selectIsSeller, setUser } from '../store/features/userSlice';
 import { toast } from 'react-hot-toast';
 
 export default function Seller() {
   const router = useRouter();
   const dispatch = useDispatch();
+
+  const isAuthenticated = useSelector(selectIsAuthenticated)
+  const isSeller = useSelector(selectIsSeller)
 
   const [isLoginForm, setIsLoginForm] = useState(true);
   const [formData, setFormData] = useState({
@@ -19,6 +22,12 @@ export default function Seller() {
     confirmPassword: ''
   });
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (isAuthenticated && isSeller) {
+      router.push('/seller/dashboard');
+    }
+  }, [isAuthenticated, isSeller, router]);
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));

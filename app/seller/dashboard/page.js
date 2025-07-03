@@ -14,6 +14,7 @@ export default function Dashboard() {
   const [view, setView] = useState("add");
   const [products, setProducts] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [refresh, setRefresh] = useState(false);
 
   // Function to handle fetching products
   const fetchProducts = async () => {
@@ -61,7 +62,7 @@ export default function Dashboard() {
       fetchProducts();
       // fetchOrders();
     }
-  }, [userId]);
+  }, [userId, refresh]);
 
 
   const tabStyle = (active) =>
@@ -103,7 +104,7 @@ export default function Dashboard() {
 
           {/* Main Content */}
           <div className="bg-[#fef3e7] md:col-span-3 p-6 rounded-xl shadow-lg space-y-6">
-            {view === "add" && <AddProduct />}
+            {view === "add" && <AddProduct onSuccess = {()=>setRefresh(prev => !prev)} />}
 
             {view === "products" && (
               <div>
