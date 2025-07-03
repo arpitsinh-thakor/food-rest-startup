@@ -1,14 +1,68 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddProduct from "@/app/components/AddProduct";
 import SellerProductCard from "@/app/components/SellerProductCard";
 import {SquarePlus, View, ListOrdered} from 'lucide-react'
+import { useSelector } from "react-redux";
 
 const { feedData } = require("../../utils/constants");
 
 export default function Dashboard() {
+  const user = useSelector((state) => state.user);
+  const userId = user?.user?.id || '';
   const [view, setView] = useState("add");
+  const [products, setProducts] = useState([]);
+  const [orders, setOrders] = useState([]);
+
+  // Function to handle fetching products
+  const fetchProducts = async () => {
+    try {
+      const response = await fetch("/api/seller/getProducts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ userId }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch products");
+      }
+
+      const data = await response.json();
+      setProducts(data.products || []);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+    }
+  }
+  const fetchOrders = async () => {
+    // commented out for now
+    try {
+      const response = await fetch("/api/seller/getOrders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ userId }),
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch orders");
+      }
+      const data = await response.json();
+      setOrders(data.orders || []);
+    } catch (error) {
+      console.error("Error fetching orders:", error);
+    }
+  }
+
+  useEffect(() => {
+    if (userId) {
+      fetchProducts();
+      // fetchOrders();
+    }
+  }, [userId]);
+
 
   const tabStyle = (active) =>
     `py-3 px-4 rounded-md transition font-medium text-sm shadow-sm ${
@@ -56,11 +110,11 @@ export default function Dashboard() {
                 <h2 className="text-xl font-semibold mb-4 border-b pb-2">
                   Your Products
                 </h2>
-                {feedData && feedData.length > 0 ? (
+                {products && products.length > 0 ? (
                   <div className="space-y-3">
-                    {feedData.map((product) => (
+                    {products.map((product) => (
                       <SellerProductCard
-                        key={product.id}
+                        key={product._id}
                         product={product}
                       />
                     ))}

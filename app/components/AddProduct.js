@@ -4,8 +4,13 @@ import React, { useState, useRef } from 'react';
 import axios from 'axios';
 import { Camera, } from 'lucide-react';
 import Image from 'next/image';
+import { useSelector } from 'react-redux';
 
 const AddProduct = () => {
+  // Get userId from Redux store
+  const user = useSelector((state) => state.user);
+  const userId = user?.user?.id || '';
+
   const [productImages, setProductImages] = useState([null, null, null, null]);
   const fileInputs = useRef([null, null, null, null]);
 
@@ -17,7 +22,7 @@ const AddProduct = () => {
   const [weight, setWeight] = useState('');
   const [selfLife, setSelfLife] = useState('');
   const [discountPercent, setDiscountPercent] = useState('');
-  const [isNew, setIsNew] = useState(false);
+  const [isNewProduct, setIsNewProduct] = useState(false);
   const [error, setError] = useState('');
 
   const handleImageClick = (index) => {
@@ -55,11 +60,20 @@ const AddProduct = () => {
       return;
     }
 
+    const productImagesUrls = createImageUrls(productImages);
+
     const formData = new FormData();
+
+    formData.append('userId', userId); // Append userId to formData
     formData.append('productName', productName);
-    productImages.forEach((img) => {
-      if (img) formData.append('productImages', img);
+
+    const imageUrls = await Promise.all(productImagesUrls);
+    imageUrls.forEach((url, index) => {
+      if (url) {
+        formData.append(`productImages[${index}]`, url);
+      }
     });
+
     formData.append('category', category);
     formData.append('description', description);
     formData.append('quantity', quantity);
@@ -67,7 +81,7 @@ const AddProduct = () => {
     formData.append('weight', weight);
     formData.append('selfLife', selfLife);
     if (discountPercent) formData.append('discountPercent', discountPercent);
-    formData.append('isNew', isNew);
+    formData.append('isNewProduct', isNewProduct);
 
     try {
       const res = await axios.post('/api/seller/add-product', formData, {
@@ -96,6 +110,26 @@ const AddProduct = () => {
       setError(err?.response?.data?.message || err.message);
     }
   };
+
+  const createImageUrls = (images) => {
+    //upload to cloudinary and return the URLs
+    return images.map((img) => {
+      if (img) {
+        const formData = new FormData();
+        formData.append('file', img);
+        formData.append('upload_preset', process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET);
+        return axios.post(`https://api.cloudinary.com/v1_1/${process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME}/upload`, formData)
+          .then(response => response.data.secure_url)
+          .catch(error => {
+            console.error('Image upload failed:', error);
+            return null;
+          });
+      }
+      return null;
+    })
+  }
+
+
 
   return (
     <div className="w-full max-w-2xl p-6 bg-white rounded-lg shadow">
@@ -271,8 +305,8 @@ const AddProduct = () => {
             <select
               className="w-full p-2 border rounded bg-gray-50"
               placeholder='Is this a new product?'
-              value={isNew}
-              onChange={(e) => setIsNew(e.target.value === 'true')}
+              value={isNewProduct}
+              onChange={(e) => setIsNewProduct(e.target.value === 'true')}
             >
               <option value="false">No</option>
               <option value="true">Yes</option>
