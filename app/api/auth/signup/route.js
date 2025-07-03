@@ -44,9 +44,6 @@ export async function POST(req) {
       return NextResponse.json({ error: "Error generating token" }, { status: 500 });
     }
 
-    console.log("User created successfully:", newUser);
-    console.log("Token generated successfully:", token);
-
     return NextResponse.json(
         {
           message: "User created successfully",

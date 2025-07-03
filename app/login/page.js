@@ -40,14 +40,23 @@ export default function AuthForm() {
 
     try {
       if (isLoginForm) {
-        const res = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/login`, { email, password });
-        if (res.status === 200) {
-          saveUser(res.data.user);
-          localStorage.setItem('token', res.data.token || '');
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+        
+        if (res.ok) {
+          saveUser(data.user);
+          localStorage.setItem('token', data.token || '');
           toast.success('Logged in successfully!');
           router.push('/');
         } else {
-          setError('Invalid email or password.');
+          setError(data.message || 'Failed to log in.');
         }
       } else if (password !== confirmPassword) {
         setError('Passwords do not match.');
