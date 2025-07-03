@@ -21,7 +21,7 @@ export async function POST(req){
         if (!isMatch) {return  NextResponse.json({ error: "Invalid password" }, { status: 401 });}
 
         const token = jwt.sign(
-            { id: user._id, firstName: user.firstName, lastName: user.lastName, email: user.email },
+            { id: user._id, firstName: user.firstName, lastName: user.lastName, email: user.email, },
             process.env.NEXT_PUBLIC_JWT_SECRET, 
             { expiresIn: "1d" })
         

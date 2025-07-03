@@ -32,7 +32,7 @@ export async function POST(req) {
         });
         await newSeller.save();
     
-        const token = jwt.sign({ id: newSeller._id, firstName, lastName, email }, process.env.NEXT_PUBLIC_JWT_SECRET, {
+        const token = jwt.sign({ id: newSeller._id, firstName, lastName, email, role: 'seller' }, process.env.NEXT_PUBLIC_JWT_SECRET, {
             expiresIn: "1d",
         });
     
@@ -48,6 +48,7 @@ export async function POST(req) {
                 firstName: newSeller.firstName,
                 lastName: newSeller.lastName,
                 email: newSeller.email,
+                role: "seller",
             },
             token: token,
         },

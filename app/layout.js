@@ -7,6 +7,7 @@ import Providers from './store/Providers';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import { Toaster } from 'react-hot-toast';
+import AutoLogin from './components/AutoLogin';
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
@@ -26,7 +27,14 @@ export default function RootLayout({ children }) {
             lg:ml-4 lg:mr-4
             md:ml-2 md:mr-2
             ">
+            
+            <AutoLogin>
+
             <Navbar />
+            
+            </AutoLogin>
+
+            {/* Toast notifications */}
 
             <Toaster
               position="top-center"

@@ -36,7 +36,7 @@ export async function POST(req) {
     });
     await newUser.save();
 
-    const token = jwt.sign({ id: newUser._id, firstName, lastName, email }, process.env.NEXT_PUBLIC_JWT_SECRET, {
+    const token = jwt.sign({ id: newUser._id, firstName, lastName, email, }, process.env.NEXT_PUBLIC_JWT_SECRET, {
       expiresIn: "1d",
     });
 

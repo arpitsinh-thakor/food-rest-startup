@@ -21,7 +21,7 @@ export async function POST(req){
         if (!isMatch) {return  NextResponse.json({ error: "Invalid password" }, { status: 401 });}
 
         const token = jwt.sign(
-            { id: seller._id, firstName: seller.firstName, lastName: seller.lastName, email: seller.email },
+            { id: seller._id, firstName: seller.firstName, lastName: seller.lastName, email: seller.email, role: "seller" },
             process.env.NEXT_PUBLIC_JWT_SECRET, 
             { expiresIn: "1d" })
         
@@ -37,6 +37,7 @@ export async function POST(req){
                     firstName: seller.firstName,
                     lastName: seller.lastName,
                     email: seller.email,
+                    role: "seller",
                   },
                 token: token,
             },

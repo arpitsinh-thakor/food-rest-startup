@@ -5,6 +5,7 @@ import axios from 'axios';
 import { Camera, } from 'lucide-react';
 import Image from 'next/image';
 import { useSelector } from 'react-redux';
+import {toast} from 'react-hot-toast';
 
 const AddProduct = () => {
   // Get userId from Redux store
@@ -91,7 +92,9 @@ const AddProduct = () => {
       });
 
       if (res.status === 200) {
-        console.log('Product added successfully');
+
+        toast.success('Product added successfully!');
+
         // Reset fields
         setProductName('');
         setProductImages([null, null, null, null]);

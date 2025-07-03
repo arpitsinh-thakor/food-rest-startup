@@ -51,7 +51,9 @@ export default function Seller() {
         const data = await res.json();
         
         if (res.ok) {
+          //add user to redux store & role = 'seller'
           saveUser(data.user);
+
           localStorage.setItem('token', data.token || '');
           toast.success('Logged in successfully!');
           router.push('/seller/dashboard');

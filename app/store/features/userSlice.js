@@ -7,6 +7,7 @@ const userSlice = createSlice({
         isAuthenticated: false,
         loading: false,
         error: null,
+        isSeller: false,
     },
     reducers: {
         loginRequest(state) {
@@ -18,7 +19,7 @@ const userSlice = createSlice({
             state.isAuthenticated = true;
             state.loading = false;
             state.error = null;
-
+            state.isSeller = action.payload.role === "seller";
         },
         loginFailure(state, action) {
             state.loading = false;
@@ -29,6 +30,7 @@ const userSlice = createSlice({
             state.isAuthenticated = false;
             state.loading = false;
             state.error = null;
+            state.isSeller = false;
         },
     },
 });
@@ -45,5 +47,6 @@ export const selectIsAuthenticated = (state) => state.user.isAuthenticated;
 export const selectUserFirstName = (state) => state.user.user?.firstName || "First Name";
 export const selectLoading = (state) => state.user.loading;
 export const selectError = (state) => state.user.error;
+export const selectIsSeller = (state) => state.user.isSeller;
 
 export default userSlice.reducer;
