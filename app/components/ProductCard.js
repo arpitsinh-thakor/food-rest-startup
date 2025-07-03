@@ -110,7 +110,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
                   onClick={() =>
                     cartQuantity > 1
-                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1), showOrderSummary()):
+                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1), window.location.pathname === '/' && showOrderSummary()):
                         dispatch(removeItemFromCart(id), setAddedToCart(false), setCartQuantity(1),
                         toast.error(`${productName} removed from cart!`)
                       )
@@ -125,7 +125,9 @@ const ProductCard = ({ product, showOrderSummary }) => {
                     if (cartQuantity < quantity) {
                       dispatch(increaseItemQuantity(id));
                       setCartQuantity(cartQuantity + 1);
-                      showOrderSummary();
+                      if(window.location.pathname === '/'){
+                        showOrderSummary();
+                      }
                     }else{
                         toast.error(`Maximum availabe quantity reached for ${productName}`);
                     }
@@ -142,7 +144,10 @@ const ProductCard = ({ product, showOrderSummary }) => {
                   dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
                   setAddedToCart(true);
                   toast.success(`${productName} added to cart!`)
-                  showOrderSummary();
+                  // call showOrderSummary when it's home page
+                  if(window.location.pathname === '/'){
+                    showOrderSummary();
+                  }
                 }}
             >
               <div>

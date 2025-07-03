@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
 import { selectIsAuthenticated, selectUserFirstName, logout } from "../store/features/userSlice";
-import { selectCartItemCount } from "../store/features/cartSlice";
+import { clearCart, selectCartItemCount } from "../store/features/cartSlice";
 import { Menu, X, UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { toast } from 'react-hot-toast';
@@ -34,6 +34,7 @@ const Navbar = () => {
     e.preventDefault();
     localStorage.removeItem("token");
     dispatch(logout());
+    dispatch(clearCart())
     setDropdownOpen(false);
     setMobileMenuOpen(false);
     toast.success("Logged out successfully!");
