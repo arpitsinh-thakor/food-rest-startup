@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
 import { setUser } from '../store/features/userSlice';
-import axios from 'axios';
 import { toast } from 'react-hot-toast';
 
 export default function AuthForm() {
@@ -54,18 +53,23 @@ export default function AuthForm() {
         setError('Passwords do not match.');
         return;
       } else {
-        const res = await axios.post(`${process.env.NEXT_PUBLIC_BACKEND_URL}/auth/signup`, {
-          firstName,
-          lastName,
-          email,
-          password,
-          confirmPassword
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ firstName, lastName, email, password, confirmPassword })
         });
-        if (res.status === 201) {
-          saveUser(res.data);
+
+        const data = await res.json();
+        
+        if (res.ok) {
+          saveUser(data.user);
+          localStorage.setItem('token', data.token || '');
           toast.success('Account created successfully!');
+          router.push('/');
         } else {
-          setError('Failed to create account. Please try again.');
+          setError(data.message || 'Failed to create account.');
         }
       }
     } catch (err) {
