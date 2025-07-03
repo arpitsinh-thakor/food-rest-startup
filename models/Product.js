@@ -27,12 +27,6 @@ const ProductSchema = new mongoose.Schema({
                 },
                 message: "At least one image is required."
             },
-            {
-                validator: function (v) {
-                    return v.every(url => /^https?:\/\/.+\.(jpg|jpeg|png|gif)$/.test(url));
-                },
-                message: "All images must be valid URLs."
-            }
         ]
     },
     category: {
