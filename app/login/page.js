@@ -6,7 +6,8 @@ import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "../store/features/userSlice";
 import { toast } from "react-hot-toast";
 import LoginSpinner from "../components/Shimmers/LoginSpinner";
-
+import { signIn } from "next-auth/react";
+import Image from "next/image";
 
 export default function AuthForm() {
   const router = useRouter();
@@ -213,6 +214,18 @@ export default function AuthForm() {
               : "Already have an account? Sign In"}
           </p>
         </form>
+          
+        <div className="text-center my-4 text-gray-400">OR</div>
+
+        <div className="flex items-center justify-center mt-6">
+              <button
+                type="button"
+                onClick={() => signIn("google", { callbackUrl: "/" })}
+                className="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-md font-semibold hover:cursor-pointer"
+              >
+                Sign in with Google
+              </button>
+        </div>
       </div>
     </div>
   );

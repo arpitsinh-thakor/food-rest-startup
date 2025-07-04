@@ -17,7 +17,9 @@ const UserSchema = new mongoose.Schema({
     },
     password: {
         type: String,
-        required: true,
+        required: function () {
+            return !this.provider || this.provider === "credentials";
+        },
     },
     phone: {
         type: String,
@@ -40,6 +42,17 @@ const UserSchema = new mongoose.Schema({
         type: Boolean,
         default: false,
     },
+    image:{
+        type: String,
+    },
+    provider: {
+        type: String,
+        default: "credentials",
+    },
+    googleId: {
+        type: String,
+        unique: true,
+    },
 },
 {
     timestamps: true,
@@ -47,3 +60,15 @@ const UserSchema = new mongoose.Schema({
 
 const User = mongoose.models.User || mongoose.model("User", UserSchema);
 module.exports = User;
+
+// name: {
+//         type: String,
+//     },
+//     image: {
+//         type: String,
+//     },
+//     provider:{
+//         type: String,
+//         enum: ["google", "facebook", "instagram" ,"local"],
+//         default: "local",
+//     }
