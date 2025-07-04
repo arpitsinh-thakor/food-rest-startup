@@ -1,15 +1,18 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import ProductCard from './ProductCard';
+import ProductGridShimmer from './Shimmers/ProductGridShimmer';
 
 const {feedData} =  require("../utils/constants");
 
 const Feed = ({showOrderSummary}) => {
 
     const [products, setProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     // Function to handle fetching products
     const fetchProducts = async () => {
+        setLoading(true);
         try {
             const response = await fetch("/api/products/getAllProducts", {
                 method: "GET",
@@ -30,12 +33,20 @@ const Feed = ({showOrderSummary}) => {
             console.error("Error fetching products:", error);
             return [];
         }
+        finally{
+            setLoading(false);
+        }
     }
 
     useEffect(() => {
         fetchProducts();
     }, []);
 
+    if (loading) {
+        return (
+            <ProductGridShimmer count={10} />
+        )
+    }
 
   return (
     // bg-[#ff9a56]

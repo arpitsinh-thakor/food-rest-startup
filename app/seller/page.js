@@ -107,7 +107,6 @@ export default function Seller() {
     finally{
       setLoading(false);
     }
-    (false);
   };
 
   if (loading) {

@@ -5,12 +5,14 @@ import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
 import { setUser } from "../store/features/userSlice";
 import { toast } from "react-hot-toast";
+import LoginSpinner from "../components/Shimmers/LoginSpinner";
 
 
 export default function AuthForm() {
   const router = useRouter();
   const dispatch = useDispatch();
 
+  const [loading, setLoading] = useState(false);
   const [isLoginForm, setIsLoginForm] = useState(true);
   const [formData, setFormData] = useState({
     firstName: "",
@@ -32,6 +34,7 @@ export default function AuthForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const { firstName, lastName, email, password, confirmPassword } = formData;
     if (
       !email ||
@@ -91,12 +94,22 @@ export default function AuthForm() {
           setError(data.message || "Failed to create account.");
         }
       }
+      setLoading(false);
     } catch (err) {
       setError(
         err?.response?.data?.message || err.message || "Something went wrong."
       );
     }
+    finally {
+      setLoading(false);
+    }
   };
+
+  if(loading) {
+    return (
+      <LoginSpinner  />
+    )
+  }
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
