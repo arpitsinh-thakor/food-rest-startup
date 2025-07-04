@@ -14,7 +14,29 @@ const SellerProductCard = ({ product, onSuccess }) => {
   } = product;
 
   const [isEditing, setIsEditing] = useState(false);
-  const [isAvailable, setIsAvailable] = useState(true); // Toggle availability
+  const [isAvailable, setIsAvailable] = useState(true); 
+
+  const handleDelete = async () => {
+    try {
+      const response = await fetch('/api/products/deleteProduct', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ productId: product._id }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to delete product');
+      }
+
+      const data = await response.json();
+      // console.log(data.message);
+      onSuccess(); // Call the onSuccess callback to refresh the product list
+    } catch (error) {
+      console.error('Error deleting product:', error);
+    }
+  }
 
   return (
     <div>
@@ -76,7 +98,7 @@ const SellerProductCard = ({ product, onSuccess }) => {
             </button>
 
             <button
-              onClick={() => console.log('Delete product')}
+              onClick={() => handleDelete()}
               className="bg-red-500 text-white px-4 py-1.5 rounded-md hover:bg-red-600 w-32 transition cursor-pointer"
             >
               Delete
