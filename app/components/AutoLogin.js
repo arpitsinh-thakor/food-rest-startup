@@ -61,7 +61,16 @@ const AutoLogin = ({ children }) => {
       dispatch(setUser(user));
       
       if (!toastShown.current) {
-        toast.success(`Logged in as ${user.firstName} ${user.lastName} successfully! - GAuth`)
+        toast.success(`Logged in as ${user.firstName} ${user.lastName} successfully! - GAuth`,
+          {
+            duration: 3000,
+            position: 'top-center',
+            style: {
+              background: '#333',
+              color: '#fff',
+            },
+          }
+        )
         toastShown.current = true
       }
     }
