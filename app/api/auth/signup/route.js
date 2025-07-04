@@ -5,12 +5,29 @@ import dbConnect from "@/lib/mongoose";
 import jwt from "jsonwebtoken";
 
 function validateFields(firstName, lastName, email, password, confirmPassword) {
-  if (!firstName || !lastName || !email || !password || !confirmPassword
-        || password !== confirmPassword) {
-        throw new Error("All fields are required and passwords must match.");
-    }
+  if (!firstName || !lastName || !email || !password || !confirmPassword) {
+    return NextResponse.json({ message: "All fields are required." }, { status: 400 });
+  }
 
-    //check correctness of all fields
+  if (password !== confirmPassword) {
+    return NextResponse.json({ message: "Passwords do not match." }, { status: 400 });
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return NextResponse.json({ message: "Invalid email format." }, { status: 400 });
+  }
+
+ const strongPasswordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d@$!%*?&]{8,}$/;
+
+  if (!strongPasswordRegex.test(password)) {
+    return NextResponse.json(
+      { message: "Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character." },
+      { status: 400 }
+    )
+  }
+
+  return null; 
 }
 
 
@@ -18,7 +35,8 @@ export async function POST(req) {
   try{
     const {firstName, lastName, email, password, confirmPassword} = await req.json();
 
-    validateFields(firstName, lastName, email, password, confirmPassword);
+    const validate = validateFields(firstName, lastName, email, password, confirmPassword);
+    if (validate) return validate;
 
     await dbConnect();
 
@@ -61,7 +79,7 @@ export async function POST(req) {
   }
   catch (error) {
         console.error("Error during signup:", error);
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        return NextResponse.json({ error: "Internal server error" }, { status: 500 });
    }
 
 }
