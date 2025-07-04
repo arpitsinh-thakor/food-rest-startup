@@ -13,7 +13,7 @@ export async function POST(req) {
     const price = Number(formData.get("price"));
     const weight = Number(formData.get("weight"));
     const selfLife = Number(formData.get("selfLife"));
-    const discountPercent = Number(formData.get("discountPercent")) || 0; // Default to 0 if not provided
+    const discountPercentage = Number(formData.get("discountPercentage")) || 0; // Default to 0 if not provided
     const isNewProduct = formData.get("isNewProduct") === "true"; //
     const productImages = [];
 
@@ -41,7 +41,7 @@ export async function POST(req) {
       price,
       weight,
       selfLife,
-      discountPercent: discountPercent || 0, 
+      discountPercentage: discountPercentage || 0, 
       isNewProduct: isNewProduct || false 
     });
 

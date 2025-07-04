@@ -2,8 +2,9 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import EditProduct from './EditProduct';
+import ProductForm from './ProductForm';
 
-const SellerProductCard = ({ product }) => {
+const SellerProductCard = ({ product, onSuccess }) => {
   const {
     productName,
     productImages,
@@ -18,7 +19,14 @@ const SellerProductCard = ({ product }) => {
   return (
     <div>
       {isEditing ? (
-        <EditProduct product={product} setIsEditing={setIsEditing} />
+        <ProductForm
+          initialProduct={product}
+          onSuccess={() => {
+            setIsEditing(false);
+            onSuccess();
+          }}
+          onCancel={() => setIsEditing(false)}
+         />
       ) : (
         <div className="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition flex flex-col md:flex-row items-center justify-between gap-4">
           

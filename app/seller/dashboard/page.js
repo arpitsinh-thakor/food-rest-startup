@@ -5,6 +5,7 @@ import AddProduct from "@/app/components/AddProduct";
 import SellerProductCard from "@/app/components/SellerProductCard";
 import {SquarePlus, View, ListOrdered} from 'lucide-react'
 import { useSelector } from "react-redux";
+import ProductForm from "@/app/components/ProductForm";
 
 const { feedData } = require("../../utils/constants");
 
@@ -104,7 +105,13 @@ export default function Dashboard() {
 
           {/* Main Content */}
           <div className="bg-[#fef3e7] md:col-span-3 p-6 rounded-xl shadow-lg space-y-6">
-            {view === "add" && <AddProduct onSuccess = {()=>setRefresh(prev => !prev)} />}
+            {
+              view === "add" && <ProductForm 
+                                  onSuccess={() => {
+                                    setRefresh(!refresh);
+                                  }}
+                                />
+            }
 
             {view === "products" && (
               <div>
@@ -117,6 +124,9 @@ export default function Dashboard() {
                       <SellerProductCard
                         key={product._id}
                         product={product}
+                        onSuccess={() => {
+                            setRefresh(!refresh);
+                        }}
                       />
                     ))}
                   </div>

@@ -13,14 +13,14 @@ const EditProduct = ({ product, setIsEditing}) => {
   const [discountPercent, setDiscountPercent] = useState(
     product.discountPercent || 0
   );
-  const [productImage, setProductImage] = useState(product.productImage);
+  const [productImages, setProductImages] = useState(product.productImages);
   const [weight, setWeight] = useState(product.weight);
   const [selfLife, setSelfLife] = useState(product.selfLife);
   const [error, setError] = useState(null);
-  const [productImagePreview, setProductImagePreview] = useState(product?.productImage ?? null);
+  const [productImagePreview, setProductImagePreview] = useState(product?.productImages[0] ?? null);
 
   const checkAllFields = () => {
-        return productName && productImage && category && description && quantity && price && weight && selfLife;
+        return productName && productImages && category && description && quantity && price && weight && selfLife;
     }
 
     const handleSaveProduct = async (e) => {
@@ -38,7 +38,7 @@ const EditProduct = ({ product, setIsEditing}) => {
         formData.append("description", description);
         formData.append("isNew", isNew);
         formData.append("discountPercent", discountPercent);
-        formData.append("productImage", productImage);
+        formData.append("productImages", productImages);
         formData.append("weight", weight);
         formData.append("selfLife", selfLife);
         try {
@@ -110,12 +110,12 @@ const EditProduct = ({ product, setIsEditing}) => {
                             const reader = new FileReader();
                             reader.onloadend = () => {
                                 setProductImagePreview(reader.result);
-                                setProductImage(file);
+                                setProductImages[0](file);
                             };
                             reader.readAsDataURL(file);
                         } else {
                             setProductImagePreview(null);
-                            setProductImage(null);
+                            setProductImages[0](null);
                         }
                     }}
                 />
