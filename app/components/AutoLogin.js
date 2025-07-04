@@ -66,8 +66,11 @@ const AutoLogin = ({ children }) => {
             duration: 3000,
             position: 'top-center',
             style: {
-              background: '#333',
-              color: '#fff',
+              background: '#fff',     // White background
+              color: '#111827',       // Tailwind's gray-900 for text
+              border: '1px solid #e5e7eb', // Tailwind's gray-200 for subtle border
+              padding: '12px 16px',
+              borderRadius: '8px',
             },
           }
         )
