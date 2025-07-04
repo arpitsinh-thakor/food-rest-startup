@@ -8,6 +8,9 @@ function validateFields(firstName, lastName, email, password, confirmPassword) {
     if (!firstName || !lastName || !email || !password || !confirmPassword) {
         return NextResponse.json({ message: "All fields are required." }, { status: 400 });
     }
+    if (firstName.length < 3 || lastName.length < 3) {
+        return NextResponse.json({ message: "First name and last name must be at least 3 characters long." }, { status: 400 });
+      }
     if (password !== confirmPassword) {
         return NextResponse.json({ message: "Passwords do not match." }, { status: 400 });
     }
