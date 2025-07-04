@@ -7,6 +7,7 @@ import { clearCart, selectCartItemCount } from "../store/features/cartSlice";
 import { Menu, X, UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import { toast } from 'react-hot-toast';
+import { signOut } from "next-auth/react";
 
 const Navbar = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -37,6 +38,7 @@ const Navbar = () => {
     dispatch(clearCart())
     setDropdownOpen(false);
     setMobileMenuOpen(false);
+    signOut({ callbackUrl: '/login' });
     toast.success("Logged out successfully!");
   };
 
