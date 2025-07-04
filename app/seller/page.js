@@ -5,31 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectIsAuthenticated, selectIsSeller, setUser } from '../store/features/userSlice';
 import { toast } from 'react-hot-toast';
+import LoginShimmer from '../components/Shimmers/LoginShimmer';
+import LoginSpinner from '../components/Shimmers/LoginSpinner';
 
-
-function validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm) {
-  if (!firstName || !lastName || !email || password === undefined || (!confirmPassword && !isLoginForm)) {
-    return { message: 'Please fill all required fields.' };
-  }
-  if (firstName.length < 3 || lastName.length < 3) {
-    return { message: 'First name and last name must be at least 3 characters long.' };
-  }
-  if (password !== confirmPassword) {
-    return { message: 'Passwords do not match.' };
-  }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return { message: 'Invalid email format.' };
-  }
-  const strongPasswordRegex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d@$!%*?&]{8,}$/;
-  if (!strongPasswordRegex.test(password)) {
-    return {
-      message: 'Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
-    };
-  }
-  return null;
-}
 
 export default function Seller() {
   const router = useRouter();
@@ -47,6 +25,7 @@ export default function Seller() {
     confirmPassword: ''
   });
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (isAuthenticated && isSeller) {
@@ -65,15 +44,17 @@ export default function Seller() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const { firstName, lastName, email, password, confirmPassword } = formData;
 
-    const validationError = validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm);
-    if (validationError) {
-      setError(validationError.message);
+    if (!email || !password || (isLoginForm ? false : !firstName || !lastName || !confirmPassword)) {
+      setError("Please fill all required fields.");
+      setLoading(false);
       return;
     }
 
     try {
+      setError('');
       if (isLoginForm) {
         const res = await fetch('/api/seller/login', {
           method: 'POST',
@@ -91,6 +72,7 @@ export default function Seller() {
 
           localStorage.setItem('token', data.token || '');
           toast.success('Logged in successfully!');
+          setLoading(false);
           router.push('/seller/dashboard');
         } else {
           setError(data.message || 'Failed to log in.');
@@ -113,6 +95,7 @@ export default function Seller() {
           saveUser(data.user);
           localStorage.setItem('token', data.token || '');
           toast.success('Account created successfully!');
+          setLoading(false);
           router.push('/seller/dashboard');
         } else {
           setError(data.message || 'Failed to create account.');
@@ -121,7 +104,17 @@ export default function Seller() {
     } catch (err) {
       setError(err?.response?.data?.message || err.message || 'Something went wrong.');
     }
+    finally{
+      setLoading(false);
+    }
+    (false);
   };
+
+  if (loading) {
+    return (
+      <LoginSpinner />
+    )
+  }
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
@@ -134,7 +127,6 @@ export default function Seller() {
           {isLoginForm ? 'Sign In' : 'Sign Up'}
         </h1>
         {
-          //width should be parent width
           isLoginForm ? (
             <p className="text-gray-600 text-center mb-6">
               Welcome back! Please enter your credentials to continue.

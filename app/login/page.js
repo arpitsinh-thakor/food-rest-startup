@@ -1,49 +1,25 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useSelector, useDispatch } from 'react-redux';
-import { setUser } from '../store/features/userSlice';
-import { toast } from 'react-hot-toast';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSelector, useDispatch } from "react-redux";
+import { setUser } from "../store/features/userSlice";
+import { toast } from "react-hot-toast";
 
-function validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm) {
-  if (!firstName || !lastName || !email || password === undefined || (!confirmPassword && !isLoginForm)) {
-    return { message: 'Please fill all required fields.' };
-  }
-  if (firstName.length < 3 || lastName.length < 3) {
-    return { message: 'First name and last name must be at least 3 characters long.' };
-  }
-  if (password !== confirmPassword) {
-    return { message: 'Passwords do not match.' };
-  }
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    return { message: 'Invalid email format.' };
-  }
-  const strongPasswordRegex =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d@$!%*?&]{8,}$/;
-  if (!strongPasswordRegex.test(password)) {
-    return {
-      message: 'Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
-    };
-  }
-  return null;
-}
 
 export default function AuthForm() {
-
   const router = useRouter();
   const dispatch = useDispatch();
 
   const [isLoginForm, setIsLoginForm] = useState(true);
   const [formData, setFormData] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    password: '',
-    confirmPassword: ''
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -57,71 +33,82 @@ export default function AuthForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const { firstName, lastName, email, password, confirmPassword } = formData;
-
-    const validationError = validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm);
-    if (validationError) {
-      setError(validationError.message);
+    if (
+      !email ||
+      !password ||
+      (isLoginForm ? false : !firstName || !lastName || !confirmPassword)
+    ) {
+      setError("Please fill all required fields.");
       return;
     }
 
     try {
       if (isLoginForm) {
-        const res = await fetch('/api/auth/login', {
-          method: 'POST',
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email, password })
+          body: JSON.stringify({ email, password }),
         });
 
         const data = await res.json();
-        
+
         if (res.ok) {
           saveUser(data.user);
-          localStorage.setItem('token', data.token || '');
-          toast.success('Logged in successfully!');
-          router.push('/');
+          localStorage.setItem("token", data.token || "");
+          toast.success("Logged in successfully!");
+          router.push("/");
         } else {
-          setError(data.message || 'Failed to log in.');
+          setError(data.message || "Failed to log in.");
         }
       } else if (password !== confirmPassword) {
-        setError('Passwords do not match.');
+        setError("Passwords do not match.");
         return;
       } else {
-        const res = await fetch('/api/auth/signup', {
-          method: 'POST',
+        const res = await fetch("/api/auth/signup", {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json'
+            "Content-Type": "application/json",
           },
-          body: JSON.stringify({ firstName, lastName, email, password, confirmPassword })
+          body: JSON.stringify({
+            firstName,
+            lastName,
+            email,
+            password,
+            confirmPassword,
+          }),
         });
 
         const data = await res.json();
-        
+
         if (res.ok) {
           saveUser(data.user);
-          localStorage.setItem('token', data.token || '');
-          toast.success('Account created successfully!');
-          router.push('/');
+          localStorage.setItem("token", data.token || "");
+          toast.success("Account created successfully!");
+          router.push("/");
         } else {
-          setError(data.message || 'Failed to create account.');
+          setError(data.message || "Failed to create account.");
         }
       }
     } catch (err) {
-      setError(err?.response?.data?.message || err.message || 'Something went wrong.');
+      setError(
+        err?.response?.data?.message || err.message || "Something went wrong."
+      );
     }
   };
-
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center px-4">
       <div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
-        <h1 className="text-3xl font-bold text-center text-gray-800 mb-2
+        <h1
+          className="text-3xl font-bold text-center text-gray-800 mb-2
                       border-b-2 rounded-b-full border-blue-500 pb-2 transition-all duration-300 hover:border-blue-600 hover:text-blue-600
                       focus:outline-none focus:ring-2 focus
                       :ring-blue-500 focus:border-blue-500
-          ">
-          {isLoginForm ? 'Sign In' : 'Sign Up'}
+          "
+        >
+          {isLoginForm ? "Sign In" : "Sign Up"}
         </h1>
         {
           //width should be parent width
@@ -199,16 +186,18 @@ export default function AuthForm() {
             type="submit"
             className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md font-semibold transition-all duration-200 shadow hover: cursor-pointer"
           >
-            {isLoginForm ? 'Sign In' : 'Sign Up'}
+            {isLoginForm ? "Sign In" : "Sign Up"}
           </button>
           <p
             className="text-sm text-center text-blue-600 hover:underline cursor-pointer transition"
             onClick={() => {
               setIsLoginForm(!isLoginForm);
-              setError('');
+              setError("");
             }}
           >
-            {isLoginForm ? "Don't have an account? Sign Up" : 'Already have an account? Sign In'}
+            {isLoginForm
+              ? "Don't have an account? Sign Up"
+              : "Already have an account? Sign In"}
           </p>
         </form>
       </div>
