@@ -27,6 +27,7 @@ import community from '../assests/core_values_images/community.png'
 import hygiene from '../assests/core_values_images/hygiene.png'
 import diversity from '../assests/core_values_images/diversity.png'
 import speed from '../assests/core_values_images/speed.png'
+import { NextResponse } from "next/server";
 
 
 export const feedData = [

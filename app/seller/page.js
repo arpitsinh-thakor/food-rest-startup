@@ -6,6 +6,31 @@ import { useSelector, useDispatch } from 'react-redux';
 import { selectIsAuthenticated, selectIsSeller, setUser } from '../store/features/userSlice';
 import { toast } from 'react-hot-toast';
 
+
+function validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm) {
+  if (!firstName || !lastName || !email || password === undefined || (!confirmPassword && !isLoginForm)) {
+    return { message: 'Please fill all required fields.' };
+  }
+  if (firstName.length < 3 || lastName.length < 3) {
+    return { message: 'First name and last name must be at least 3 characters long.' };
+  }
+  if (password !== confirmPassword) {
+    return { message: 'Passwords do not match.' };
+  }
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return { message: 'Invalid email format.' };
+  }
+  const strongPasswordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d])[A-Za-z\d@$!%*?&]{8,}$/;
+  if (!strongPasswordRegex.test(password)) {
+    return {
+      message: 'Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number, and one special character.'
+    };
+  }
+  return null;
+}
+
 export default function Seller() {
   const router = useRouter();
   const dispatch = useDispatch();
@@ -42,8 +67,9 @@ export default function Seller() {
     e.preventDefault();
     const { firstName, lastName, email, password, confirmPassword } = formData;
 
-    if (!email || !password || (!isLoginForm && (!firstName || !lastName || !confirmPassword))) {
-      setError('Please fill all required fields.');
+    const validationError = validateFields(firstName, lastName, email, password, confirmPassword, isLoginForm);
+    if (validationError) {
+      setError(validationError.message);
       return;
     }
 
