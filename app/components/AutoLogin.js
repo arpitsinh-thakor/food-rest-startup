@@ -1,5 +1,5 @@
 'use client'
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { useDispatch } from 'react-redux'
 import { logout, setUser } from '../store/features/userSlice'
 import { useSession } from 'next-auth/react'
@@ -8,6 +8,7 @@ import { toast } from 'react-hot-toast'
 const AutoLogin = ({ children }) => {
   const dispatch = useDispatch();
   const { data: session, status } = useSession();
+  const toastShown = useRef(false);
 
   useEffect(() => {
     const token = localStorage.getItem('token');
@@ -27,7 +28,10 @@ const AutoLogin = ({ children }) => {
         const data = await response.json();
         if (data.valid) {
           dispatch(setUser(data.user));
-          toast.success(`Welcome back, ${data.user.firstName}!`);
+          if (!toastShown.current) {
+              toast.success(`Welcome back, ${data.user.firstName}!`)
+              toastShown.current = true
+            }
         } else {
           localStorage.removeItem('token');
           dispatch(logout());
@@ -55,7 +59,11 @@ const AutoLogin = ({ children }) => {
         isAdmin: session.user.isAdmin,
       };
       dispatch(setUser(user));
-      toast.success(`Logged in as ${user.firstName} ${user.lastName} - GAuth`);
+      
+      if (!toastShown.current) {
+        toast.success(`Logged in as ${user.firstName} ${user.lastName} successfully! - GAuth`)
+        toastShown.current = true
+      }
     }
 
     // 3. Else if status is unauthenticated and no token, logout
