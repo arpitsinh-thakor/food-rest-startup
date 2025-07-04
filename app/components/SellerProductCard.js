@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import EditProduct from './EditProduct';
 import ProductForm from './ProductForm';
+import {toast} from 'react-hot-toast';
 
 const SellerProductCard = ({ product, onSuccess }) => {
   const {
@@ -14,7 +15,7 @@ const SellerProductCard = ({ product, onSuccess }) => {
   } = product;
 
   const [isEditing, setIsEditing] = useState(false);
-  const [isAvailable, setIsAvailable] = useState(true); 
+  const [isAvailable, setIsAvailable] = useState(product.isAvailable); 
 
   const handleDelete = async () => {
     try {
@@ -32,9 +33,33 @@ const SellerProductCard = ({ product, onSuccess }) => {
 
       const data = await response.json();
       // console.log(data.message);
+      toast.success('Product deleted successfully');
       onSuccess(); // Call the onSuccess callback to refresh the product list
     } catch (error) {
       console.error('Error deleting product:', error);
+    }
+  }
+
+  const handleAvailabilityChange = async () => {
+    try {
+      const response = await fetch('/api/products/updateAvailability', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ productId: product._id, isAvailable: !isAvailable }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update availability');
+      }
+
+      const data = await response.json();
+      setIsAvailable(data.isAvailable);
+      toast.success(`Product is now ${data.isAvailable ? 'available' : 'unavailable'}`);
+    } catch (error) {
+      console.error('Error updating availability:', error);
+      toast.error('Failed to update availability');
     }
   }
 
@@ -81,7 +106,7 @@ const SellerProductCard = ({ product, onSuccess }) => {
               <input
                 type="checkbox"
                 checked={isAvailable}
-                onChange={() => setIsAvailable(!isAvailable)}
+                onChange={() => handleAvailabilityChange()}
                 className="sr-only peer"
               />
               <div className="w-11 h-6 bg-gray-300 rounded-full peer peer-checked:bg-green-500 transition-colors duration-300"></div>
