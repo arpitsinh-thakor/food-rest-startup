@@ -29,8 +29,10 @@ const ProductCardDetailed = ({ product }) => {
     isNew,
   } = product;
 
-  const [addedToCart, setAddedToCart] = useState(false);
-  const [cartQuantity, setCartQuantity] = useState(1);
+  const cartQuantity = useSelector((state) => 
+                          state.cart?.items?.find((item) => item.id === id)?.cartQuantity || 0);
+  const addedToCart = cartQuantity > 0; 
+  
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const originalPrice = discountPercent
@@ -114,17 +116,14 @@ const ProductCardDetailed = ({ product }) => {
                       <button
                         className="flex-1 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition cursor-pointer"
                         onClick={() => {
-                          if (cartQuantity > 1) {
-                            setCartQuantity(cartQuantity - 1);
-                            dispatch(decrementItemQuantity(id));
-                            toast.success(`${productName} quantity decreased to ${cartQuantity - 1}`);
-                          } else {
-                            dispatch(removeItemFromCart(id));
-                            setAddedToCart(false);
-                            setCartQuantity(1);
-                            toast.error(`${productName} removed from cart.`);
-                          }
-                        }}
+                            if (cartQuantity > 1) {
+                              dispatch(decrementItemQuantity(id));
+                              if (window.location.pathname === '/') showOrderSummary();
+                            } else {
+                              dispatch(removeItemFromCart(id));
+                              toast.error(`${productName} removed from cart!`);
+                            }
+                          }}
                       >
                         −
                       </button>
@@ -134,10 +133,9 @@ const ProductCardDetailed = ({ product }) => {
                         onClick={() => {
                           if (cartQuantity < quantity) {
                             dispatch(increaseItemQuantity(id));
-                            setCartQuantity(cartQuantity + 1);
-                            toast.success(`${productName} quantity increased to ${cartQuantity + 1}`);
+                            if (window.location.pathname === '/') showOrderSummary();
                           } else {
-                            toast.error(`Cannot add more than stock (${quantity})`);
+                            toast.error(`Maximum available quantity reached for ${productName}`);
                           }
                         }}
                       >
@@ -160,9 +158,8 @@ const ProductCardDetailed = ({ product }) => {
                     className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition font-medium cursor-pointer"
                     onClick={() => {
                       dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
-                      setAddedToCart(true);
-                      setCartQuantity(1);
                       toast.success(`${productName} added to cart!`);
+                      if (window.location.pathname === '/') showOrderSummary();
                     }}
                   >
                     Add to Cart

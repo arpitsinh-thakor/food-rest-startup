@@ -149,5 +149,4 @@ export const selectMaximumQuantity = (state, itemId) => {
   const existingItem = state.cart.items.find((item) => item.id === itemId);
   return existingItem ? existingItem.quantity : 0;
 };
-
 export default cartSlice.reducer;

@@ -6,7 +6,7 @@ import {toast  } from 'react-hot-toast';
 import OrderSummaryPopup from './OrderSummaryPopup';
 
 import {useSelector, useDispatch}  from 'react-redux';
-import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart } from '../store/features/cartSlice';
+import { addItemToCart, decrementItemQuantity, increaseItemQuantity, removeItemFromCart, selectCartItem } from '../store/features/cartSlice';
 import { ShoppingCartIcon } from 'lucide-react';
 
 const ProductCard = ({ product, showOrderSummary }) => {
@@ -23,8 +23,9 @@ const ProductCard = ({ product, showOrderSummary }) => {
     quantity,
   } = product;
 
-  const [addedToCart, setAddedToCart] = useState(false);
-  const [cartQuantity, setCartQuantity] = useState(1);
+  const cartQuantity = useSelector((state) => 
+                          state.cart?.items?.find((item) => item.id === id)?.cartQuantity || 0);
+  const addedToCart = cartQuantity > 0; 
 
   const discountedPrice = discountPercent
     ? (price / (1 - discountPercent / 100)).toFixed(2)
@@ -108,30 +109,30 @@ const ProductCard = ({ product, showOrderSummary }) => {
               <div className="flex  items-center gap-1 w-full">
                 <button
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
-                  onClick={() =>
-                    cartQuantity > 1
-                      ? (dispatch(decrementItemQuantity(id)), setCartQuantity(cartQuantity - 1), window.location.pathname === '/' && showOrderSummary()):
-                        dispatch(removeItemFromCart(id), setAddedToCart(false), setCartQuantity(1),
-                        toast.error(`${productName} removed from cart!`)
-                      )
-                  }
+                  onClick={() => {
+                    if (cartQuantity > 1) {
+                      dispatch(decrementItemQuantity(id));
+                      if (window.location.pathname === '/') showOrderSummary();
+                    } else {
+                      dispatch(removeItemFromCart(id));
+                      toast.error(`${productName} removed from cart!`);
+                    }
+                  }}
                 >
                   −
                 </button>
                 <span className="font-semibold text-gray-800">{cartQuantity}</span>
                 <button
                   className="flex-1 bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition hover:cursor-pointer"
-                  onClick={() => {
+                 onClick={() => {
                     if (cartQuantity < quantity) {
                       dispatch(increaseItemQuantity(id));
-                      setCartQuantity(cartQuantity + 1);
-                      if(window.location.pathname === '/'){
-                        showOrderSummary();
-                      }
-                    }else{
-                        toast.error(`Maximum availabe quantity reached for ${productName}`);
+                      if (window.location.pathname === '/') showOrderSummary();
+                    } else {
+                      toast.error(`Maximum available quantity reached for ${productName}`);
                     }
                   }}
+
                 >
                   +
                 </button>
@@ -142,12 +143,8 @@ const ProductCard = ({ product, showOrderSummary }) => {
                 className="w-full bg-blue-500 text-white py-1 rounded hover:bg-blue-600 transition text-sm hover:cursor-pointer"
                 onClick={() => {
                   dispatch(addItemToCart({ ...product, cartQuantity: 1 }));
-                  setAddedToCart(true);
-                  toast.success(`${productName} added to cart!`)
-                  // call showOrderSummary when it's home page
-                  if(window.location.pathname === '/'){
-                    showOrderSummary();
-                  }
+                  toast.success(`${productName} added to cart!`);
+                  if (window.location.pathname === '/') showOrderSummary();
                 }}
             >
               <div>

@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCartSubtotal } from '../store/features/cartSlice';
-import { set } from 'mongoose';
 
 const OrderSummaryCard = ({
   address = '',
@@ -13,15 +12,10 @@ const OrderSummaryCard = ({
   shippingFee = 0,
   onPlaceOrder = () => {},
 }) => {
-  const defaultAddresses = [
-    '123 Main St, City, State',
-    '456 Elm St, City, State',
-    '789 Oak St, City, State',
-  ];
 
   const userEmail = useSelector((state) => state?.user?.user?.email);
 
-  const [addresses, setAddresses] = useState(defaultAddresses);
+  const [addresses, setAddresses] = useState([]);
   const [addressIndex, setAddressIndex] = useState(0);
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
