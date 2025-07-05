@@ -103,10 +103,13 @@ const Profile = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto p-6">
+    <div className="w-full mx-auto p-6
+      bg-gradient-to-r from-[#ff9a56] to-[#ffb366] shadow-lg  min-h-screen flex flex-col items-center justify-center
+      text-gray-800 font-sans
+      ">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">My Profile</h1>
 
-      <div className="bg-white shadow rounded-xl p-6">
+      <div className="w-2/3 bg-white shadow rounded-xl p-6">
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>
@@ -130,10 +133,10 @@ const Profile = () => {
         <div className="grid md:grid-cols-2 gap-4">
           {address.length === 0 && <p className="text-gray-500">No addresses added yet.</p>}
           {address.map((addr) => (
-            <div key={addr._id} className="border rounded-lg bg-gray-50 p-4 relative shadow-sm">
+            <div key={addr._id} className="border rounded-lg bg-gray-50 p-4 relative shadow-sm hover:shadow-md transition-shadow duration-200 shadow-gray-400">
               <button
                 onClick={() => handleDeleteAddress(addr._id)}
-                className="absolute top-2 right-2 text-red-600 hover:text-red-800"
+                className="absolute top-2 right-2 text-red-600 hover:text-red-800 hover:cursor-pointer"
               >
                 <Trash2 size={18} />
               </button>
@@ -188,7 +191,7 @@ const Profile = () => {
         </div>
         <button
           onClick={handleAddAddress}
-          className="mt-5 bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded shadow-sm"
+          className="mt-5 bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded shadow-sm hover:cursor-pointer"
         >
           Add Address
         </button>
