@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { toast } from 'react-hot-toast';
 import { Trash2 } from 'lucide-react';
+import Loader from '@/app/components/Shimmers/Loader';
 
 const Profile = () => {
   const email = useSelector((state) => state?.user?.user?.email);
@@ -13,6 +14,7 @@ const Profile = () => {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState([]);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [loading, setLoading] = useState(true);
 
   const [newAddress, setNewAddress] = useState({
     addressLine1: '',
@@ -24,6 +26,7 @@ const Profile = () => {
   });
 
   const fetchProfile = async () => {
+    setLoading(true);
     try {
       const res = await fetch(`/api/profile/getProfile?email=${email}`);
       const data = await res.json();
@@ -35,6 +38,8 @@ const Profile = () => {
       setAddress(user.address || []);
     } catch (err) {
       console.error('Error fetching profile:', err);
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -45,7 +50,7 @@ const Profile = () => {
   const handleAddAddress = async () => {
     const requiredFields = ['addressLine1', 'city', 'state', 'zipCode', 'country'];
     const missingField = requiredFields.find((key) => !newAddress[key]);
-
+    
     if (missingField) {
       toast.error(`Please fill ${missingField} field`);
       return;
@@ -98,8 +103,12 @@ const Profile = () => {
     }
   };
 
-  if (!profile) {
-    return <div className="flex items-center justify-center min-h-screen text-gray-600">Loading...</div>;
+  if (loading) {
+    return (
+      <div className="w-full h-screen flex items-center justify-center">
+        <Loader />
+      </div>
+    );
   }
 
   return (
@@ -189,12 +198,16 @@ const Profile = () => {
             className="border px-4 py-2 rounded"
           />
         </div>
-        <button
-          onClick={handleAddAddress}
-          className="mt-5 bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded shadow-sm hover:cursor-pointer"
-        >
-          Add Address
-        </button>
+        <div
+          className="flex justify-end mt-1"
+          >
+          <button
+            onClick={handleAddAddress}
+            className="mt-4 bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition-colors hover:cursor-pointer"
+          >
+            Add Address
+          </button>
+        </div>
       </div>
     </div>
   );

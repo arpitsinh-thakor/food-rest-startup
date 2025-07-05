@@ -97,6 +97,10 @@ const cartSlice = createSlice({
     setError(state, action) {
       state.error = action.payload;
     },
+
+    setCartItems(state, action) {
+      return action.payload;
+    }
   },
 });
 
@@ -109,6 +113,7 @@ export const {
   clearCart,
   setLoading,
   setError,
+  setCartItems
 } = cartSlice.actions;
 
 // ✅ Selectors

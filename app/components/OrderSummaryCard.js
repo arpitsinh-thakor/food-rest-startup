@@ -1,7 +1,8 @@
 'use client';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCartSubtotal } from '../store/features/cartSlice';
+import { set } from 'mongoose';
 
 const OrderSummaryCard = ({
   address = '',
@@ -19,12 +20,12 @@ const OrderSummaryCard = ({
   ];
 
   const [addresses, setAddresses] = useState(defaultAddresses);
-  const [addressLine, setAddressLine] = useState(address || defaultAddresses[0]);
-  const [addingNew, setAddingNew] = useState(false);
-  const [newAddress, setNewAddress] = useState('');
+  const [addressIndex, setAddressIndex] = useState(0);
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [couponError, setCouponError] = useState('');
+  const user = useSelector((state) => state.user.user);
+  const userEmail = user?.email || '';
 
   const totalAmount = useSelector(selectCartSubtotal);
   const discountAmount = (totalAmount * discount) / 100;
@@ -52,28 +53,39 @@ const OrderSummaryCard = ({
     }
   };
 
-  const handleAddressSelect = (e) => {
-    const selected = e.target.value;
-    if (selected === 'add_new') {
-      setAddingNew(true);
-      setAddressLine('');
-      onChangeAddress('');
-    } else {
-      setAddressLine(selected);
-      setAddingNew(false);
-      onChangeAddress(selected);
+  const fetchAddresses = async () => {
+    try {
+      const response = await fetch(`/api/profile/getAddresses?email=${userEmail}`, {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        cache: 'no-cache',
+      });
+      if (!response.ok) throw new Error('Failed to fetch addresses');
+      const data = await response.json();
+      setAddresses(data.addresses || defaultAddresses);
+    } catch (error) {
+      console.error('Error fetching addresses:', error);
     }
-  };
+  }
 
-  const handleAddNewAddress = () => {
-    if (newAddress.trim()) {
-      setAddresses((prev) => [...prev, newAddress.trim()]);
-      setAddressLine(newAddress.trim());
-      onChangeAddress(newAddress.trim());
-      setNewAddress('');
-      setAddingNew(false);
+  useEffect(() => {
+    if (userEmail){
+      fetchAddresses();
     }
-  };
+  }, []);
+
+  const handleAddressSelectIndex = (e) => {
+    //set index to current selected address
+    const selectedIndex = e.target.value;
+    if (selectedIndex === 'add_new') {
+      onChangeAddress('add_new');
+    } else {
+      setAddressIndex(selectedIndex);
+      onChangeAddress(addresses[selectedIndex]);
+    }
+  }
 
   return (
     <div className="bg-white p-6 rounded shadow-md w-full max-w-sm">
@@ -84,36 +96,19 @@ const OrderSummaryCard = ({
         <div className="flex flex-col gap-2">
           <label className="text-sm font-semibold text-gray-700">DELIVERY ADDRESS</label>
           <select
-            value={addingNew ? 'add_new' : addressLine}
-            onChange={handleAddressSelect}
+            value={addressIndex}
+            onChange={handleAddressSelectIndex}
             className="bg-white px-2 py-2 border rounded focus:outline-none text-sm text-gray-800"
           >
-            {addresses.map((addr, idx) => (
-              <option key={idx} value={addr}>
-                {addr}
+            {addresses && addresses.map((addr, idx) => (
+              <option key={idx} value={idx} className='bg-white text-gray-600'>
+                {`${addr.addressLine1}, ${addr.addressLine2 || ''}, ${addr.city || ''}, ${addr.state || ''}, ${addr.zipCode || ''}, ${addr.country || ''}`}
               </option>
             ))}
             <option className='bg-white text-gray-600'
-              value="add_new">+ Add New Address</option>
+              value="add_new">Add New Address? Go to Profile.</option>
           </select>
 
-          {addingNew && (
-            <div className="flex flex-col gap-2">
-              <input
-                type="text"
-                value={newAddress}
-                onChange={(e) => setNewAddress(e.target.value)}
-                placeholder="Enter new address"
-                className="bg-white w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
-              />
-              <button
-                onClick={handleAddNewAddress}
-                className="bg-blue-500 text-white px-3 py-2 text-sm rounded hover:bg-blue-600 transition"
-              >
-                Save Address
-              </button>
-            </div>
-          )}
         </div>
       </div>
 
@@ -125,11 +120,10 @@ const OrderSummaryCard = ({
           onChange={(e) => onPaymentChange(e.target.value)}
           className="bg-white mt-2 w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
         >
-          <option value="Cash On Delivery">Cash On Delivery</option>
-          <option value="Online Payment">Online Payment</option>
           <option value="UPI">UPI</option>
+          <option value="Online Payment">Debit Card</option>
           <option value="Card Payment">Card Payment</option>
-          <option value="Wallet">Wallet</option>
+          <option value="Net Banking">Net Banking</option>
         </select>
 
       </div>
