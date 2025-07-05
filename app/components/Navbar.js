@@ -39,6 +39,7 @@ const Navbar = () => {
     setDropdownOpen(false);
     setMobileMenuOpen(false);
     signOut({ callbackUrl: '/login' });
+    localStorage.removeItem("cart");
     toast.success("Logged out successfully!");
   };
 
