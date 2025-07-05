@@ -25,11 +25,11 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: false,
     },
-    address: {
+    address: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: "Address",
         required: false,
-    },
+    }],
     isVerified: {
         type: Boolean,
         default: false,

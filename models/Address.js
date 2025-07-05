@@ -1,9 +1,6 @@
+const { default: mongoose, Mongoose } = require("mongoose");
+
 const AddressSchema = new mongoose.Schema({
-    userId: {
-        type: mongoose.Schema.Types,
-        ref: 'User',
-        required: true,
-    },
     addressLine1: {
         type: String,
         required: true,
@@ -26,6 +23,7 @@ const AddressSchema = new mongoose.Schema({
     },
     country: {
         type: String,
+        required: true,
         default: 'India',
     },
 }, {
