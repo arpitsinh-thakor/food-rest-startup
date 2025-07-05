@@ -19,13 +19,13 @@ const OrderSummaryCard = ({
     '789 Oak St, City, State',
   ];
 
+  const userEmail = useSelector((state) => state?.user?.user?.email);
+
   const [addresses, setAddresses] = useState(defaultAddresses);
   const [addressIndex, setAddressIndex] = useState(0);
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [couponError, setCouponError] = useState('');
-  const user = useSelector((state) => state.user.user);
-  const userEmail = user?.email || '';
 
   const totalAmount = useSelector(selectCartSubtotal);
   const discountAmount = (totalAmount * discount) / 100;
@@ -74,7 +74,7 @@ const OrderSummaryCard = ({
     if (userEmail){
       fetchAddresses();
     }
-  }, []);
+  }, [userEmail]);
 
   const handleAddressSelectIndex = (e) => {
     //set index to current selected address
