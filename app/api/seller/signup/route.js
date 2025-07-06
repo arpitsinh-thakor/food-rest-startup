@@ -57,6 +57,8 @@ export async function POST(req) {
         lastName,
         email,
         password: hashedPassword,
+        isSeller: true, 
+        isVerified: false, 
         });
         await newSeller.save();
     

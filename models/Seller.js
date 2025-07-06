@@ -27,6 +27,11 @@ const SellerSchema = new mongoose.Schema({
         type: Boolean,
         default: true, // Assuming sellers are always sellers
     },
+    isVerified:{
+        type: Boolean,
+        required: true,
+        default: false, // Assuming sellers are not verified by default
+    },
 },{
     timestamps: true,
 });

@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectIsAuthenticated, selectIsSeller, setUser } from '../store/features/userSlice';
 import { toast } from 'react-hot-toast';
-import LoginShimmer from '../components/Shimmers/LoginShimmer';
 import LoginSpinner from '../components/Shimmers/LoginSpinner';
 
 
@@ -69,7 +68,6 @@ export default function Seller() {
         if (res.ok) {
           //add user to redux store & role = 'seller'
           saveUser(data.user);
-
           localStorage.setItem('token', data.token || '');
           toast.success('Logged in successfully!');
           setLoading(false);
