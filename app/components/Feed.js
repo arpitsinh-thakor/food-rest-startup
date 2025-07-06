@@ -18,7 +18,6 @@ const Feed = ({showOrderSummary}) => {
     const [filteredProducts, setFilteredProducts] = useState(products);
     const [sortOption, setSortOption] = useState('latest');
 
-    // Function to handle fetching products
     const fetchProducts = async () => {
         setLoading(true);
         try {
@@ -98,10 +97,10 @@ const Feed = ({showOrderSummary}) => {
     <div className="p-2 w-full">
         <div>   
                 <div className='flex flex-col items-start w-full mb-3 px-1'>
-                    <h1 className="px-1 text-3xl text-gray-900 font-bold text-left mt-5 mb-5 ml-1"
+                    <h1 className=" text-3xl text-gray-900 font-bold text-left mt-5 mb-5 ml-1"
                         >Our Products
                     </h1>
-                    <div className="flex justify-end mb-4 ">
+                    <div className="px-1 flex justify-end mb-4 ">
                         <select
                             value={sortOption}
                             onChange={(e) => setSortOption(e.target.value)}
@@ -127,8 +126,8 @@ const Feed = ({showOrderSummary}) => {
                                 </p>
                             </div>
                             <button 
-                                className="w-fit px-2 py-0.5 bg-gray-100 text-gray-700 rounded
-                                hover:bg-gray-200 transition-colors cursor-pointer"
+                                className="w-fit ml-1 px-2 py-0.5 bg-white text-gray-700 rounded
+                                hover:bg-gray-100 transition-colors cursor-pointer"
                                 onClick={() => {
                                     setFilteredProducts(products);
                                     dispatch(setSearchQuery(''));

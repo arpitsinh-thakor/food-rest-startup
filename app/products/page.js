@@ -16,6 +16,7 @@ const Products = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filteredProducts, setFilteredProducts] = useState(products);
+    const [sortOption, setSortOption] = useState('latest');
 
     const fetchProducts = async () => {
         setLoading(true);
@@ -48,25 +49,42 @@ const Products = () => {
     }, []);
 
     useEffect(() => {
-            if (searchQuery) {
-                const filtered = products.filter((product) => {
-                    const productName = product.productName || '';
-                    const productDescription = product.productDescription || '' ;
-                    const productCategory = product.category || '';
-                    return (
-                        productName.toLowerCase().includes(searchQuery) ||
-                        productDescription.toLowerCase().includes(searchQuery) ||
-                        productCategory.toLowerCase().includes(searchQuery)
-                    );
-                });
-                console.log("Filtered Products:", filtered);
-                setFilteredProducts(filtered);
-            }
-            else {
-                setFilteredProducts(products);
-            }   
-            
-        }, [searchQuery, products]);
+   
+           let filtered = [...products];
+           const query = searchQuery.trim().toLowerCase();
+           console.log("Search Query:", query);
+   
+           if (searchQuery) {
+                   filtered = products.filter((product) => {
+                   const productName = product.productName || '';
+                   const productDescription = product.productDescription || '' ;
+                   const productCategory = product.category || '';
+                   
+                   const isMatch = productName.toLowerCase().includes(query) ||
+                                   productDescription.toLowerCase().includes(query)
+                                   || productCategory.toLowerCase().includes(query);
+                   return isMatch;
+               });
+   
+               setFilteredProducts(filtered);
+           }
+           else {
+               setFilteredProducts(products);
+           }   
+   
+           if (sortOption === 'latest') {
+               filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+           }   
+           else if (sortOption === 'priceLowHigh') {
+               filtered.sort((a, b) => a.price - b.price);
+           }
+           else if (sortOption === 'priceHighLow') {
+               filtered.sort((a, b) => b.price - a.price);
+           }
+           
+           setFilteredProducts(filtered);
+           
+       }, [searchQuery, products, sortOption]);
 
     if (loading) {
         return (
@@ -78,8 +96,19 @@ const Products = () => {
     <div className='w-full'>
         <div className="w-full  mx-auto p-4  shadow-lg">
             <div>
-                <div>
+                <div className='flex flex-col items-start w-full mb-3 px-1'>
                     <h2 className="text-2xl font-semibold text-gray-800 mb-4 ml-1">All Products</h2>
+                    <div className="px-1 flex justify-end mb-4 ">
+                        <select
+                            value={sortOption}
+                            onChange={(e) => setSortOption(e.target.value)}
+                            className="px-3 py-2 border bg-white border-gray-300 rounded-md focus:outline-none"
+                        >
+                            <option value="latest">Latest</option>
+                            <option value="priceLowHigh">Price: Low to High</option>
+                            <option value="priceHighLow">Price: High to Low</option>
+                        </select>
+                    </div>
                     <div className="flex  items-start w-full">
                                         {
                                             searchQuery && (
@@ -93,8 +122,8 @@ const Products = () => {
                                                     </p>
                                                 </div>
                                                 <button 
-                                                    className="w-fit px-2 py-0.5 bg-gray-100 text-gray-700 rounded
-                                                    hover:bg-gray-200 transition-colors cursor-pointer"
+                                                    className="w-fit px-2 py-0.5 bg-white text-gray-700 rounded
+                                                    hover:bg-gray-100 transition-colors cursor-pointer"
                                                     onClick={() => {
                                                         setFilteredProducts(products);
                                                         dispatch(setSearchQuery(''));
@@ -111,7 +140,7 @@ const Products = () => {
 
             <div className="mb-8 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
                 {
-                    searchQuery ? (
+                    (searchQuery || filteredProducts > 0) ? (
                         filteredProducts.map((item) => (
                             <div key={item.id} className="flex justify-center p-1">
                                 <ProductCard product={item} />
