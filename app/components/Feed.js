@@ -4,6 +4,7 @@ import ProductCard from './ProductCard';
 import ProductGridShimmer from './Shimmers/ProductGridShimmer';
 import { useDispatch, useSelector } from 'react-redux';
 import { setSearchQuery } from '../store/features/searchSlice';
+import { set } from 'mongoose';
 
 const {feedData} =  require("../utils/constants");
 
@@ -15,6 +16,7 @@ const Feed = ({showOrderSummary}) => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [filteredProducts, setFilteredProducts] = useState(products);
+    const [sortOption, setSortOption] = useState('latest');
 
     // Function to handle fetching products
     const fetchProducts = async () => {
@@ -49,25 +51,42 @@ const Feed = ({showOrderSummary}) => {
     }, []);
 
     useEffect(() => {
+
+        let filtered = [...products];
+        const query = searchQuery.trim().toLowerCase();
+        console.log("Search Query:", query);
+
         if (searchQuery) {
-            const filtered = products.filter((product) => {
+                filtered = products.filter((product) => {
                 const productName = product.productName || '';
                 const productDescription = product.productDescription || '' ;
                 const productCategory = product.category || '';
-                return (
-                    productName.toLowerCase().includes(searchQuery) ||
-                    productDescription.toLowerCase().includes(searchQuery) ||
-                    productCategory.toLowerCase().includes(searchQuery)
-                );
+                
+                const isMatch = productName.toLowerCase().includes(query) ||
+                                productDescription.toLowerCase().includes(query)
+                                || productCategory.toLowerCase().includes(query);
+                return isMatch;
             });
-            console.log("Filtered Products:", filtered);
+
             setFilteredProducts(filtered);
         }
         else {
             setFilteredProducts(products);
         }   
+
+        if (sortOption === 'latest') {
+            filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+        }   
+        else if (sortOption === 'priceLowHigh') {
+            filtered.sort((a, b) => a.price - b.price);
+        }
+        else if (sortOption === 'priceHighLow') {
+            filtered.sort((a, b) => b.price - a.price);
+        }
         
-    }, [searchQuery, products]);
+        setFilteredProducts(filtered);
+        
+    }, [searchQuery, products, sortOption]);
 
     if (loading) {
         return (
@@ -77,10 +96,24 @@ const Feed = ({showOrderSummary}) => {
 
   return (
     <div className="p-2 w-full">
-        <div>
-                <h1 className="px-1 text-3xl text-gray-900 font-bold text-left mt-5 mb-5 ml-1"
+        <div>   
+                <div className='flex flex-col items-start w-full mb-3 px-1'>
+                    <h1 className="px-1 text-3xl text-gray-900 font-bold text-left mt-5 mb-5 ml-1"
                         >Our Products
                     </h1>
+                    <div className="flex justify-end mb-4 ">
+                        <select
+                            value={sortOption}
+                            onChange={(e) => setSortOption(e.target.value)}
+                            className="px-3 py-2 border bg-white border-gray-300 rounded-md focus:outline-none"
+                        >
+                            <option value="latest">Latest</option>
+                            <option value="priceLowHigh">Price: Low to High</option>
+                            <option value="priceHighLow">Price: High to Low</option>
+                        </select>
+                    </div>
+
+                </div>
                 <div className="flex  items-start w-full">
                     {
                         searchQuery && (
@@ -110,30 +143,32 @@ const Feed = ({showOrderSummary}) => {
                 </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
                 {
-                    searchQuery ? (
+                    (searchQuery || 
+                        filteredProducts.length > 0
+                    ) ? (
                         filteredProducts.length > 0 ?
-                    filteredProducts.map((item) => (
-                        <div key={item.id}  className="flex justify-center p-1">
-                        <ProductCard product = {item} showOrderSummary = {showOrderSummary}/>
-                        </div>
-                    )): (
-                        <div className="col-span-5 text-center text-gray-500">
-                            No products found matching your search.
-                        </div>
-                    )
+                            filteredProducts.map((item) => (
+                                <div key={item.id}  className="flex justify-center p-1">
+                                <ProductCard product = {item} showOrderSummary = {showOrderSummary}/>
+                                </div>
+                            )): (
+                                <div className="col-span-5 text-center text-gray-500">
+                                    No products found matching your search.
+                                </div>
+                            )
                     ):(
                         products.length > 0 ?
-                    products.map((item) => (
-                        <div key={item.id}  className="flex justify-center p-1">
-                        <ProductCard product = {item} showOrderSummary = {showOrderSummary}/>
-                        </div>
-                    )): (
-                        <>
-                        <div className="col-span-5 text-center text-gray-500">
-                            No products available.
-                        </div>
-                        </>
-                    )
+                        products.map((item) => (
+                            <div key={item.id}  className="flex justify-center p-1">
+                            <ProductCard product = {item} showOrderSummary = {showOrderSummary}/>
+                            </div>
+                        )): (
+                            <>
+                            <div className="col-span-5 text-center text-gray-500">
+                                No products available.
+                            </div>
+                            </>
+                        )
                     )
                 }
             </div>
