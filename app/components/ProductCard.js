@@ -33,7 +33,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
 
   return (
     <div
-  className="bg-white rounded-xl p-1 flex flex-col w-full h-full
+  className="bg-white rounded-xl p-1.5 flex flex-col w-full h-full
               border-1 border-transparent
              hover:border-black
              transition-all duration-300
@@ -43,9 +43,6 @@ const ProductCard = ({ product, showOrderSummary }) => {
               hover:scale-102
   "
 >
-
-
-
       <div
         className="relative  h-48 md:h-52 lg:h-60 
         group hover:cursor-pointer"

@@ -12,6 +12,7 @@
     "@reduxjs/toolkit": "^2.8.2",
     "axios": "^1.10.0",
     "bcryptjs": "^3.0.2",
+    "firebase": "^11.10.0",
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.524.0",
     "mongoose": "^8.16.1",
