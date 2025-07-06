@@ -13,25 +13,21 @@ export async function POST(req) {
             return  NextResponse.json({ error: "Email and password are required" }, { status: 400 });
         }
 
-        // Connect to the database
         await dbConnect();
 
-        // Find the user by email
         const user = await Admin.findOne({ email });
         if (!user) {
             return  NextResponse.json({ error: "User not found" }, { status: 404 });
         }
 
-        // Compare the password
         const isMatch = await bcrypt.compare(password, user.password);
         if (!isMatch) {
             return  NextResponse.json({ error: "Invalid password" }, { status: 401 });
         }
 
-        // Generate a token
         const token = jwt.sign(
             { id: user._id, firstName: user.firstName, lastName: user.lastName, email: user.email,
-                isAdmin: true  // Assuming isAdmin is a field in your Admin model
+                isAdmin: true 
              },
             process.env.NEXT_PUBLIC_JWT_SECRET,
             { expiresIn: "1d" }

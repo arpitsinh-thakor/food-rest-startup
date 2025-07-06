@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 
 import userReducer from "./features/userSlice";
 import cartReducer from "./features/cartSlice";
+import searchReducer from "./features/searchSlice";
 
 const loadCartFromLocalStorage = () => {
   try {
@@ -29,6 +30,7 @@ const store = configureStore({
   reducer: {
     user: userReducer,
     cart: cartReducer,
+    search: searchReducer,
   },
   preloadedState,
 });

@@ -8,12 +8,14 @@ import { Menu, X, UserCircle, Search, House, ShoppingCart, LogIn } from "lucide-
 import { useState, useRef, useEffect } from "react";
 import { toast } from 'react-hot-toast';
 import { signOut } from "next-auth/react";
+import { setSearchQuery } from "../store/features/searchSlice";
 
 const Navbar = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const userFirstName = useSelector(selectUserFirstName);
   const cartItemCount = useSelector(selectCartItemCount);
   const greeting = isAuthenticated ? `Hello, ${userFirstName}` : "Welcome, Guest";
+  const [search, setSearch] = useState("");
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -42,6 +44,17 @@ const Navbar = () => {
     localStorage.removeItem("cart");
     toast.success("Logged out successfully!");
   };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    if (search.trim() === "") {
+      toast.error("Please enter a search term");
+      return;
+    }
+    dispatch(setSearchQuery(search));
+    toast.success(`Searching for "${search}"...`);
+    setSearch("");
+  }
 
   // Close sidebar on escape key
   useEffect(() => {
@@ -72,11 +85,13 @@ const Navbar = () => {
 
           {/* Center: Search (hidden on mobile) */}
           <div className="hidden sm:block mx-4 w-full max-w-md">
-            <form onSubmit={(e) => e.preventDefault()} className="flex items-center bg-white rounded-full overflow-hidden">
+            <form onSubmit={(e) => handleSearch(e)} className="flex items-center bg-white rounded-full overflow-hidden">
               <input
                 type="text"
                 name="search"
                 placeholder="Search..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
                 className="flex-grow px-4 py-2 text-black placeholder-gray-400 focus:outline-none"
               />
               <button type="submit" className="px-4 py-2 bg-gray-300 hover:bg-gray-400">
