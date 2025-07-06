@@ -30,7 +30,9 @@ export async function POST(req) {
 
         // Generate a token
         const token = jwt.sign(
-            { id: user._id, firstName: user.firstName, lastName: user.lastName, email: user.email },
+            { id: user._id, firstName: user.firstName, lastName: user.lastName, email: user.email,
+                isAdmin: true  // Assuming isAdmin is a field in your Admin model
+             },
             process.env.NEXT_PUBLIC_JWT_SECRET,
             { expiresIn: "1d" }
         );
