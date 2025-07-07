@@ -67,7 +67,6 @@ const OrderSchema = new mongoose.Schema({
       "Credit Card",
       "Debit Card",
       "UPI",
-      "Cash on Delivery",
       "Net Banking",
     ],
     required: true,

@@ -210,8 +210,8 @@ const OrderSummaryCard = ({
           className="bg-white mt-2 w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
         >
           <option value="UPI">UPI</option>
-          <option value="Online Payment">Debit Card</option>
-          <option value="Card Payment">Card Payment</option>
+          <option value="Credit Card">Credit Card</option>
+          <option value="Debit Card">Debit Card</option>
           <option value="Net Banking">Net Banking</option>
         </select>
 
