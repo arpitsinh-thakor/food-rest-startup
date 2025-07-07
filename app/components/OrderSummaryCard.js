@@ -8,7 +8,7 @@ import { set } from 'mongoose';
 
 const OrderSummaryCard = ({
   taxRate = 0.18,
-  shippingFee = 0,
+  shippingFee = 200,
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
