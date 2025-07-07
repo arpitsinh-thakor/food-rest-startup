@@ -82,7 +82,7 @@ const Products = () => {
     <div className="w-full">
       <div className="w-full mx-auto p-4 shadow-lg">
         <div className="flex flex-col items-start w-full mb-3 px-1">
-          <div className="flex items-center w-full justify-between mb-4">
+          <div className="flex items-center w-full justify-between mb-1">
             <h2 className="text-2xl font-semibold text-gray-800 ml-1">
               All Products
             </h2>
@@ -90,14 +90,15 @@ const Products = () => {
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="px-3 py-2 border bg-white border-gray-300 rounded-md focus:outline-none"
+                className="px-3 py-2 border bg-white border-gray-300 rounded-md focus:outline-none
+                focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer"
               >
                 <option value="latest">Latest</option>
                 <option value="priceLowHigh">Price: Low to High</option>
                 <option value="priceHighLow">Price: High to Low</option>
               </select>
               <button
-                className="px-3 py-2 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200"
+                className="px-3 py-2 text-sm bg-white text-gray-700 rounded hover:bg-gray-100 cursor-pointer transition-colors"
                 onClick={() => fetchProducts()}
               >
                 Refresh
@@ -106,7 +107,7 @@ const Products = () => {
           </div>
 
           {searchQuery && (
-                  <div className="flex justify-center w-full mb-3 px-1">
+                  <div className="flex justify-center w-full mb-1 px-1">
                     <div className="flex items-center gap-4 px-2 py-2">
                       <h2 className="text-xl text-gray-700 font-semibold">
                         Search Results for:{" "}
@@ -116,7 +117,7 @@ const Products = () => {
                         {filteredProducts.length} products found
                       </p>
                       <button
-                        className="px-3 py-1 bg-white text-gray-800 rounded hover:bg-gray-200 transition-colors"
+                        className="px-2 py-0.5 bg-white text-gray-800 rounded hover:bg-gray-200 transition-colorsc cursor-pointer"
                         onClick={() => {
                           dispatch(setSearchQuery(""));
                         }}

@@ -107,7 +107,7 @@ const Feed = ({ showOrderSummary }) => {
           <select
             value={sortOption}
             onChange={(e) => setSortOption(e.target.value)}
-            className="py-2 px-1 border bg-white border-gray-300 rounded-md focus:outline-none"
+            className="py-2 px-1 border bg-white border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer"
           >
             <option 
               value="latest">Latest</option>
@@ -129,7 +129,7 @@ const Feed = ({ showOrderSummary }) => {
               {filteredProducts.length} products found
             </p>
             <button
-              className="px-3 py-1 bg-white text-gray-800 rounded hover:bg-gray-200 transition-colors"
+              className="px-2 py-0.5 bg-white text-gray-800 rounded hover:bg-gray-200 transition-colors cursor-pointer"
               onClick={() => {
                 dispatch(setSearchQuery(""));
               }}
