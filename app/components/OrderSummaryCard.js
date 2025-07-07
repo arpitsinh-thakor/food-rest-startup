@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { selectCartSubtotal } from '../store/features/cartSlice';
+import { useRouter } from 'next/navigation';
 
 const OrderSummaryCard = ({
   address = '',
@@ -12,6 +13,7 @@ const OrderSummaryCard = ({
   shippingFee = 0,
   onPlaceOrder = () => {},
 }) => {
+  const router = useRouter();
 
   const userEmail = useSelector((state) => state?.user?.user?.email);
 
@@ -74,10 +76,9 @@ const OrderSummaryCard = ({
     //set index to current selected address
     const selectedIndex = e.target.value;
     if (selectedIndex === 'add_new') {
-      onChangeAddress('add_new');
+      router.push('/profile');
     } else {
       setAddressIndex(selectedIndex);
-      onChangeAddress(addresses[selectedIndex]);
     }
   }
 
@@ -99,8 +100,8 @@ const OrderSummaryCard = ({
                 {`${addr.addressLine1}, ${addr.addressLine2 || ''}, ${addr.city || ''}, ${addr.state || ''}, ${addr.zipCode || ''}, ${addr.country || ''}`}
               </option>
             ))}
-            <option className='bg-white text-gray-600'
-              value="add_new">Add New Address? Go to Profile.</option>
+            <option className='bg-white text-gray-600'  
+              value="add_new">Add New Address? Click here.</option>
           </select>
 
         </div>

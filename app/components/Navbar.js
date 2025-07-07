@@ -92,7 +92,7 @@ const Navbar = () => {
                 placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="flex-grow px-4 py-2 text-black placeholder-gray-400 focus:outline-none"
+                className="flex-grow px-4 py-1 text-black placeholder-gray-400 focus:outline-none"
               />
               <button type="submit" className="px-4 py-2 bg-gray-300 hover:bg-gray-400">
                 <Search size={20} className="text-gray-700" />

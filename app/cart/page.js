@@ -51,13 +51,13 @@ const Cart = () => {
             <div className="min-w-full sm:min-w-[600px] grid grid-cols-10 gap-1 bg-gray-100 text-gray-700 font-semibold px-4 py-2 rounded shadow mb-2 text-sm sm:text-base whitespace-nowrap">
               
               {/* Product Details (spans 7/10) */}
-              <div className="col-span-7">
+              <div className="col-span-6">
                 <span className="block sm:hidden">Product</span>
                 <span className="hidden sm:block">Product Details</span>
               </div>
 
               {/* Subtotal (spans 2/10) */}
-              <div className="col-span-2 text-right sm:text-center">
+              <div className="col-span-3 text-right sm:text-center">
                 <span className="block sm:hidden">Subtotal</span>
                 <span className="hidden sm:block">Subtotal</span>
               </div>

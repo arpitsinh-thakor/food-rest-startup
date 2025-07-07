@@ -42,7 +42,7 @@ const CartCard = ({ product, onRemove }) => {
     <div className="grid grid-cols-10 items-center bg-white px-1 py-1 rounded shadow ">
       
       {/* Product Details */}
-      <div className="col-span-7 flex items-center space-x-4  ">
+      <div className="col-span-6 flex items-center space-x-4  ">
         <Image src={productImages[0]} alt={productName} width={64} height={64} className="rounded border" />
         <div >
           <p className="font-semibold text-gray-800">{productName}</p>
@@ -91,7 +91,7 @@ const CartCard = ({ product, onRemove }) => {
       </div>
 
       {/* Subtotal */}
-      <div className="col-span-2 text-lg text-gray-700 font-semibold text-center border-l-2 border-gray-500 h-full flex items-center justify-center">
+      <div className="col-span-3 text-lg text-gray-700 font-semibold text-center border-l-2 border-gray-500 h-full flex items-center justify-center">
         ₹{fixedPrice(subtotal)}
       </div>
 
