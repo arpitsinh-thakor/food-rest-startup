@@ -1,27 +1,31 @@
 'use client';
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import { selectCartSubtotal } from '../store/features/cartSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { clearCart, selectCartItems, selectCartSubtotal } from '../store/features/cartSlice';
 import { useRouter } from 'next/navigation';
+import toast from 'react-hot-toast';
+import { set } from 'mongoose';
 
 const OrderSummaryCard = ({
-  address = '',
-  onChangeAddress = () => {},
-  paymentMethod = 'Cash On Delivery',
-  onPaymentChange = () => {},
   taxRate = 0.18,
   shippingFee = 0,
-  onPlaceOrder = () => {},
 }) => {
   const router = useRouter();
+  const dispatch = useDispatch();
 
-  const userEmail = useSelector((state) => state?.user?.user?.email);
+  const user = useSelector((state) => state?.user?.user);
+  const userEmail = user?.email || '';
+  const userId = user?.id || '';
+  const cartItems = useSelector(selectCartItems);
+
+
 
   const [addresses, setAddresses] = useState([]);
   const [addressIndex, setAddressIndex] = useState(0);
   const [couponCode, setCouponCode] = useState('');
   const [discount, setDiscount] = useState(0);
   const [couponError, setCouponError] = useState('');
+  const [paymentMethod, setPaymentMethod] = useState('UPI');
 
   const totalAmount = useSelector(selectCartSubtotal);
   const discountAmount = (totalAmount * discount) / 100;
@@ -82,6 +86,96 @@ const OrderSummaryCard = ({
     }
   }
 
+  const onPlaceOrder = () => {
+    if (finalTotal <= 0) {
+      alert('Please add items to your cart before placing an order.');
+      return;
+    }
+    if (addressIndex < 0 || addressIndex >= addresses.length) {
+      alert('Please select a valid delivery address.');
+      return;
+    }
+    if (!paymentMethod) {
+      alert('Please select a payment method.');
+      return;
+    }
+    if (discount < 0 || discount > 100) {
+      alert('Invalid discount applied.');
+      return;
+    }
+
+    const selectedAddress = addresses[addressIndex];
+    if (!selectedAddress || !selectedAddress.addressLine1) {
+      alert('Please select a valid delivery address.');
+      return;
+    }
+
+    console.log('userId:', userId);
+    console.log('userEmail:', userEmail);
+    if (!userId || !userEmail) {
+      alert('User information is missing. Please log in.');
+      return;
+    }   
+
+
+    const orderData = {
+      userId: userId,
+      email: userEmail,
+      items: cartItems.map(item => ({
+        productId: item.id,
+        productName: item.productName,
+        quantity: item.cartQuantity,
+        price: item.price
+      })),
+      totalAmount: finalTotal,
+      phoneNumber: user.phoneNumber || '9876543210',
+      shippingAddress: {
+        addressLine1: selectedAddress.addressLine1 || '',
+        addressLine2: selectedAddress.addressLine2 || '',
+        city: selectedAddress.city || '',
+        state: selectedAddress.state || '',
+        zipCode: selectedAddress.zipCode || '',
+        country: selectedAddress.country || '',
+      },
+      paymentMethod,
+      paymentStatus: 'Completed',
+      discount: discount,
+      discountAmount: discountAmount.toFixed(2),
+      taxAmount: taxAmount.toFixed(2),
+      orderDate: new Date(),
+      status: 'Pending',
+      couponCode: couponCode.trim().toUpperCase(),
+    }
+
+    const placeOrder = async () => {
+      try {
+        const response = await fetch('/api/order/createOrder', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(orderData),
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to place order');
+        }
+
+        const result = await response.json();
+        toast.success('Order placed successfully!');
+        
+
+        dispatch(clearCart()); // Clear cart after successful order
+        router.push(`/order-confirmation/${result.orderId}`); // Redirect to order details page
+      } catch (error) {
+        console.error('Error placing order:', error, error.message, error.stack);
+        alert('Failed to place order. Please try again later.');
+      } 
+    }
+
+    placeOrder()
+  }
+
   return (
     <div className="bg-white p-6 rounded shadow-md w-full max-w-sm">
       <h2 className="text-2xl font-semibold text-gray-800 mb-4">Order Summary</h2>
@@ -112,7 +206,7 @@ const OrderSummaryCard = ({
         <label className="w-full text-sm font-semibold text-gray-700">PAYMENT METHOD</label>
         <select
           value={paymentMethod}
-          onChange={(e) => onPaymentChange(e.target.value)}
+          onChange={(e) => setPaymentMethod(e.target.value)}
           className="bg-white mt-2 w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
         >
           <option value="UPI">UPI</option>

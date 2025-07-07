@@ -85,12 +85,7 @@ const Cart = () => {
           id="order-summary"
           className="pt-4 lg:pt-0 w-full lg:w-[30%] sticky top-10 h-fit"
         >
-          <OrderSummaryCard
-            address="123 Main St, Ahmedabad"
-            paymentMethod="Cash On Delivery"
-            shippingFee={180}
-            onPlaceOrder={() => alert("Order Placed")}
-          />
+          <OrderSummaryCard/>
         </div>
       </div>
     </div>
