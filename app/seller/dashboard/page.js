@@ -6,6 +6,7 @@ import SellerProductCard from "@/app/components/SellerProductCard";
 import {SquarePlus, View, ListOrdered} from 'lucide-react'
 import { useSelector } from "react-redux";
 import ProductForm from "@/app/components/ProductForm";
+import SellerOrders from "@/app/components/SellerOrders";
 
 const { feedData } = require("../../utils/constants");
 
@@ -14,7 +15,6 @@ export default function Dashboard() {
   const userId = user?.user?.id || '';
   const [view, setView] = useState("add");
   const [products, setProducts] = useState([]);
-  const [orders, setOrders] = useState([]);
   const [refresh, setRefresh] = useState(false);
 
   // Function to handle fetching products
@@ -36,25 +36,6 @@ export default function Dashboard() {
       setProducts(data.products || []);
     } catch (error) {
       console.error("Error fetching products:", error);
-    }
-  }
-  const fetchOrders = async () => {
-    // commented out for now
-    try {
-      const response = await fetch("/api/seller/getOrders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ userId }),
-      });
-      if (!response.ok) {
-        throw new Error("Failed to fetch orders");
-      }
-      const data = await response.json();
-      setOrders(data.orders || []);
-    } catch (error) {
-      console.error("Error fetching orders:", error);
     }
   }
 
@@ -141,17 +122,9 @@ export default function Dashboard() {
                 <h2 className="text-xl font-semibold mb-4 border-b pb-2">
                   Your Orders
                 </h2>
-                <ul className="space-y-3">
-                  <li className="p-3 bg-[#fef3e7] rounded-md">
-                    🧾 Order 1 - Product 1
-                  </li>
-                  <li className="p-3 bg-[#fef3e7] rounded-md">
-                    🧾 Order 2 - Product 2
-                  </li>
-                  <li className="p-3 bg-[#fef3e7] rounded-md">
-                    🧾 Order 3 - Product 3
-                  </li>
-                </ul>
+                <div>
+                  <SellerOrders />
+                </div>
               </div>
             )}
           </div>

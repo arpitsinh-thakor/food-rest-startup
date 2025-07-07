@@ -114,6 +114,11 @@ const OrderSchema = new mongoose.Schema({
     type: Number,
     default: 0,
   },
+  discountAmount: {
+    type: Number,
+    required: true,
+    min: 0,
+  },
   taxAmount: {
     type: Number,
     required: true,

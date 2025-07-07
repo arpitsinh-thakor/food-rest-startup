@@ -140,7 +140,7 @@ const OrderSummaryCard = ({
       paymentMethod,
       paymentStatus: 'Completed',
       discount: discount,
-      discountAmount: discountAmount.toFixed(2),
+      discountAmount: discountAmount,
       taxAmount: taxAmount.toFixed(2),
       orderDate: new Date(),
       status: 'Pending',

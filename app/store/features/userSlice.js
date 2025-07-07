@@ -47,6 +47,8 @@ export const {
 } = userSlice.actions;
 
 export const selectUser = (state) => state.user.user;
+export const selectUserEmail = (state) => state.user.user?.email || "";
+export const selectUserId = (state) => state.user.user?.id || "";
 export const selectIsAuthenticated = (state) => state.user.isAuthenticated;
 export const selectUserFirstName = (state) => state.user.user?.firstName || "First Name";
 export const selectLoading = (state) => state.user.loading;

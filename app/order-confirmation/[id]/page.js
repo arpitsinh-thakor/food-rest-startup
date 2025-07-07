@@ -1,9 +1,9 @@
 'use client';
 import Image from 'next/image';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { use, useEffect, useRef, useState } from 'react';
 
 const OrderConfirmationIdPage = ({ params }) => {
-  const { id } = params;
+  const { id } = use(params);
 
   const [orderDetails, setOrderDetails] = useState(null);
   const [error, setError] = useState(null);
@@ -77,13 +77,15 @@ const OrderConfirmationIdPage = ({ params }) => {
             <h2 className="text-xl font-semibold border-b pb-1 mb-2">Order Summary</h2>
             <div className="grid grid-cols-2 gap-4 text-sm text-gray-700">
               <p><strong>Email:</strong> {orderDetails.email}</p>
+              <p><strong>Date:</strong> {new Date(orderDetails.orderDate).toLocaleDateString("en-IN")}</p>
               <p><strong>Phone:</strong> {orderDetails.phoneNumber}</p>
               <p><strong>Payment:</strong> {orderDetails.paymentMethod}</p>
               <p><strong>Status:</strong> {orderDetails.status}</p>
-              <p><strong>Discount:</strong> ₹{orderDetails.discountAmount}</p>
-              <p><strong>Tax:</strong> ₹{orderDetails.taxAmount}</p>
               <p><strong>Total:</strong> ₹{orderDetails.totalAmount}</p>
-              <p><strong>Date:</strong> {new Date(orderDetails.orderDate).toLocaleDateString("en-IN")}</p>
+              <p><strong>Discount:</strong> ₹{orderDetails.discountAmount}</p>
+              <p><strong>Discount Percent:</strong> ₹{orderDetails.discount}</p>
+              <p><strong>Tax:</strong> ₹{orderDetails.taxAmount}</p>             
+
             </div>
           </div>
 
