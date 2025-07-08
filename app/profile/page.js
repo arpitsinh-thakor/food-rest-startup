@@ -118,7 +118,7 @@ const Profile = () => {
       ">
       <h1 className="text-3xl font-bold text-gray-800 mb-6">My Profile</h1>
 
-      <div className="w-2/3 bg-white shadow rounded-xl p-6">
+      <div className="w-19/20 sm:w-2/3 bg-white shadow rounded-xl p-6">
         <div className="grid md:grid-cols-2 gap-6 mb-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">First Name</label>

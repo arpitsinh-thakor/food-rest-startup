@@ -135,7 +135,7 @@ const Feed = ({ showOrderSummary }) => {
 
       {/* Clear Button */}
       <button
-        className="text-sm sm:text-base px-3 py-1 mx-auto sm:mx-0 bg-white text-gray-800 rounded border hover:bg-gray-100 transition w-fit"
+        className="text-sm sm:text-base px-3 py-1 mx-auto sm:mx-0 bg-white text-gray-800 rounded border hover:bg-gray-100 transition w-fit cursor-pointer"
         onClick={() => dispatch(setSearchQuery(""))}
       >
         Clear Search

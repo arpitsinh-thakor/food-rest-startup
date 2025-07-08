@@ -48,7 +48,7 @@ const Orders = () => {
    bg-gradient-to-r from-[#ff9a56] to-[#ffb366]
     flex items-center justify-center min-h-screen
     ">
-      <div className='w-2/3'>
+      <div className='w-19/20 sm:w-2/3 '>
         <h1 className="text-3xl text-white mt-4 font-bold mb-6 text-center">Your Orders</h1>
         <div className="flex flex-col gap-2">
           {orders && orders.map((order) => (

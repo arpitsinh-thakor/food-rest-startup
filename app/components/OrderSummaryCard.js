@@ -247,22 +247,6 @@ const OrderSummaryCard = ({
         </div>
       </div>
 
-      {/* Payment Section */}
-      <div className="border-t w-full border-gray-300 py-1 pb-2 mt-3">
-        <label className="w-full text-sm font-semibold text-gray-700">PAYMENT METHOD</label>
-        <select
-          value={paymentMethod}
-          onChange={(e) => setPaymentMethod(e.target.value)}
-          className="bg-white mt-2 w-full px-3 py-2 border rounded focus:outline-none text-sm text-gray-800"
-        >
-          <option value="UPI">UPI</option>
-          <option value="Credit Card">Credit Card</option>
-          <option value="Debit Card">Debit Card</option>
-          <option value="Net Banking">Net Banking</option>
-        </select>
-
-      </div>
-
       {/* Coupon Section */}
       <div className="border-t border-gray-300 py-2 mt-3">
         <label className="text-sm font-semibold text-gray-700 block mb-2">COUPON CODE</label>
@@ -319,7 +303,7 @@ const OrderSummaryCard = ({
 
       <button
         onClick={onPlaceOrder}
-        className="w-full mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded transition"
+        className="w-full mt-4 bg-green-500 hover:bg-green-600 text-white font-semibold py-3 rounded transition cursor-pointer"
       >
         Place Order
       </button>

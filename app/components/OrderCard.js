@@ -10,7 +10,10 @@ const OrderCard = ({ order }) => {
     <div className="bg-white rounded-xl shadow-md border border-gray-200 p-5 flex flex-col md:flex-row justify-between gap-6 hover:shadow-lg transition">
       {/* Left section: Order details */}
       <div className="flex-1 min-w-[200px] space-y-2">
-        <h2 className="text-xl font-semibold text-gray-800">Order #{_id}</h2>
+        <h2 className="text-xl font-semibold text-gray-800 
+          overflow-hidden text-ellipsis whitespace-nowrap
+          "
+          >Order #{_id}</h2>
         <p className="text-sm text-gray-500">
           <span className="font-medium text-gray-600">Date:</span>{' '}
           {new Date(order.orderDate).toLocaleDateString("en-IN")}

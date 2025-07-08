@@ -68,8 +68,10 @@ const OrderSchema = new mongoose.Schema({
       "Debit Card",
       "UPI",
       "Net Banking",
+      "Waller"
     ],
     required: true,
+    default: "UPI",
   },
   paymentStatus: {
     type: String,
