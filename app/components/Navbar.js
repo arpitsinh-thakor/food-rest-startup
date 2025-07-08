@@ -124,7 +124,7 @@ const Navbar = () => {
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-gray-300 hover:bg-gray-400"
+                className="px-4 py-2.5 bg-gray-300 hover:bg-gray-400"
               >
                 <Search size={20} className="text-gray-700" />
               </button>
