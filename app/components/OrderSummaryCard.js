@@ -86,95 +86,134 @@ const OrderSummaryCard = ({
     }
   }
 
-  const onPlaceOrder = () => {
-    if (finalTotal <= 0) {
-      alert('Please add items to your cart before placing an order.');
-      return;
-    }
-    if (addressIndex < 0 || addressIndex >= addresses.length) {
-      alert('Please select a valid delivery address.');
-      return;
-    }
-    if (!paymentMethod) {
-      alert('Please select a payment method.');
-      return;
-    }
-    if (discount < 0 || discount > 100) {
-      alert('Invalid discount applied.');
-      return;
-    }
+ const onPlaceOrder = async () => {
+  if (finalTotal <= 0 || addressIndex < 0 || addressIndex >= addresses.length || !paymentMethod) {
+    alert('Missing required fields!');
+    return;
+  }
 
-    const selectedAddress = addresses[addressIndex];
-    if (!selectedAddress || !selectedAddress.addressLine1) {
-      alert('Please select a valid delivery address.');
-      return;
-    }
+  const selectedAddress = addresses[addressIndex];
+  if (!selectedAddress?.addressLine1) {
+    alert('Invalid address');
+    return;
+  }
 
-    console.log('userId:', userId);
-    console.log('userEmail:', userEmail);
-    if (!userId || !userEmail) {
-      alert('User information is missing. Please log in.');
-      return;
-    }   
+  if (!userId || !userEmail) {
+    alert('User information missing');
+    return;
+  }
 
+  const items = cartItems.map(item => ({
+    productId: item.id,
+    productName: item.productName,
+    quantity: item.cartQuantity,
+    price: item.price
+  }));
 
-    const orderData = {
-      userId: userId,
-      email: userEmail,
-      items: cartItems.map(item => ({
-        productId: item.id,
-        productName: item.productName,
-        quantity: item.cartQuantity,
-        price: item.price
-      })),
-      totalAmount: finalTotal,
-      phoneNumber: user.phoneNumber || '9876543210',
-      shippingAddress: {
-        addressLine1: selectedAddress.addressLine1 || '',
-        addressLine2: selectedAddress.addressLine2 || '',
-        city: selectedAddress.city || '',
-        state: selectedAddress.state || '',
-        zipCode: selectedAddress.zipCode || '',
-        country: selectedAddress.country || '',
+  const orderDetails = {
+    userId,
+    email: userEmail,
+    items,
+    totalAmount: finalTotal,
+    phoneNumber: user.phoneNumber || '9876543210',
+    shippingAddress: selectedAddress,
+    paymentMethod,
+    paymentStatus: 'Pending',
+    discount,
+    discountAmount,
+    taxAmount: taxAmount.toFixed(2),
+    orderDate: new Date(),
+    status: 'Pending',
+    couponCode: couponCode.trim().toUpperCase(),
+  };
+
+  try{
+    const response = await fetch('/api/order/createOrder', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
       },
-      paymentMethod,
-      paymentStatus: 'Completed',
-      discount: discount,
-      discountAmount: discountAmount,
-      taxAmount: taxAmount.toFixed(2),
-      orderDate: new Date(),
-      status: 'Pending',
-      couponCode: couponCode.trim().toUpperCase(),
+      body: JSON.stringify(orderDetails),
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to place order');
     }
 
-    const placeOrder = async () => {
-      try {
-        const response = await fetch('/api/order/createOrder', {
+    const data = await response.json();
+    const orderId = data.orderId;;
+    if (!orderId) {
+      throw new Error('Order ID not returned');
+    }
+
+    const amount = finalTotal.toFixed(2)
+    initiateRazorpayPayment(
+      orderId,
+      amount
+    ); 
+  }
+  catch (error) {
+    console.error('Error placing order:', error);
+    toast.error('Failed to place order. Please try again.');
+    return;
+  };
+  }
+
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
+  const initiateRazorpayPayment = async (orderId, amount) => {
+    // console.log('Initiating Razorpay payment for order:', orderId, 'Amount:', amount);
+  try {
+    const response = await fetch('/api/payment/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ orderId, amount, userId, userEmail }),
+    });
+
+    const { order } = await response.json();
+
+    const options = {
+      key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+      amount: order.amount,
+      currency: order.currency,
+      name: 'Your Store',
+      description: 'Order Payment',
+      order_id: order.id,
+      handler: async function (response) {
+        // ✅ On success: update payment status
+        await fetch('/api/payment/verify', {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(orderData),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderId,
+            razorpayPaymentId: response.razorpay_payment_id,
+            razorpayOrderId: response.razorpay_order_id,
+            razorpaySignature: response.razorpay_signature,
+          }),
         });
 
-        if (!response.ok) {
-          throw new Error('Failed to place order');
-        }
+        toast.success('Payment successful! Redirecting... ');
+        dispatch(clearCart());
+        router.push(`/order-confirmation/${orderId}`);
+      },
+    };
 
-        const result = await response.json();
-        toast.success('Order placed successfully!');
-        
-
-        dispatch(clearCart()); // Clear cart after successful order
-        router.push(`/order-confirmation/${result.orderId}`); // Redirect to order details page
-      } catch (error) {
-        console.error('Error placing order:', error, error.message, error.stack);
-        alert('Failed to place order. Please try again later.');
-      } 
-    }
-
-    placeOrder()
+    const rzp = new Razorpay(options);
+    rzp.open();
+  } catch (err) {
+    console.error('Error during Razorpay flow:', err);
+    toast.error('Payment initiation failed');
   }
+};
+
+    
+
+
 
   return (
     <div className="bg-white p-6 rounded shadow-md w-full max-w-sm">

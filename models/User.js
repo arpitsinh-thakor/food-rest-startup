@@ -53,6 +53,10 @@ const UserSchema = new mongoose.Schema({
         type: String,
         unique: true,
     },
+    paymentHistory: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Payment",
+    }],
 },
 {
     timestamps: true,
