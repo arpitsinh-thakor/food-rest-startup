@@ -99,15 +99,15 @@ const Feed = ({ showOrderSummary }) => {
   return (
     <div className="p-2 w-full">
       
-      <div className="flex flex-row items-start w-full px-1 mt-5 mb-1 ml-1 gap-2">
+      <div className="flex  flex-row items-center justify-center  align-middle w-full px-1 mt-5  mb-5 ml-1 gap-2">
         <h1 className="text-3xl text-gray-900 font-bold text-left">
           Our Products
         </h1>
-        <div className="px-1 flex mb-4">
+        <div className="px-1 flex">
           <select
             value={sortOption}
             onChange={(e) => setSortOption(e.target.value)}
-            className="py-2 px-1 border bg-white border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer"
+            className="w-7/10 py-2 px-1 border bg-white border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors cursor-pointer"
           >
             <option 
               value="latest">Latest</option>
@@ -119,26 +119,32 @@ const Feed = ({ showOrderSummary }) => {
 
       
       {searchQuery && (
-        <div className="flex justify-center w-full mb-3 px-1">
-          <div className="flex items-center gap-4 px-2 py-2">
-            <h2 className="text-xl text-gray-700 font-semibold">
-              Search Results for:{" "}
-              <span className="text-green-600">{searchQuery}</span>
-            </h2>
-            <p className="text-xl text-gray-700">
-              {filteredProducts.length} products found
-            </p>
-            <button
-              className="px-2 py-0.5 bg-white text-gray-800 rounded hover:bg-gray-200 transition-colors cursor-pointer"
-              onClick={() => {
-                dispatch(setSearchQuery(""));
-              }}
-            >
-              Clear Search
-            </button>
-          </div>
-        </div>
-      )}
+  <div className="flex justify-center mb-5 px-1">
+    <div className="w-full max-w-2xl py-2 px-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-center sm:text-left bg-gray-50 rounded-md shadow-sm">
+
+      {/* Title */}
+      <h2 className="text-base sm:text-xl text-gray-700 font-semibold">
+        Search Results for:{" "}
+        <span className="text-green-600">{searchQuery}</span>
+      </h2>
+
+      {/* Count */}
+      <p className="text-sm sm:text-base text-gray-700">
+        {filteredProducts.length} product{filteredProducts.length !== 1 && "s"} found
+      </p>
+
+      {/* Clear Button */}
+      <button
+        className="text-sm sm:text-base px-3 py-1 mx-auto sm:mx-0 bg-white text-gray-800 rounded border hover:bg-gray-100 transition w-fit"
+        onClick={() => dispatch(setSearchQuery(""))}
+      >
+        Clear Search
+      </button>
+    </div>
+  </div>
+)}
+
+
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1">
         {filteredProducts.length > 0 ? (

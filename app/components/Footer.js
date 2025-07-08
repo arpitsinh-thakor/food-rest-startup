@@ -19,16 +19,16 @@ const Footer = () => {
           <h3 className="text-md font-semibold mb-3">Quick Links</h3>
           <ul className="space-y-2 text-sm text-gray-300">
             <li>
-              <Link href="/orders" className="hover:text-white">Track Your Order</Link>
+              <Link href="/track-order" className="hover:text-white">Track Your Order</Link>
             </li>
             <li>
-              <Link href="/about" className="hover:text-white">Return & Refund Policy</Link>
+              <Link href="/return-refund-policy" className="hover:text-white">Return & Refund Policy</Link>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-white">FAQs</Link>
+              <Link href="/faqs" className="hover:text-white">FAQs</Link>
             </li>
             <li>
-              <Link href="/orders" className="hover:text-white">Privacy</Link>
+              <Link href="/privacy-policy" className="hover:text-white">Privacy</Link>
             </li>
 
           </ul>
