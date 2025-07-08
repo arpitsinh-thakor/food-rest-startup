@@ -1,29 +1,57 @@
+import Order from "@/models/Order";
 import Payment from "@/models/Payment";
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 
 
 export async function POST(request) {
-    const body = await request.json();
-    const {userId} = body;
-
-    if (!userId) {
-        return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
+    const { orderId, razorpayOrderId, razorpayPaymentId, razorpaySignature } = await request.json();
+    if (!orderId || !razorpayOrderId || !razorpayPaymentId || !razorpaySignature) {
+        return NextResponse.json(
+            { error: 'Missing required fields' },
+            { status: 400 }
+        );
     }
 
-    try{
-        const payments = await Payment.find({ userId: userId })
-            .populate('orderId', 'totalAmount items orderDate status')
-            .sort({ createdAt: -1 }) // Sort by creation date, most recent first
-            .lean(); // Use lean for better performance
-
-        if (!payments || payments.length === 0) {
-            return NextResponse.json({ message: 'No payments found for this user' }, { status: 404 });
+    try {
+        const payment = await Payment.findOneAndUpdate(
+            { orderId: orderId, razorpayOrderId: razorpayOrderId },
+            {
+                razorpayPaymentId: razorpayPaymentId,
+                razorpaySignature: razorpaySignature,
+                status: 'paid',
+                updatedAt: new Date(),
+            },
+            { new: true }
+        );
+        if (!payment) {
+            return NextResponse.json(
+                { error: 'Payment not found or already verified' },
+                { status: 404 }
+            );
         }
 
-        return NextResponse.json(payments, { status: 200 });
-    } 
-    catch (error) {
-        console.error('Error fetching payments:', error);
-        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+        //also make Order status as paid
+        const order  = await Order.findByIdAndUpdate(
+            orderId,
+            { paymentStatus: 'Completed', updatedAt: new Date() },
+            { new: true }
+        );
+        if (!order) {
+            return NextResponse.json(
+                { error: 'Order not found' },
+                { status: 404 }
+            );
+        }
+        
+        return NextResponse.json(
+            { success: true, message: 'Payment verified successfully', payment },
+            { status: 200 }
+        );
+    } catch (error) {
+        console.error('Error verifying payment:', error);
+        return NextResponse.json(
+            { error: 'Internal Server Error' },
+            { status: 500 }
+        );
     }
 }

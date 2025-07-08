@@ -138,6 +138,7 @@ const OrderSummaryCard = ({
 
     if (!response.ok) {
       throw new Error('Failed to place order');
+      return;
     }
 
     const data = await response.json();
@@ -181,12 +182,12 @@ const OrderSummaryCard = ({
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
       amount: order.amount,
       currency: order.currency,
-      name: 'Your Store',
+      name: 'Food-rest',
       description: 'Order Payment',
       order_id: order.id,
       handler: async function (response) {
         // ✅ On success: update payment status
-        await fetch('/api/payment/verify', {
+        const verify = await fetch('/api/payment/verify', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -197,9 +198,15 @@ const OrderSummaryCard = ({
           }),
         });
 
-        toast.success('Payment successful! Redirecting... ');
-        dispatch(clearCart());
-        router.push(`/order-confirmation/${orderId}`);
+        const verifyData = await verify.json();
+        if (verifyData.success) {
+          toast.success('Payment successful! Redirecting to confirmation...');
+          dispatch(clearCart());
+          router.push(`/order-confirmation/${orderId}`);
+        }
+        else {
+          toast.error('Payment verification failed. Please try again.');
+        }
       },
     };
 
