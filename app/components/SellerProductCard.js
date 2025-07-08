@@ -76,9 +76,9 @@ const SellerProductCard = ({ product, onSuccess }) => {
          />
       ) : (
         <div className="bg-white rounded-xl shadow-md p-4 hover:shadow-lg transition flex flex-col md:flex-row items-center justify-between gap-4">
-          
-          {/* Left: Image + Info */}
-          <div className="flex items-center gap-4 flex-grow w-full">
+             
+             {/* Left: Image + Info */}
+            <div className="flex items-center gap-4 flex-grow w-full">
             <Image
               src={productImages[0]}
               alt={productName}

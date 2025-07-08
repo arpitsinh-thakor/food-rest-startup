@@ -18,8 +18,8 @@ const ProductCard = ({ product, showOrderSummary }) => {
     productName,
     productImages,
     price,
-    isNew,
-    discountPercent,
+    isNewProduct,
+    discountPercentage,
     quantity,
   } = product;
 
@@ -27,8 +27,8 @@ const ProductCard = ({ product, showOrderSummary }) => {
                           state.cart?.items?.find((item) => item.id === id)?.cartQuantity || 0);
   const addedToCart = cartQuantity > 0; 
 
-  const discountedPrice = discountPercent
-    ? (price / (1 - discountPercent / 100)).toFixed(2)
+  const discountedPrice = discountPercentage
+    ? (price / (1 - discountPercentage / 100)).toFixed(2)
     : null;
 
   return (
@@ -61,14 +61,14 @@ const ProductCard = ({ product, showOrderSummary }) => {
           <p className="text-white text-sm font-medium">For more details... Click here</p>
         </div>
 
-        {isNew && (
+        {isNewProduct && (
           <span className="absolute top-2 left-2 bg-green-500 text-white text-xs font-semibold px-2 py-1 rounded shadow">
             NEW
           </span>
         )}
-        {discountPercent && (
+        {discountPercentage && (
           <span className="absolute top-2 right-2 bg-red-500 text-white text-xs font-semibold px-2 py-1 rounded shadow">
-            {discountPercent}% OFF
+            {discountPercentage}% OFF
           </span>
         )}
       </div>
@@ -87,7 +87,7 @@ const ProductCard = ({ product, showOrderSummary }) => {
         {/* Price */}
         <div className="flex flex-col"> 
           <p className="text-gray-700 text-sm">Price:</p>
-          {discountPercent ? (
+          {discountPercentage ? (
             <>
               <span className="text-gray-500 line-through text-sm">
                 ₹{discountedPrice}

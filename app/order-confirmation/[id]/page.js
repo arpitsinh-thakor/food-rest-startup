@@ -106,13 +106,6 @@ const OrderConfirmationIdPage = ({ params }) => {
             <ul className="space-y-4">
               {orderDetails.items.map((item, idx) => (
                 <li key={idx} className="flex items-center gap-4">
-                  <Image
-                    src={item.productImage || '/placeholder-image.png'}
-                    alt={item.productName}
-                    width={50}
-                    height={50}
-                    className="rounded-md"
-                    />
                   <div className="text-sm text-gray-700">
                     <p className="font-medium">{item.productName}</p>
                     <p>Qty: {item.quantity}</p>
