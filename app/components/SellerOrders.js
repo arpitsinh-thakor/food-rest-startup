@@ -12,6 +12,9 @@ const SellerOrders = () => {
   const [courierService, setCourierService] = useState('');
   const [estimatedDeliveryDate, setEstimatedDeliveryDate] = useState('');
   const [deliveryDate, setDeliveryDate] = useState('');
+
+  const [filteredOrders, setFilteredOrders] = useState([]);
+  const [filter, setFilter] = useState('All');
   
   const fetchOrders = async () => {
     try {
@@ -42,6 +45,14 @@ const SellerOrders = () => {
       fetchOrders();
     }
   }, [sellerId]);
+
+  useEffect(() => {
+    if (filter === 'All') {
+      setFilteredOrders(orders);
+    } else {
+      setFilteredOrders(orders.filter(order => order.status === filter));
+    }
+  }, [filter, orders]);
 
   const handleUpdateOrder = async (orderId, updatedFields) => {
     try {
@@ -200,13 +211,36 @@ const SellerOrders = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Your Product Orders</h1>
+      <div className='flex flex-row justify-between items-center mb-6'>
+        <h1 className="text-2xl font-bold text-gray-800 mb-6">Your Product Orders</h1>
+      <div className="mb-4">
+        <select
+          className=" px-3 py-2 border rounded bg-white text-gray-700"
+          value={filter}
+          onChange={(e) => {
+            setFilter(e.target.value);
+            if (e.target.value === 'All') {
+              setFilteredOrders(orders);
+            } else {
+              setFilteredOrders(orders.filter(order => order.paymentStatus === e.target.value));
+            }
+          }}
+        >
+          <option value="All">All Orders</option>
+          <option value="Pending">Pending</option>
+          <option value="Accepted and Preparing">Accepted and Preparing</option>
+          <option value="Shipped">Shipped</option>
+          <option value="Delivered">Delivered</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+      </div>
+      </div>
 
       {loading ? (
         <p className="text-gray-500">Loading orders...</p>
-      ) : orders.length > 0 ? (
+      ) : filteredOrders.length > 0 ? (
         <div className="space-y-6">
-          {orders.map((order) => (
+          {filteredOrders.map((order) => (
             <div key={order._id} className="bg-white p-6 rounded-lg shadow border border-gray-200">
               <div className="flex flex-wrap justify-between items-center mb-4">
                 <div>
