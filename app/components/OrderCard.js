@@ -24,6 +24,21 @@ const OrderCard = ({ order }) => {
           )
           }</p>
         <p className="text-sm text-gray-500">
+          {
+            order.status === 'Pending' ? (
+              <span className="text-yellow-600 font-medium">Order is pending</span>
+            ) : order.status === 'Accepted and Preparing' ? (
+              <span className="text-blue-600 font-medium">Order is being prepared</span>
+            ) : order.status === 'Shipped' ? (
+              <span className="text-orange-600 font-medium">Order has been shipped</span>
+            ) : order.status === 'Delivered' ? (
+              <span className="text-green-600 font-medium">Order has been delivered</span>
+            ) : (
+              <span className="text-red-600 font-medium">Order has been cancelled</span>
+            ) 
+          }
+        </p>
+        <p className="text-sm text-gray-500">
           <span className="font-medium text-gray-600">Date:</span>{' '}
           {new Date(order.orderDate).toLocaleDateString("en-IN")}
         </p>
@@ -56,12 +71,13 @@ const OrderCard = ({ order }) => {
           >
           View Details
         </button>
-        <button 
+        {order.status !== 'Cancelled' ? <button 
           className="bg-emerald-600 text-white py-2 rounded-lg font-medium hover:bg-emerald-700 transition  cursor-pointer"
           onClick={() => router.push(`/track-order/${_id}`)}
           >
           Track Order
         </button>
+        : null}
       </div>
     </div>
   );
