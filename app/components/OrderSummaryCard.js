@@ -182,9 +182,18 @@ const OrderSummaryCard = ({
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
       amount: order.amount,
       currency: order.currency,
-      name: 'Food-rest',
+      name: 'SwadVeda',
       description: 'Order Payment',
       order_id: order.id,
+      prefill:{
+        name: user.firstName || 'Customer',
+        email: userEmail,
+        contact: user.phoneNumber || '9876543210',
+      },
+      notes: {
+        orderId: orderId,
+        userId: userId,
+      },
       handler: async function (response) {
         // ✅ On success: update payment status
         const verify = await fetch('/api/payment/verify', {

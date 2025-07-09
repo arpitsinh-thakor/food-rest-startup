@@ -15,6 +15,15 @@ const OrderCard = ({ order }) => {
           "
           >Order #{_id}</h2>
         <p className="text-sm text-gray-500">
+          {order.paymentStatus === 'Pending' ? (
+            <span className="text-yellow-600 font-medium">Pending</span>
+          ) : order.paymentStatus === 'Completed' ? (
+            <span className="text-green-600 font-medium">Completed </span>
+          ) : (
+            <span className="text-red-600 font-medium">Failed</span>
+          )
+          }</p>
+        <p className="text-sm text-gray-500">
           <span className="font-medium text-gray-600">Date:</span>{' '}
           {new Date(order.orderDate).toLocaleDateString("en-IN")}
         </p>

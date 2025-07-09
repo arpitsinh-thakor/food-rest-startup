@@ -44,7 +44,7 @@ export async function POST(request) {
         }
         
         return NextResponse.json(
-            { success: true, message: 'Payment verified successfully', payment },
+            { success: true, message: 'Payment verified successfully', payment, order },
             { status: 200 }
         );
     } catch (error) {
