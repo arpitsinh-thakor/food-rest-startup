@@ -1,4 +1,5 @@
 'use client';
+import Loader from '@/app/components/Shimmers/Loader';
 import Image from 'next/image';
 import React, { use, useEffect, useRef, useState } from 'react';
 
@@ -48,7 +49,10 @@ const OrderConfirmationIdPage = ({ params }) => {
     fetchOrderDetails();
   }, [id]);
 
-  if (loading) return <div className="text-center py-10 text-gray-500">Loading order details...</div>;
+  if (loading) return <div className="w-full h-screen flex items-center justify-center">
+        <Loader msg={"Loading Your Order......"}/>
+      </div>
+  
   if (error) return <div className="text-center py-10 text-red-500">{error}</div>;
 
   return (

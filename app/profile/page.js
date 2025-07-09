@@ -106,7 +106,7 @@ const Profile = () => {
   if (loading) {
     return (
       <div className="w-full h-screen flex items-center justify-center">
-        <Loader />
+        <Loader msg={"Loading My Profile......"}/>
       </div>
     );
   }

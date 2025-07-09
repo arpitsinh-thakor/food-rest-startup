@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import OrderCard from '../components/OrderCard';
 import { useSelector } from 'react-redux';
 import { selectUserEmail } from '../store/features/userSlice';
+import Loader from '../components/Shimmers/Loader';
 
 const Orders = () => {
   const userEmail = useSelector(selectUserEmail);
@@ -39,8 +40,8 @@ const Orders = () => {
 
   if (loading) {
     return (
-      <div className="w-full p-4 mx-auto bg-gradient-to-r from-[#ff9a56] to-[#ffb366] flex items-center justify-center min-h-screen">
-        <div className="text-white text-lg">Loading orders...</div>
+      <div className="w-full h-screen flex items-center justify-center">
+        <Loader msg={"Loading Orders......"}/>
       </div>
     );
   }

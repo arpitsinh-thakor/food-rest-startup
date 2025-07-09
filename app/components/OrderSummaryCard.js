@@ -5,6 +5,7 @@ import { clearCart, selectCartItems, selectCartSubtotal } from '../store/feature
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { set } from 'mongoose';
+import Loader from './Shimmers/Loader';
 
 const OrderSummaryCard = ({
   taxRate = 0.18,
@@ -26,6 +27,7 @@ const OrderSummaryCard = ({
   const [discount, setDiscount] = useState(0);
   const [couponError, setCouponError] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [redirecting, setRedirecting] = useState(false);
 
   const totalAmount = useSelector(selectCartSubtotal);
   const discountAmount = (totalAmount * discount) / 100;
@@ -209,9 +211,11 @@ const OrderSummaryCard = ({
 
         const verifyData = await verify.json();
         if (verifyData.success) {
+          setRedirecting(true);
           toast.success('Payment successful! Redirecting to confirmation...');
           dispatch(clearCart());
           router.push(`/order-confirmation/${orderId}`);
+          setRedirecting(false);
         }
         else {
           toast.error('Payment verification failed. Please try again.');
@@ -229,7 +233,13 @@ const OrderSummaryCard = ({
 
     
 
-
+  if (redirecting) {
+    return(
+        <div className="w-full h-screen flex items-center justify-center">
+          <Loader msg={"Redirecting to your order confirmation......"}/>
+        </div>
+    )
+  }
 
   return (
     <div className="bg-white p-6 rounded shadow-md w-full max-w-sm">
