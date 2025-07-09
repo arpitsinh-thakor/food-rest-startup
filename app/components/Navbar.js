@@ -24,6 +24,8 @@ import { useState, useRef, useEffect } from "react";
 import { toast } from "react-hot-toast";
 import { signOut } from "next-auth/react";
 import { setSearchQuery } from "../store/features/searchSlice";
+import Image from "next/image";
+import logo from '../../public/SwadVeda navbar logo.png'
 
 const Navbar = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -90,7 +92,7 @@ const Navbar = () => {
     <>
       {/* NAVBAR */}
       <nav className="bg-gray-900 text-white shadow sticky top-0 z-50 rounded-t-md">
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-2 py-1 flex items-center justify-between">
 
           {/* Left: Logo */}
           <div className="flex items-center space-x-4">
@@ -98,7 +100,13 @@ const Navbar = () => {
               href="/"
               className="text-xl font-bold text-green-400 hover:text-green-300"
             >
-              Food-Rest
+              <Image
+                src={logo}
+                width={120}
+                height={40}
+                className="inline-block w-26 h-auto"
+                alt="SwadVeda Logo"
+              />
             </Link>
             <Link
               href="/"
