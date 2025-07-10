@@ -1,12 +1,13 @@
 import Product from "@/models/Product";
 import dbConnect from "@/lib/mongoose";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("SELLER_DATA");
 
 export async function POST(req) {
   try {
-    const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
-    const headers = limiter.checkNext(request, 18, ip);
+    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+    const headers = limiter.checkNext(req, 18, ip);
     if (!headers) {
       return NextResponse.json(
         { error: "Rate limit exceeded" },

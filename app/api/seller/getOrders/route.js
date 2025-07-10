@@ -2,7 +2,8 @@ import dbConnect from "@/lib/mongoose";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("SELLER_DATA");
 
 export async function POST(request) {
   try {

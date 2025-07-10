@@ -3,12 +3,13 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Seller from "@/models/Seller";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("SELLER_LOGIN");
 
 export async function POST(req) {
   try {
-    const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
-    const headers = limiter.checkNext(request, 5, ip);
+    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+    const headers = limiter.checkNext(req, 5, ip);
     if (!headers) {
       return NextResponse.json(
         { error: "Rate limit exceeded" },
