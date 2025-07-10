@@ -33,7 +33,7 @@ const CarouselCard = ({ images }) => {
       {/* Image Container */}
       <div className="relative w-full h-[250px] sm:h-[280px] md:h-[300px] lg:h-[320px] overflow-hidden ">
         <Image
-          src={images[currentIndex].image}
+          src={images[currentIndex].url}
           alt={images[currentIndex].alt}
           fill
           sizes="100vw"

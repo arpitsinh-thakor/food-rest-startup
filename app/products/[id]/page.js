@@ -5,13 +5,20 @@ import React, { use, useEffect, useState } from 'react'
 import {feedData} from "@/app/utils/constants";
 import RelatedProducts from '@/app/components/SimilarProducts';
 import { set } from 'mongoose';
+import Loader from '@/app/components/Shimmers/Loader';
 
 const ProductDetailedPage =  ({params}) => {
 
   const {id} = use(params);
   const [product, setProduct] = useState(null);
+  const [loading, setLoading] = useState(false);
   
   const fetchProduct = async () => {
+    setLoading(true);
+    if (!id) {
+      console.error("Product ID is not provided");
+      return;
+    }
     try {
       const response = await fetch(`/api/products/getProduct?id=${id}`, {
         method: "GET",
@@ -34,12 +41,22 @@ const ProductDetailedPage =  ({params}) => {
 
     } catch (error) {
       console.error("Error fetching product:", error);
+    } finally {
+      setLoading(false);
     }
   }
 
   useEffect(() => {
     fetchProduct();
   }, [id]);
+
+  if (loading) {
+    return (
+      <div className="w-full h-screen flex items-center justify-center">
+        <Loader msg={"Loading Product......"}/>
+      </div>
+    );
+  }
 
   return (
     <div className="container mx-auto p-4">
