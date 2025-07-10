@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/mongoose";
 import jwt from "jsonwebtoken";
+import limiter from "@/lib/rateLimiter";
 
 function validateFields(firstName, lastName, email, password, confirmPassword) {
     if (!firstName || !lastName || !email || !password || !confirmPassword) {
@@ -31,6 +32,14 @@ function validateFields(firstName, lastName, email, password, confirmPassword) {
 
 export async function POST(req) {
     try {
+        const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
+            const headers = limiter.checkNext(request, 5, ip);
+            if (!headers) {
+              return NextResponse.json(
+                { error: "Rate limit exceeded" },
+                { status: 429 }
+              );
+            }
         const { firstName, lastName, email, password, confirmPassword } = await req.json();
     
         if (!firstName || !lastName || !email || !password || !confirmPassword || password !== confirmPassword) {

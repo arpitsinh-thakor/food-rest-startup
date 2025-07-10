@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/mongoose";
+import limiter from "@/lib/rateLimiter";
 import User from "@/models/User";
 import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";

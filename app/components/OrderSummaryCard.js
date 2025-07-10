@@ -138,6 +138,11 @@ const OrderSummaryCard = ({
       body: JSON.stringify(orderDetails),
     });
 
+    if(response.status === 429) {
+      toast.error('Too many requests, please try again later.');
+      return;
+    }
+
     if (!response.ok) {
       throw new Error('Failed to place order');
       return;

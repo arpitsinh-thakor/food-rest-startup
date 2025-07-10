@@ -4,6 +4,7 @@ import ProductCard from "./ProductCard";
 import ProductGridShimmer from "./Shimmers/ProductGridShimmer";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchQuery } from "../store/features/searchSlice";
+import toast from "react-hot-toast";
 
 const Feed = ({ showOrderSummary }) => {
   const dispatch = useDispatch();
@@ -33,6 +34,11 @@ const Feed = ({ showOrderSummary }) => {
           },
         }
       );
+
+      if(response.status === 429) {
+        toast.error("Rate limit exceeded. Please try again later.");
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Failed to fetch products");

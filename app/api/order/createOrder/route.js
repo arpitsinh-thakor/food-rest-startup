@@ -1,21 +1,47 @@
 import dbConnect from "@/lib/mongoose";
+import limiter from "@/lib/rateLimiter";
 import Order from "@/models/Order";
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(req){
-    return new Response(
-        JSON.stringify({message: "createOrder API endpoint is working"}),
-        {
-            status: 200,
-            headers: {
-                'Content-Type': 'application/json',
-            },
-        }
+export async function GET(req) {
+  try {
+    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+    const headers = await limiter.checkNext(req, 5, ip); 
+
+     console.log('Received GET request for order creation');
+    console.log('IP:', ip);
+    console.log('Limiter headers:', {
+      limit: headers.get('X-RateLimit-Limit'),
+      remaining: headers.get('X-RateLimit-Remaining'),
+    });
+
+    return NextResponse.json(
+      {
+        message: 'Allowed',
+        limit: headers.get('X-RateLimit-Limit'),
+        remaining: headers.get('X-RateLimit-Remaining'),
+      },
+      { headers }
     );
+  } catch {
+    return NextResponse.json({ error: 'Rate limit exceeded..' }, { status: 429 });
+  }
 }
 
 export async function POST(req) {
+
+    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+
     try{
+        const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+        const headers = await limiter.checkNext(req, 5, ip); 
+        if (!headers) {
+            return NextResponse.json(
+                { error: "Rate limit exceeded" },
+                { status: 429 }
+            );
+        }
+
         const body = await req.json();
 
         const {

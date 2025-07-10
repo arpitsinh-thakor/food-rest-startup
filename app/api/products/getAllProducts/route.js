@@ -2,8 +2,20 @@ import dbConnect from "@/lib/mongoose";
 import Product from "@/models/Product";
 import { NextResponse } from "next/server";
 
+import limiter from "@/lib/rateLimiter";
+
 export async function GET(request) {
   try {
+
+    const ip = request.headers.get('x-forwarded-for') || '127.0.0.1';
+    const headers =  limiter.checkNext(request, 20, ip); 
+    if (!headers) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded" },
+        { status: 429 }
+      );
+    }
+   
     const { searchParams } = new URL(request.url);
 
     const all = searchParams.get("all") === "true"; // if ?all=true
@@ -56,7 +68,7 @@ export async function GET(request) {
   } catch (error) {
     console.error("Error retrieving products:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: error.message || "Internal Server Error" },
       { status: 500 }
     );
   }
