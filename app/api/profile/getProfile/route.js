@@ -1,7 +1,8 @@
 import dbConnect from "@/lib/mongoose";
 import User from "@/models/User";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("GET_PROFILE");
 
 export async function GET(request) {
   try {

@@ -1,12 +1,13 @@
 import dbConnect from "@/lib/mongoose";
 import Order from "@/models/Order";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("createOrder");
 
 export async function GET(request) {
   try {
     const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
-    const headers = limiter.checkNext(request, 10, ip);
+    const headers = await limiter.checkNext(request, 20, ip);
     if (!headers) {
       return NextResponse.json(
         { error: "Rate limit exceeded" },

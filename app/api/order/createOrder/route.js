@@ -1,12 +1,15 @@
 import dbConnect from "@/lib/mongoose";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
 import Order from "@/models/Order";
 import { NextRequest, NextResponse } from "next/server";
 
+const limiter = createLimiter('ORDER_CREATE');
+
 export async function GET(req) {
   try {
+
     const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
-    const headers = await limiter.checkNext(req, 5, ip); 
+    const headers = await limiter.checkNext(req, 10, ip)
 
      console.log('Received GET request for order creation');
     console.log('IP:', ip);
@@ -30,11 +33,10 @@ export async function GET(req) {
 
 export async function POST(req) {
 
-    const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
 
     try{
-        const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
-        const headers = await limiter.checkNext(req, 5, ip); 
+         const ip = req.headers.get('x-forwarded-for') || '127.0.0.1';
+        const headers = await limiter.checkNext(req, 20, ip)
         if (!headers) {
             return NextResponse.json(
                 { error: "Rate limit exceeded" },

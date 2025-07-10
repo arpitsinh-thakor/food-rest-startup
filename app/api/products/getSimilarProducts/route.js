@@ -1,7 +1,8 @@
 import dbConnect from "@/lib/mongoose";
 import Product from "@/models/Product";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("GET_ALL_PRODUCTS");
 
 export async function GET(request) {
   try {

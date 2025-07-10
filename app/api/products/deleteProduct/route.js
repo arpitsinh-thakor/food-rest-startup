@@ -1,12 +1,14 @@
 import dbConnect from "@/lib/mongoose";
 import Product from "@/models/Product";
 import { NextResponse } from "next/server";
-import limiter from "@/lib/rateLimiter";
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("PRODUCT_EDIT");
+
 
 export async function DELETE(req) {
   try {
-    const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
-    const headers = limiter.checkNext(request, 8, ip);
+    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+    const headers = await limiter.checkNext(req, 10, ip);
     if (!headers) {
       return NextResponse.json(
         { error: "Rate limit exceeded" },

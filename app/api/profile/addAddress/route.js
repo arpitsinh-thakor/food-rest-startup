@@ -2,9 +2,19 @@ import { NextResponse } from 'next/server';
 import User from '@/models/User';
 import dbConnect from "@/lib/mongoose";
 import Address from '@/models/Address';
+import { createLimiter } from "@/lib/rateLimiter";
+const limiter = createLimiter("EDIT_ADDRESS");
 
 export async function POST(req) {
   try {
+    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
+    const headers = await limiter.checkNext(req, 20, ip);
+    if (!headers) {
+      return NextResponse.json(
+        { error: "Rate limit exceeded" },
+        { status: 429 }
+      );
+    }
     const body = await req.json();
     const { userId, newAddress } = body;
 
