@@ -6,8 +6,8 @@ const limiter = createLimiter("SELLER_DATA");
 
 export async function PUT(request) {
   try {
-    const ip = req.headers.get("x-forwarded-for") || "127.0.0.1";
-    const headers = await limiter.checkNext(req, 20, ip);
+    const ip = request.headers.get("x-forwarded-for") || "127.0.0.1";
+    const headers = await limiter.checkNext(request, 20, ip);
     if (!headers) {
       return NextResponse.json(
         { error: "Rate limit exceeded" },
