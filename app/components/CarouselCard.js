@@ -32,18 +32,18 @@ const CarouselCard = ({ images }) => {
 
       {/* Image Container */}
       <div className="relative w-full h-[250px] sm:h-[280px] md:h-[300px] lg:h-[320px] overflow-hidden ">
-        {
-          images[currentIndex].url && (
-            <Image
-              src={images[currentIndex].url}
-              alt={`Carousel Image ${currentIndex + 1}`}
-              width={800}
-              height={300}
-              className="object-cover w-full h-full transition-transform duration-500 ease-in-out"
-            />
-          )
-        }
-      </div>
+          {
+            images[currentIndex].url && (
+              <Image
+                src={images[currentIndex].url}
+                alt={`Carousel Image ${currentIndex + 1}`}
+                width={800}
+                height={300}
+                className="object-cover w-full h-full transition-transform duration-500 ease-in-out"
+              />
+            )
+          }
+        </div>
 
       {/* Navigation Dots & Buttons */}
       <div className="flex items-center justify-center gap-2 mt-2">

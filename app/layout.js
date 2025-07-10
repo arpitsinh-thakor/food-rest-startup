@@ -14,9 +14,74 @@ const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
 export const metadata = {
-  title: 'Food Rest Startup',
-  description: 'Food Rest Startup is a Next.js 14 app',
+  title: 'SwadVeda | Pure & Authentic Food Products',
+  description:
+    'Buy organic, handmade, and authentic food products directly from trusted sellers. SwadVeda offers pure ghee, spices, oils, sweets, and more — with fast delivery across India.',
+  keywords: [
+    'organic food India',
+    'handmade products',
+    'buy ghee online',
+    'SwadVeda store',
+    'natural spices',
+    'cold pressed oils',
+    'ayurvedic food items',
+    'Indian traditional products',
+    'authentic groceries',
+    'pure sweets',
+    'healthy snacks',
+    'sustainable food',
+    'local food products',
+    'handcrafted food items',
+    'SwadVeda online shopping',
+    'gourmet food India',
+    'artisanal food products',
+    'natural food delivery',
+    'eco-friendly food packaging',
+    'support local farmers',
+    'traditional Indian food',
+    'organic grocery store',
+    'handmade sweets',
+    'pure spices online',
+    'cold pressed oils India',
+    'natural food products',
+    'SwadVeda India',
+    'authentic Indian snacks',
+    'handmade grocery items',
+    'organic food delivery',
+    'healthy Indian food',    
+  ],
+  openGraph: {
+    title: 'SwadVeda | Authentic Handmade Food Products',
+    description:
+      'SwadVeda is your one-stop shop for organic, handmade, and ayurvedic food items. Shop natural ghee, spices, cold-pressed oils, sweets, and more.',
+    url: 'https://swadveda.in',
+    siteName: 'SwadVeda',
+    images: [
+      {
+        url: 'https://swadveda.in/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'SwadVeda Organic Products Banner',
+      },
+    ],
+    locale: 'en_IN',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SwadVeda | Authentic Handmade Food Products',
+    description:
+      'Shop India’s finest collection of handmade, organic food and grocery products.',
+    images: ['https://swadveda.in/og-image.jpg'],
+  },
+  icons: {
+    icon: '/favicon.ico',
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
+  metadataBase: new URL('https://swadveda.in'),
 };
+
 
 export default function RootLayout({ children }) {
   return (
