@@ -1,7 +1,7 @@
 "use client";
 
-import Link from 'next/link';
-import { useDispatch, useSelector } from 'react-redux';
+import Link from "next/link";
+import { useDispatch, useSelector } from "react-redux";
 import {
   selectIsAuthenticated,
   selectUserFirstName,
@@ -31,49 +31,65 @@ const Navbar = () => {
   const isSeller = useSelector(selectIsSeller);
   const userFirstName = useSelector(selectUserFirstName);
   const cartItemCount = useSelector(selectCartItemCount);
+  const greeting = isAuthenticated
+    ? `Hello, ${userFirstName}`
+    : "Welcome, Guest";
+  const [search, setSearch] = useState("");
 
-  const [search, setSearch] = useState('');
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const timeoutRef = useRef(null);
 
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setMobileMenuOpen(false);
-        setMobileSearchOpen(false);
-      }
-    };
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  const handleMouseEnter = () => {
+    clearTimeout(timeoutRef.current);
+    setDropdownOpen(true);
+  };
 
-  const handleLogout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('cart');
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => {
+      setDropdownOpen(false);
+    }, 400);
+  };
+
+  const handleLogout = (e) => {
+    e.preventDefault();
+    localStorage.removeItem("token");
     dispatch(logout());
     dispatch(clearCart());
-    signOut({ callbackUrl: '/login' });
-    toast.success('Logged out successfully!');
+    setDropdownOpen(false);
+    setMobileMenuOpen(false);
+    signOut({ callbackUrl: "/login" });
+    localStorage.removeItem("cart");
+    toast.success("Logged out successfully!");
   };
 
   const handleSearch = (e) => {
     e.preventDefault();
-    if (!search.trim()) {
-      toast.error('Please enter a search term');
+    if (search.trim() === "") {
+      toast.error("Please enter a search term");
       return;
     }
     dispatch(setSearchQuery(search));
     toast.success(`Searching for "${search}"...`);
-    setSearch('');
+    setSearch("");
     setMobileSearchOpen(false);
   };
 
-  const greeting = isAuthenticated ? `Hello, ${userFirstName}` : 'Welcome, Guest';
+  // Close sidebar on escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
     <>
+      {/* NAVBAR */}
       <nav className="bg-gray-900 text-white shadow sticky top-0 z-50 rounded-t-md">
         <div className="max-w-7xl mx-auto px-2 py-1 flex items-center justify-between">
           {/* Left: Logo */}
@@ -99,14 +115,18 @@ const Navbar = () => {
           </div>
 
           {/* Center: Desktop Search */}
-          <div className="hidden sm:flex flex-grow max-w-md mx-4">
-            <form onSubmit={handleSearch} className="flex flex-grow items-center bg-white rounded-full">
+          <div className="hidden sm:block flex-grow max-w-md mx-4">
+            <form
+              onSubmit={handleSearch}
+              className="flex items-center bg-white rounded-full overflow-hidden"
+            >
               <input
                 type="text"
+                name="search"
+                placeholder="Search..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search..."
-                className="flex-grow px-4 py-2 text-black rounded-l-full focus:outline-none"
+                className="flex-grow px-4 py-2 text-black placeholder-gray-400 focus:outline-none"
               />
               <button
                 type="submit"
@@ -117,8 +137,8 @@ const Navbar = () => {
             </form>
           </div>
 
-          {/* Right: Auth Links & Cart */}
-          <div className="hidden sm:flex items-center space-x-4">
+          {/* Right: Desktop Links */}
+          <div className="hidden sm:flex items-center gap-4">
             <span className="text-sm text-gray-300">{greeting}</span>
             {!isAuthenticated && (
               <Link
@@ -155,12 +175,19 @@ const Navbar = () => {
             )}
 
             {!isAuthenticated ? (
-              <Link href="/login" className="flex items-center hover:text-gray-300">
+              <Link
+                href="/login"
+                className="flex items-center hover:text-gray-300"
+              >
                 <LogIn size={22} />
                 <span className="ml-1 text-sm">Login</span>
               </Link>
             ) : (
-              <div className="relative group">
+              <div
+                className="relative"
+                onMouseEnter={handleMouseEnter}
+                onMouseLeave={handleMouseLeave}
+              >
                 <button className="hover:text-gray-300 flex items-center">
                   <UserCircle size={26} />
                 </button>
@@ -190,7 +217,7 @@ const Navbar = () => {
             )}
           </div>
 
-          {/* Mobile: Search, Cart, Menu */}
+          {/* Mobile: Cart + Search + Menu */}
           <div className="sm:hidden flex items-center space-x-4">
             {/* Search Icon */}
             <button
@@ -219,6 +246,7 @@ const Navbar = () => {
         </div>
       </nav>
 
+      {/* Mobile Search Bar */}
       {mobileSearchOpen && (
         <div
           className="sm:hidden  px-1 py-1 shadow
@@ -231,18 +259,23 @@ const Navbar = () => {
           >
             <input
               type="text"
+              name="search"
+              placeholder="Search..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search..."
-              className="flex-grow px-4 py-2 text-black"
+              className="bg-white flex-grow px-4 py-2 text-black placeholder-gray-400 focus-visible::outline-none"
             />
-            <button type="submit" className="px-4 py-1.5 bg-gray-100 hover:bg-gray-200">
-              <Search size={20} className="text-gray-700" />
+            <button
+              type="submit"
+              className="px-4 py-1.5 bg-gray-100 hover:bg-gray-200"
+            >
+              <Search size={20} className="text-gray-700 m-1" />
             </button>
           </form>
         </div>
       )}
 
+      {/* Mobile Sidebar */}
       {mobileMenuOpen && (
         <div className="fixed right-0 top-0 h-full w-4/7 bg-white z-50 p-5 shadow-lg">
           <div className="flex flex-col h-full justify-between">
@@ -253,6 +286,7 @@ const Navbar = () => {
                   <X size={24} />
                 </button>
               </div>
+
               <div className="space-y-3 text-gray-800">
                 <div className="text-sm text-gray-600">{greeting}</div>
                 {!isAuthenticated && (
@@ -289,7 +323,13 @@ const Navbar = () => {
                 )}
 
                 {!isAuthenticated ? (
-                  <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block hover:text-green-600">Login</Link>
+                  <Link
+                    href="/login"
+                    className="block hover:text-green-600"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Login
+                  </Link>
                 ) : (
                   <>
                     <Link
@@ -312,6 +352,7 @@ const Navbar = () => {
                 )}
               </div>
             </div>
+
             {isAuthenticated && (
               <button
                 onClick={handleLogout}
