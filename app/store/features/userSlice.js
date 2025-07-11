@@ -9,6 +9,7 @@ const userSlice = createSlice({
         error: null,
         isSeller: false,
         isAdmin: false, 
+        authLoading: true
     },
     reducers: {
         loginRequest(state) {
@@ -22,6 +23,7 @@ const userSlice = createSlice({
             state.error = null;
             state.isSeller = action.payload.role === "seller";
             state.isAdmin = action.payload.role === "admin"; 
+            state.authLoading = false; 
         },
         loginFailure(state, action) {
             state.loading = false;
@@ -35,6 +37,10 @@ const userSlice = createSlice({
             state.isSeller = false;
             state.isAdmin = false;
             localStorage.removeItem("token"); 
+            state.authLoading = false;
+        },
+        setAuthLoading(state, action) {
+            state.authLoading = action.payload;
         },
     },
 });
@@ -44,6 +50,7 @@ export const {
     setUser,
     loginFailure,
     logout,
+    setAuthLoading
 } = userSlice.actions;
 
 export const selectUser = (state) => state.user.user;
@@ -55,5 +62,6 @@ export const selectLoading = (state) => state.user.loading;
 export const selectError = (state) => state.user.error;
 export const selectIsSeller = (state) => state.user.isSeller;
 export const selectIsAdmin = (state) => state.user.isAdmin;
+export const selectAuthLoading = (state) => state.user.authLoading;
 
 export default userSlice.reducer;

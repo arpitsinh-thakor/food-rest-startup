@@ -1,5 +1,6 @@
 import dbConnect from "@/lib/mongoose";
 import User from "@/models/User";
+import Address from "@/models/Address";
 import { NextResponse } from "next/server";
 import { createLimiter } from "@/lib/rateLimiter";
 const limiter = createLimiter("GET_PROFILE");

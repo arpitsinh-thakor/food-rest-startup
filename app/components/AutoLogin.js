@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useRef } from 'react'
 import { useDispatch } from 'react-redux'
-import { logout, setUser } from '../store/features/userSlice'
+import { logout, selectAuthLoading, setAuthLoading, setUser } from '../store/features/userSlice'
 import { useSession } from 'next-auth/react'
 import { toast } from 'react-hot-toast'
 
@@ -11,6 +11,9 @@ const AutoLogin = ({ children }) => {
   const toastShown = useRef(false);
 
   useEffect(() => {
+
+    dispatch(setAuthLoading(true));
+
     const token = localStorage.getItem('token');
 
     const validateToken = async () => {
@@ -45,7 +48,7 @@ const AutoLogin = ({ children }) => {
 
     // 1. If token login exists, validate token
     if (token) {
-      validateToken();
+      validateToken().finally(() => dispatch(setAuthLoading(false)));
     }
 
     // 2. Else if Google session is authenticated
@@ -59,6 +62,7 @@ const AutoLogin = ({ children }) => {
         isAdmin: session.user.isAdmin,
       };
       dispatch(setUser(user));
+      dispatch(setAuthLoading(false));
       
       if (!toastShown.current) {
         toast.success(`Logged in as ${user.firstName} ${user.lastName} successfully! - GAuth`,
@@ -82,6 +86,7 @@ const AutoLogin = ({ children }) => {
     else if (status === 'unauthenticated') {
       localStorage.removeItem('token');
       dispatch(logout());
+      dispatch(setAuthLoading(false));
     }
 
   }, [session, status, dispatch]);
