@@ -7,6 +7,8 @@ import {SquarePlus, View, ListOrdered} from 'lucide-react'
 import { useSelector } from "react-redux";
 import ProductForm from "@/app/components/ProductForm";
 import SellerOrders from "@/app/components/SellerOrders";
+import { set } from "mongoose";
+import Loader from "@/app/components/Shimmers/Loader";
 
 const { feedData } = require("../../utils/constants");
 
@@ -16,9 +18,12 @@ export default function Dashboard() {
   const [view, setView] = useState("add");
   const [products, setProducts] = useState([]);
   const [refresh, setRefresh] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   // Function to handle fetching products
   const fetchProducts = async () => {
+    setLoading(true);
     try {
       const response = await fetch("/api/seller/getProducts", {
         method: "POST",
@@ -36,6 +41,8 @@ export default function Dashboard() {
       setProducts(data.products || []);
     } catch (error) {
       console.error("Error fetching products:", error);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -46,6 +53,35 @@ export default function Dashboard() {
     }
   }, [userId, refresh]);
 
+  useEffect(() => {
+    setLoading(true);
+    const checkVerification = async () => {
+      try {
+        const response = await fetch("/api/seller/checkVerification", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ userId }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to check verification status");
+        }
+
+        const data = await response.json();
+        setIsVerified(data.isVerified);
+      } catch (error) {
+        console.error("Error checking verification status:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    if (userId) {
+      checkVerification();
+    }
+  }, [userId]);
+
 
   const tabStyle = (active) =>
     `py-3 px-4 rounded-md transition font-medium text-sm shadow-sm ${
@@ -53,6 +89,37 @@ export default function Dashboard() {
         ? "bg-white text-[#ff6b00]"
         : "bg-[#fef3e7] text-gray-700 hover:bg-white"
     }`;
+
+  if (loading) {
+    return (
+      <div className="w-full h-screen flex items-center justify-center">
+        <Loader msg={"Loading Seller Dashboard....."}/>
+      </div>
+    );
+  }
+    
+
+  if (!userId) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">Please log in to access the dashboard</h1>
+          <p className="text-gray-600">You need to be logged in to view your seller dashboard.</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isVerified) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">Account Not Verified</h1>
+          <p className="text-gray-600">Admin needs to verify your account before you can access the seller dashboard. Please contact support if you believe this is an error.</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen w-full px-4 py-5 text-gray-900">
