@@ -22,7 +22,7 @@ const userSlice = createSlice({
             state.loading = false;
             state.error = null;
             state.isSeller = action.payload.role === "seller";
-            state.isAdmin = action.payload.role === "admin"; 
+            state.isAdmin = action.payload.isAdmin ? true : false;
             state.authLoading = false; 
         },
         loginFailure(state, action) {

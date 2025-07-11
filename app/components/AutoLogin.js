@@ -1,7 +1,7 @@
 'use client'
 import React, { useEffect, useRef } from 'react'
 import { useDispatch } from 'react-redux'
-import { logout, selectAuthLoading, setAuthLoading, setUser } from '../store/features/userSlice'
+import { logout, setAuthLoading, setUser } from '../store/features/userSlice'
 import { useSession } from 'next-auth/react'
 import { toast } from 'react-hot-toast'
 
