@@ -100,7 +100,7 @@ const OrderConfirmationIdPage = ({ params }) => {
               <p><strong>Status:</strong> {orderDetails.status}</p>
               <p><strong>Total:</strong> ₹{orderDetails.totalAmount}</p>
               <p><strong>Discount:</strong> ₹{orderDetails.discountAmount}</p>
-              <p><strong>Discount Percent:</strong> ₹{orderDetails.discount}</p>
+              <p><strong>Discount Percent:</strong> {orderDetails.discount} %</p>
               <p><strong>Tax:</strong> ₹{orderDetails.taxAmount}</p>
             </div>
           </div>

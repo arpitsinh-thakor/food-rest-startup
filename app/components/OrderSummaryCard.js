@@ -145,17 +145,19 @@ const OrderSummaryCard = ({
     userId,
     email: userEmail,
     items,
-    totalAmount: finalTotal,
+    totalAmount: finalTotal.toFixed(2),
+    originalPrice: totalAmount.toFixed(2),
     phoneNumber: phoneNumber,
     shippingAddress: selectedAddress,
     paymentMethod,
     paymentStatus: 'Pending',
     discount,
-    discountAmount,
+    discountAmount: discountAmount.toFixed(2),
     taxAmount: taxAmount.toFixed(2),
     orderDate: new Date(),
     status: 'Pending',
     couponCode: couponCode.trim().toUpperCase(),
+    shippingAmount: shippingFee,
   };
 
   try{

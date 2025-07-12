@@ -30,6 +30,11 @@ const OrderSchema = new mongoose.Schema({
       },
     },
   ],
+  originalPrice: {
+    type: Number,
+    required: true,
+    min: 0.01,
+  },
   totalAmount: {
     type: Number,
     required: true,
@@ -163,6 +168,10 @@ const OrderSchema = new mongoose.Schema({
     required: true,
     min: 0,
     },
+  shippingAmount: {
+    type: Number,
+    default: 0,
+  },
 }, { timestamps: true });
 
 const Order = mongoose.models.Order || mongoose.model("Order", OrderSchema);

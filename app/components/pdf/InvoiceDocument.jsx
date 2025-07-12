@@ -55,6 +55,12 @@ const InvoiceDocument = ({ order }) => (
   <Document>
     <Page size="A4" style={styles.page}>
       <Text style={styles.heading}>Invoice</Text>
+      <Text style={{ marginBottom: 20 }}>
+        SwadVeda - Pure & Authentic Food Products
+      </Text> 
+      <Text style={{ marginBottom: 20 }}>
+        Invoice Date: {new Date(order.orderDate).toLocaleDateString()}
+      </Text>
 
       <View style={styles.section}>
         <Text style={styles.label}>Order Details</Text>
@@ -84,25 +90,42 @@ const InvoiceDocument = ({ order }) => (
           <Text style={{ width: '50%' }}>Product</Text>
           <Text style={{ width: '20%', textAlign: 'right' }}>Qty</Text>
           <Text style={{ width: '30%', textAlign: 'right' }}>Price (Rs.)</Text>
+          <Text style={{ width: '30%', textAlign: 'right' }}>Qty x Price (Rs.)</Text>
         </View>
         {order.items.map((item, idx) => (
           <View key={idx} style={styles.tableRow}>
             <Text style={{ width: '50%' }}>{item.productName}</Text>
             <Text style={{ width: '20%', textAlign: 'right' }}>{item.quantity}</Text>
             <Text style={{ width: '30%', textAlign: 'right' }}>Rs. {item.price}</Text>
+            <Text style={{ width: '30%', textAlign: 'right' }}>Rs. {item.quantity * item.price}</Text>
           </View>
         ))}
       </View>
 
       <View style={styles.section}>
+        <Text style={styles.label}>Payment Summary</Text>
+        <View style={styles.row}><Text>Payment Method:</Text><Text>{order.paymentMethod}</Text></View>
+        <View style={styles.row}><Text>Payment Status:</Text><Text>{order.paymentStatus}</Text></View>
+      </View>
+
+      <View style={styles.section}>
         <Text style={styles.label}>Summary</Text>
-        <View style={styles.row}><Text>Subtotal:</Text><Text>Rs. {order.totalAmount}</Text></View>
-        <View style={styles.row}><Text>Discount:</Text><Text>Rs. {order.discountAmount}</Text></View>
-        <View style={styles.row}><Text>Tax:</Text><Text>Rs. {order.taxAmount}</Text></View>
-        <View style={styles.row}><Text>Total:</Text><Text>Rs. {order.totalAmount - order.discountAmount + order.taxAmount}</Text></View>
+        <View style={styles.row}><Text>Original Price:</Text><Text>Rs. {order.originalPrice}</Text></View>
+         <View style={styles.row}><Text>Discount Code:</Text><Text>{order.couponCode || 'N/A'}</Text></View>
+        <View style={styles.row}><Text>Discount Amount:</Text><Text>Rs. {order.discountAmount}</Text></View>
+        <View style={styles.row}><Text>Shipping:</Text><Text>Rs. {order.shippingAmount || 0}</Text></View>
+        <View style={styles.row}><Text>Tax Amount:</Text><Text>Rs. {order.taxAmount}</Text></View>
+        <View style={styles.row}><Text>Total:</Text><Text>Rs. {order.totalAmount}</Text></View>
       </View>
 
       <Text style={styles.footer}>Thank you for shopping with us! - SwadVeda</Text>
+      <Text style={styles.footer}>
+        For any queries, contact us at 
+        <Text style={{ color: '#1a202c' }}>
+          {' '}
+      </Text>
+        <Text style={{ color: '#1a202c' }}>support@swadveda.com</Text>
+      </Text>
     </Page>
   </Document>
 );

@@ -51,6 +51,7 @@ export async function POST(req) {
             email,
             items,
             totalAmount,
+            originalPrice,
             phoneNumber,
             shippingAddress,
             paymentMethod,
@@ -60,7 +61,8 @@ export async function POST(req) {
             taxAmount,
             orderDate,
             status,
-            couponCode
+            couponCode,
+            shippingAmount,
         } = body;
 
         // Validate required fields
@@ -79,6 +81,7 @@ export async function POST(req) {
             email,
             items,
             totalAmount,
+            originalPrice,
             phoneNumber,
             shippingAddress,
             paymentMethod,
@@ -88,7 +91,8 @@ export async function POST(req) {
             taxAmount: taxAmount || 0,
             orderDate: orderDate || new Date(),
             status: status || "Pending",
-            couponCode: couponCode ? couponCode.trim().toUpperCase() : null
+            couponCode: couponCode ? couponCode.trim().toUpperCase() : null,
+            shippingAmount: shippingAmount || 0,
         };
 
         // Import Order model
