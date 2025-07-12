@@ -1,7 +1,8 @@
 'use client';
 import Loader from '@/app/components/Shimmers/Loader';
-import Image from 'next/image';
 import React, { use, useEffect, useRef, useState } from 'react';
+import { PDFDownloadLink } from '@react-pdf/renderer';
+import InvoiceDocument from '@/app/components/pdf/InvoiceDocument';
 
 const OrderConfirmationIdPage = ({ params }) => {
   const { id } = use(params);
@@ -49,27 +50,38 @@ const OrderConfirmationIdPage = ({ params }) => {
     fetchOrderDetails();
   }, [id]);
 
-  if (loading) return <div className="w-full h-screen flex items-center justify-center">
-        <Loader msg={"Loading Your Order......"}/>
-      </div>
-  
+  if (loading) return (
+    <div className="w-full h-screen flex items-center justify-center">
+      <Loader msg={"Loading Your Order......"} />
+    </div>
+  );
+
   if (error) return <div className="text-center py-10 text-red-500">{error}</div>;
 
   return (
-    <div className="max-w-3xl w-full mx-auto p-6
-  bg-gradient-to-r from-green-100 to-green-50
-  border border-green-200 
-  rounded-md shadow-md mt-6 mb-6"
->
+    <div className="max-w-3xl w-full mx-auto p-6 bg-gradient-to-r from-green-100 to-green-50 border border-green-200 rounded-md shadow-md mt-6 mb-6">
 
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-green-600">Thank you for your order!</h1>
-        <button
-          onClick={handleDownloadInvoice}
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded shadow"
-        >
-          Download Invoice
-        </button>
+
+        <div className="flex gap-2">
+          {/* <button
+            onClick={handleDownloadInvoice}
+            className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm rounded shadow"
+          >
+            Print Invoice
+          </button> */}
+
+          {orderDetails && (
+            <PDFDownloadLink
+              document={<InvoiceDocument order={orderDetails} />}
+              fileName={`Invoice_${id}.pdf`}
+              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm rounded shadow"
+            >
+              {({ loading }) => (loading ? 'Preparing Invoice...' : 'Download Invoice')}
+            </PDFDownloadLink>
+          )}
+        </div>
       </div>
 
       <p className="text-gray-700 mb-6">Your Order ID: <span className="font-medium">{id}</span></p>
@@ -80,6 +92,7 @@ const OrderConfirmationIdPage = ({ params }) => {
           <div>
             <h2 className="text-xl font-semibold border-b pb-1 mb-2">Order Summary</h2>
             <div className="grid grid-cols-2 gap-4 text-sm text-gray-700">
+              <p><strong>Name:</strong> {orderDetails.userId.firstName} {orderDetails.userId.lastName}</p>
               <p><strong>Email:</strong> {orderDetails.email}</p>
               <p><strong>Date:</strong> {new Date(orderDetails.orderDate).toLocaleDateString("en-IN")}</p>
               <p><strong>Phone:</strong> {orderDetails.phoneNumber}</p>
@@ -88,8 +101,7 @@ const OrderConfirmationIdPage = ({ params }) => {
               <p><strong>Total:</strong> ₹{orderDetails.totalAmount}</p>
               <p><strong>Discount:</strong> ₹{orderDetails.discountAmount}</p>
               <p><strong>Discount Percent:</strong> ₹{orderDetails.discount}</p>
-              <p><strong>Tax:</strong> ₹{orderDetails.taxAmount}</p>             
-
+              <p><strong>Tax:</strong> ₹{orderDetails.taxAmount}</p>
             </div>
           </div>
 

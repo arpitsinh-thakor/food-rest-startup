@@ -1,5 +1,6 @@
 import dbConnect from "@/lib/mongoose";
 import Order from "@/models/Order";
+import User from "@/models/User";
 import { NextResponse } from "next/server";
 import { createLimiter } from "@/lib/rateLimiter";
 const limiter = createLimiter("createOrder");
@@ -25,8 +26,7 @@ export async function GET(request) {
     }
 
     await dbConnect();
-    const order = await Order.findById(orderId);
-
+    const order = await Order.findById(orderId).populate('userId', 'firstName lastName ')
     if (!order) {
       return new Response("Order not found", { status: 404 });
     }
