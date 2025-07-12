@@ -27,6 +27,7 @@ const OrderSummaryCard = ({
   const [discount, setDiscount] = useState(0);
   const [couponError, setCouponError] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [phoneNumber, setPhoneNumber] = useState(user?.phoneNumber || '');
   const [redirecting, setRedirecting] = useState(false);
 
   const totalAmount = useSelector(selectCartSubtotal);
@@ -89,8 +90,13 @@ const OrderSummaryCard = ({
   }
 
  const onPlaceOrder = async () => {
-  if (finalTotal <= 0 || addressIndex < 0 || addressIndex >= addresses.length || !paymentMethod) {
+  if (finalTotal <= 0 || addressIndex < 0 || addressIndex >= addresses.length || !paymentMethod || !phoneNumber) {
     alert('Missing required fields!');
+    return;
+  }
+
+  if (!phoneNumber.match(/^\d{10}$/)) {
+    alert('Please enter a valid 10-digit phone number');
     return;
   }
 
@@ -117,7 +123,7 @@ const OrderSummaryCard = ({
     email: userEmail,
     items,
     totalAmount: finalTotal,
-    phoneNumber: user.phoneNumber || '9876543210',
+    phoneNumber: phoneNumber,
     shippingAddress: selectedAddress,
     paymentMethod,
     paymentStatus: 'Pending',
@@ -193,13 +199,16 @@ const OrderSummaryCard = ({
       description: 'Order Payment',
       order_id: order.id,
       prefill:{
-        name: user.firstName || 'Customer',
+        name: user.firstName + ' ' + user.lastName,
         email: userEmail,
-        contact: user.phoneNumber || '9876543210',
+        contact: phoneNumber,
       },
       notes: {
         orderId: orderId,
         userId: userId,
+        userEmail: userEmail,
+        name: user.firstName + ' ' + user.lastName,
+        phoneNumber: phoneNumber,
       },
       handler: async function (response) {
         // ✅ On success: update payment status
@@ -269,6 +278,20 @@ const OrderSummaryCard = ({
           </select>
 
         </div>
+      </div>
+
+      {/* Phone Number Section */}
+      <div className="border-t border-gray-300 py-2 mt-3">
+        <label className="text-sm font-semibold text-gray-700 block mb-2">
+          PHONE NUMBER
+        </label>
+        <input
+          type="text"
+          value={phoneNumber}
+          onChange={(e) => setPhoneNumber(e.target.value)}
+          placeholder="Enter your phone number"
+          className="w-full px-3 py-2 border rounded text-sm bg-white"
+        />
       </div>
 
       {/* Coupon Section */}
