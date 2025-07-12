@@ -59,7 +59,7 @@ const OrderConfirmationIdPage = ({ params }) => {
   if (error) return <div className="text-center py-10 text-red-500">{error}</div>;
 
   return (
-    <div className="max-w-3xl w-full mx-auto p-6 bg-gradient-to-r from-green-100 to-green-50 border border-green-200 rounded-md shadow-md mt-6 mb-6">
+    <div className="max-w-3xl w-full mx-auto p-6 bg-white border border-green-200 rounded-md shadow-md mt-6 mb-6">
 
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-green-600">Thank you for your order!</h1>
