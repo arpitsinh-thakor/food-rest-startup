@@ -45,12 +45,50 @@ const OrderSchema = new mongoose.Schema({
     default: "Pending",
   },
   shippingAddress: {
-    addressLine1: { type: String, required: true },
-    addressLine2: { type: String },
-    city: { type: String, required: true },
-    state: { type: String, required: true },
-    zipCode: { type: String, required: true },
-    country: { type: String, required: true },
+    addressLine1: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 5,
+      maxlength: 100 
+    },
+    addressLine2: {
+      type: String,
+      trim: true,
+      maxlength: 100
+    },
+    city: {
+      type: String,
+      required: true,
+      trim: true,
+      minlength: 2,
+      maxlength: 50
+    },
+    state: {
+      type: String,
+      required: true,
+      trim: true,
+      enum: [
+        "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+        "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
+        "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
+        "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana",
+        "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi",
+        "Jammu and Kashmir", "Ladakh", "Puducherry", "Chandigarh", "Andaman and Nicobar Islands",
+        "Dadra and Nagar Haveli and Daman and Diu", "Lakshadweep"
+        ]
+    },
+    zipCode: {
+      type: String,
+      required: true,
+      match: /^[1-9][0-9]{5}$/, 
+    },
+    country: {
+      type: String,
+      required: true,
+      default: "India",
+      enum: ["India"]
+    }
   },
   phoneNumber: {
     type: String,
