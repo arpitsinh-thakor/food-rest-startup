@@ -42,18 +42,41 @@ const OrderSummaryCard = ({
   const applyCoupon = () => {
     const code = couponCode.trim().toUpperCase();
     setCouponError('');
-    switch (code) {
-      case 'SAVE10':
-        setDiscount(10);
-        break;
-      case 'FLAT50':
-        setDiscount(50);
-        break;
-      default:
-        setDiscount(0);
-        setCouponError('Invalid coupon code');
-        break;
+    if (!code) {
+      setDiscount(0);
+      return;
     }
+
+    const checkCoupon = async () => {
+      try {
+        const response = await fetch(`/api/coupon/apply-coupon`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ code: code}),
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to apply coupon');
+        }
+
+        const data = await response.json();
+        if (data.valid === true && data.discountPercentage > 0) {
+          setDiscount(data.discountPercentage);
+          setCouponError('');
+        } else {
+          setDiscount(0);
+          setCouponError('Invalid or expired coupon code');
+        }
+      } catch (error) {
+        console.error('Error applying coupon:', error);
+        setCouponError('Failed to apply coupon. Please try again.');
+      }
+    }
+
+    checkCoupon();
+    setCouponCode(code);
   };
 
   const fetchAddresses = async () => {
