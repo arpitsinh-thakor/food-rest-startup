@@ -4,6 +4,7 @@ import { useSession } from 'next-auth/react';
 import VerifiedSellers from './VerifiedSellers';
 import UnverifiedSellers from './UnverifiedSellers';
 import Coupons from './Coupons';
+import CarouselAdmin from './Carousel';
 
 const AdminDashboard = () => {
   const { status } = useSession();
@@ -51,7 +52,7 @@ const AdminDashboard = () => {
 
       {/* Tab Menu */}
       <div className="flex justify-center gap-4 mb-6">
-        {['unverified sellers', 'verified sellers', 'coupons'].map((key) => (
+        {['unverified sellers', 'verified sellers', 'coupons', 'carousel'].map((key) => (
           <button
             key={key}
             onClick={() => setTab(key)}
@@ -72,6 +73,9 @@ const AdminDashboard = () => {
         <VerifiedSellers sellers={verifiedSellers} onUnverify={updateSellerStatus} />
       )}
       {tab === 'coupons' && <Coupons />}
+      {
+        tab === 'carousel' && <CarouselAdmin />
+      }
     </div>
   );
 };

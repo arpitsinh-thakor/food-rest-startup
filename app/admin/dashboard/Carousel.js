@@ -2,8 +2,9 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import axios from 'axios';
+import Carousel from '@/app/components/Carousel';
 
-const AdminCarousel = () => {
+const CarouselAdmin = () => {
   const [file, setFile] = useState(null);
   const [images, setImages] = useState([]);
   const [uploading, setUploading] = useState(false);
@@ -98,6 +99,7 @@ const AdminCarousel = () => {
         <input
           type="file"
           accept="image/*"
+            className="border rounded p-2"
           onChange={(e) => setFile(e.target.files[0])}
         />
         <button
@@ -133,4 +135,4 @@ const AdminCarousel = () => {
   );
 };
 
-export default AdminCarousel;
+export default CarouselAdmin;
