@@ -2,10 +2,11 @@ import dns from "dns";
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-// dns.setServers(["8.8.8.8"]);
+const MONGODB_URI = process.env.NEXT_PUBLIC_MONGODB_URI;
+if (!MONGODB_URI) {throw new Error("Please define the MONGODB_URI environment variable.");}
 
-const uri =
-  "mongodb+srv://arpit:arpit@cluster0.8u17nuz.mongodb.net/food-rest-startup?retryWrites=true&w=majority";
+
+const uri = MONGODB_URI;
 
 const client = new MongoClient(uri);
 
