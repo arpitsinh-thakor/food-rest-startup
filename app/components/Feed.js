@@ -35,20 +35,32 @@ const Feed = ({ showOrderSummary }) => {
         }
       );
 
-      if(response.status === 429) {
-        toast.error("Rate limit exceeded. Please try again later.");
-        return;
-      }
+      if (response.status === 429) {
+  toast.error("Rate limit exceeded. Please try again later.");
+  setHasMoreProducts(false);
+  return;
+}
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch products");
-      }
+const data = await response.json();
 
-      const data = await response.json();
-      if (!data?.products || data.products.length === 0) {
-        if (!reset) setHasMoreProducts(false);
-        return;
-      }
+if (response.status === 404) {
+  if (data?.error === "No products found") {
+    setProducts(reset ? [] : products);
+    setHasMoreProducts(false);
+    return;
+  }
+
+  throw new Error(data?.error || "Products not found");
+}
+
+if (!response.ok) {
+  throw new Error(data?.error || "Failed to fetch products");
+}
+
+if (!data?.products || data.products.length === 0) {
+  setHasMoreProducts(false);
+  return;
+}
 
       setProducts((prev) => {
         if (reset) return data.products;
