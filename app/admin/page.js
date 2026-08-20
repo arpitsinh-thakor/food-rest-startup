@@ -154,7 +154,7 @@ export default function Admin() {
           </button>
 
           {/* <p className="text-sm text-gray-500 text-center">
-            Don't have an admin account?{" "}
+            {`Don't have an admin account?`}{" "}
             <span
               onClick={() => setIsSignUp(true)}
               className="text-blue-500 cursor-pointer hover:underline"

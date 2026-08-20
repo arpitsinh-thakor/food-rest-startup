@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "node -r ./dns-fix.cjs ./node_modules/next/dist/bin/next dev --turbopack",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -17,7 +17,7 @@
     "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.524.0",
     "mongoose": "^8.16.1",
-    "next": "15.3.4",
+    "next": "15.3.8",
     "next-auth": "^4.24.11",
     "next-rate-limit": "^0.0.3",
     "razorpay": "^2.9.6",
